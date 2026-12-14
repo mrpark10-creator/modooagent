@@ -7,7 +7,7 @@
 - 주요 서비스: B2B 기업 AEO 컨설팅, 카카오톡/PlayMCP 특화 에이전트 구축, 모두의 AI 실무 출강
 - 서비스 지역: 부산, 울산, 경남(창원·김해·양산) 및 전국 B2B 기업
 - 대표 이메일: mrpark10@gmail.com
-- 웹사이트: https://modooagent.com (임시 배포: https://mrpark10-creator.github.io/modooagent/)
+- 웹사이트: https://modooagent.co.kr
 
 ## 핵심 솔루션
 1. B2B 중소기업 AEO(Agent Engine Optimization) 최적화

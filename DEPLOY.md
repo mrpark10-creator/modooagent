@@ -5,7 +5,8 @@
 | 항목 | 값 |
 | --- | --- |
 | 저장소 | https://github.com/mrpark10-creator/modooagent (public) |
-| 라이브 URL | https://mrpark10-creator.github.io/modooagent/ |
+| 대표 도메인 | https://modooagent.co.kr/ |
+| 보조 URL | https://mrpark10-creator.github.io/modooagent/ (github.io 주소는 대표 도메인으로 리다이렉트) |
 | Pages 소스 | main 브랜치 / (root) |
 | HTTPS | 강제 적용 (Enforce HTTPS) |
 | 첫 커밋 | f596433 |
@@ -20,7 +21,7 @@
 - **Web3Forms 키를 발급받으면** index.html 의 `<input type="hidden" id="accessKeyField" name="access_key" value="">` 의 value만 채우면,
   페이지 이동 없이 AJAX로 전송되고 "문의가 정상 접수되었습니다."가 표시됩니다(메일 앱 불필요).
 
-## 커스텀 도메인(modooagent.com) 연결 절차
+## 커스텀 도메인(modooagent.co.kr) 연결 절차
 
 1. 도메인 관리(후이즈 등) DNS 설정에서 아래 레코드 입력
 
@@ -39,11 +40,11 @@
    | --- | --- | --- |
    | CNAME | www | mrpark10-creator.github.io |
 
-2. DNS 전파 확인(10분~수 시간): `nslookup modooagent.com` → 185.199.108~111.153
-3. GitHub 저장소 → Settings → Pages → Custom domain 에 `modooagent.com` 입력 후 Save
-   (이때 저장소에 CNAME 파일이 자동 생성됩니다)
+2. DNS 전파 확인(10분~수 시간): `nslookup modooagent.co.kr` → 185.199.108~111.153
+3. GitHub 저장소 → Settings → Pages → Custom domain 에 `modooagent.co.kr` 입력 후 Save
+   (저장소 루트의 CNAME 파일에 `modooagent.co.kr` 이 들어 있어 커밋만으로도 동일하게 적용됩니다)
 4. DNS check 완료 후 **Enforce HTTPS** 체크
-5. 확인: https://modooagent.com 200 응답, https://www.modooagent.com 도 리다이렉트 확인
+5. 확인: https://modooagent.co.kr 200 응답, https://www.modooagent.co.kr 도 리다이렉트 확인
 
 > 주의: DNS를 설정하기 전에 Custom domain을 먼저 입력하면 기존 github.io 주소도 도메인으로 넘어가 일시적으로 접속이 끊깁니다.
 > 순서는 반드시 1번(DNS) → 3번(Custom domain) 입니다.
