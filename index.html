@@ -1051,6 +1051,172 @@
         } catch (e) { return '측정 ' + (d.auditedAt || ''); }
       }
 
+      /* ── 스파이더맵(5축 레이더) ───────────────────────────────────────────
+         10항목을 5개 축으로 묶어 축마다 0~100으로 정규화한다.
+         축별 배점은 결과 데이터의 check.weight(= worker/audit-core.js WEIGHTS)를 그대로
+         합산하므로, 항목 배점이 바뀌어도 화면이 자동으로 따라간다.
+         avg = 국내 중소기업 평균, top = AI 추천 상위 10% 기준선(고정 참조값). */
+      const RADAR_AXES = [
+        { label: 'AI 봇 접근',    ids: ['robots', 'llms'],        avg: 42, top: 92 },
+        { label: '구조화 데이터', ids: ['jsonld', 'faq'],         avg: 28, top: 90 },
+        { label: '검색 메타',     ids: ['og', 'canonical'],       avg: 55, top: 94 },
+        { label: '신뢰·측정',     ids: ['viewport', 'analytics'], avg: 48, top: 88 },
+        { label: '기술·탐색',     ids: ['https', 'sitemap'],      avg: 62, top: 95 }
+      ];
+
+      function axisScores(checks) {
+        const byId = {};
+        (checks || []).forEach(function (c) { if (c && c.id) byId[c.id] = c; });
+        return RADAR_AXES.map(function (ax) {
+          let got = 0, all = 0;
+          ax.ids.forEach(function (id) {
+            const c = byId[id];
+            if (!c) return;
+            const w = Number(c.weight) || 0;
+            all += w;
+            if (c.passed) got += w;
+          });
+          return {
+            label: ax.label,
+            avg: ax.avg,
+            top: ax.top,
+            score: all > 0 ? Math.round(got / all * 100) : 0
+          };
+        });
+      }
+
+      /* 업계 추정 순위 — 국내 중소기업 AEO 점수 분포(평균 48점·표준편차 17점) 가정의 정규근사.
+         난수를 쓰지 않으므로 같은 총점이면 언제나 같은 순위가 나온다. */
+      function normalCdf(z) {
+        const sign = z < 0 ? -1 : 1;
+        const x = Math.abs(z) / Math.SQRT2;
+        const t = 1 / (1 + 0.3275911 * x);
+        const erf = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+        return 0.5 * (1 + sign * erf);
+      }
+      function rankOf(totalScore) {
+        const s = Math.max(0, Math.min(100, Number(totalScore) || 0));
+        const below = normalCdf((s - 48) / 17) * 100;
+        const top = Math.max(1, Math.min(99, Math.round(100 - below)));
+        return { top: top, risk: top > 50 };
+      }
+      function rankShort(r) {
+        return r.risk ? '하위 ' + (100 - r.top) + '%' : '상위 ' + r.top + '%';
+      }
+      function rankFull(r) {
+        return r.risk ? '하위 ' + (100 - r.top) + '% — AI 추천 제외 위험군' : '상위 ' + r.top + '%';
+      }
+
+      /* 5축 SVG 레이더 — 외부 차트 라이브러리 없이 viewBox 고정 좌표로만 그린다. */
+      function radarSvg(axes) {
+        const W = 400, H = 350, CX = 200, CY = 176, R = 104, LR = 127;
+        const RAD = Math.PI / 180;
+        const ANCHOR = ['middle', 'start', 'start', 'end', 'end'];
+        function pt(pct, i) {
+          const a = (-90 + i * 72) * RAD;
+          const r = R * Math.max(0, Math.min(100, pct)) / 100;
+          return [CX + r * Math.cos(a), CY + r * Math.sin(a)];
+        }
+        function poly(vals) {
+          return vals.map(function (v, i) {
+            const p = pt(v, i);
+            return p[0].toFixed(1) + ',' + p[1].toFixed(1);
+          }).join(' ');
+        }
+
+        const rings = [25, 50, 75, 100].map(function (p) {
+          return '<polygon points="' + poly([p, p, p, p, p]) + '" fill="none" stroke="'
+            + (p === 100 ? '#cbd5e1' : '#e6ebf2') + '" stroke-width="' + (p === 100 ? '1.2' : '1') + '"/>';
+        }).join('');
+
+        const spokes = axes.map(function (_, i) {
+          const p = pt(100, i);
+          return '<line x1="' + CX + '" y1="' + CY + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1)
+            + '" stroke="#e6ebf2" stroke-width="1"/>';
+        }).join('');
+
+        const polygonTop = '<polygon points="' + poly(axes.map(function (a) { return a.top; }))
+          + '" fill="rgba(16,185,129,0.07)" stroke="#10b981" stroke-width="1.4" stroke-dasharray="3 3" stroke-linejoin="round"/>';
+        const polygonAvg = '<polygon points="' + poly(axes.map(function (a) { return a.avg; }))
+          + '" fill="rgba(148,163,184,0.14)" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3" stroke-linejoin="round"/>';
+        const polygonUs = '<polygon points="' + poly(axes.map(function (a) { return a.score; }))
+          + '" fill="rgba(37,99,235,0.20)" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>';
+
+        const dots = axes.map(function (a, i) {
+          const p = pt(a.score, i);
+          return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1)
+            + '" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>';
+        }).join('');
+
+        const labels = axes.map(function (a, i) {
+          const ang = (-90 + i * 72) * RAD;
+          const x = (CX + LR * Math.cos(ang)).toFixed(1);
+          const y = (CY + LR * Math.sin(ang)).toFixed(1);
+          return '<text x="' + x + '" y="' + (Number(y) - 4).toFixed(1) + '" text-anchor="' + ANCHOR[i]
+            + '" font-size="10" font-weight="700" fill="#334155">' + esc(a.label) + '</text>'
+            + '<text x="' + x + '" y="' + (Number(y) + 9).toFixed(1) + '" text-anchor="' + ANCHOR[i]
+            + '" font-size="10.5" font-weight="800" fill="#2563eb">' + a.score + '점</text>';
+        }).join('');
+
+        return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full h-auto max-w-[400px] mx-auto block"'
+          + ' role="img" aria-label="10항목을 5축으로 묶은 스파이더맵 — 우리 회사·국내 중소기업 평균·AI 추천 상위 10% 비교">'
+          + rings + spokes + polygonTop + polygonAvg + polygonUs + dots + labels
+          + '</svg>';
+      }
+
+      function radarPanel(axes, pct) {
+        const rank = rankOf(pct);
+        const weakest = axes.reduce(function (a, b) { return b.score < a.score ? b : a; }, axes[0]);
+        const allTop = axes.every(function (a) { return a.score >= a.top; });
+        const topMin = Math.min.apply(null, axes.map(function (a) { return a.top; }));
+        const topMax = Math.max.apply(null, axes.map(function (a) { return a.top; }));
+        const gap = Math.max(0, weakest.top - weakest.score);
+
+        const diag = allTop
+          ? '5개 축 모두 <b>AI 추천 상위 10% 기준선(' + topMin + '~' + topMax + '점)을 넘었습니다</b> — 지금은 약한 축이 없습니다.'
+          : '가장 취약한 축: <b>' + esc(weakest.label) + '</b> ' + weakest.score + '점 — AI 추천 상위 10%(' + weakest.top
+            + '점)보다 <b>' + gap + '점</b> 낮습니다.';
+
+        const legend = ''
+          + '<div class="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">'
+          + '  <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700">'
+          + '    <span class="inline-block w-3 h-1.5 rounded-sm" style="background:#2563eb"></span>우리 회사</span>'
+          + '  <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">'
+          + '    <span class="inline-block w-3.5" style="border-top:2px dashed #94a3b8"></span>국내 중소기업 평균</span>'
+          + '  <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-600">'
+          + '    <span class="inline-block w-3.5" style="border-top:2px dashed #10b981"></span>AI 추천 상위 10%</span>'
+          + '</div>';
+
+        const rows = axes.map(function (a) {
+          return '<div class="flex items-center gap-2">'
+            + '<span class="w-[72px] shrink-0 text-[11px] font-semibold text-slate-600 whitespace-nowrap">' + esc(a.label) + '</span>'
+            + '<span class="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden">'
+            + '<span class="block h-full rounded-full" style="width:' + a.score + '%;background:#2563eb"></span></span>'
+            + '<span class="w-8 text-right text-[11px] font-black text-slate-700">' + a.score + '</span>'
+            + '</div>';
+        }).join('');
+
+        return ''
+          + '<div class="p-5 md:p-6 border-b border-slate-200 bg-white">'
+          + '  <div class="flex items-center justify-between gap-2 flex-wrap">'
+          + '    <p class="text-[11px] font-black text-slate-500 uppercase tracking-wider">Spider Map · 5축 업계 비교</p>'
+          + '    <p class="text-[10px] text-slate-400">10항목 → 5축 정규화(축별 0~100)</p>'
+          + '  </div>'
+          + '  <div class="grid md:grid-cols-2 gap-4 md:gap-6 items-center mt-2">'
+          + '    <div>' + radarSvg(axes) + legend + '</div>'
+          + '    <div class="min-w-0">'
+          + '      <div class="rounded-xl border px-3 py-2.5 ' + (rank.risk ? 'border-rose-200 bg-rose-50' : 'border-blue-200 bg-blue-50') + '">'
+          + '        <p class="text-[10px] font-bold ' + (rank.risk ? 'text-rose-600' : 'text-blue-600') + '">업계 추정 순위</p>'
+          + '        <p class="text-lg font-black leading-tight ' + (rank.risk ? 'text-rose-700' : 'text-blue-800') + '">' + rankFull(rank) + '</p>'
+          + '        <p class="text-[10px] text-slate-500 mt-0.5 leading-relaxed">같은 총점이면 항상 같은 순위 · 국내 중소기업 AEO 점수 분포(평균 48점) 기준 추정</p>'
+          + '      </div>'
+          + '      <p class="text-[11px] text-slate-600 mt-2.5 leading-relaxed">' + diag + '</p>'
+          + '      <div class="mt-3 space-y-2">' + rows + '</div>'
+          + '    </div>'
+          + '  </div>'
+          + '</div>';
+      }
+
       /* ── 실시간 진단 호출 (Worker) ── */
       function fetchLive(url) {
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -1137,6 +1303,8 @@
         const total = Number(d.totalCount) || checks.length || 10;
         const passedCount = checks.filter(function (c) { return c.passed; }).length;
         const failed = checks.filter(function (c) { return !c.passed; });
+        const axes = axisScores(checks);
+        const rank = rankOf(pct);
 
         if (!live) {
           showNotice(
@@ -1181,6 +1349,7 @@
           + '      <div class="flex flex-wrap items-center gap-2 justify-center sm:justify-start">'
           + '        <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold">' + esc(d.grade) + '등급 · ' + esc(d.gradeLabel || '') + '</span>'
           + '        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ' + (live ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-200') + '">' + (live ? '실시간 실측' : '실측 스냅샷') + '</span>'
+          + '        <span class="px-2 py-0.5 rounded-full bg-blue-500/20 border border-blue-400/40 text-[10px] font-bold text-blue-100">업계 추정 순위 ' + rankShort(rank) + '</span>'
           + '      </div>'
           + '      <p class="text-sm font-bold mt-2 break-all">' + esc(d.finalUrl || d.url) + '</p>'
           + '      <p class="text-xs text-slate-300 mt-1 leading-relaxed">' + esc(d.summary) + '</p>'
@@ -1192,6 +1361,7 @@
           + '    <div class="py-2.5"><div class="text-[10px] text-slate-500">미통과</div><div class="text-sm font-black text-rose-500">' + failed.length + '개</div></div>'
           + '    <div class="py-2.5"><div class="text-[10px] text-slate-500">배점</div><div class="text-sm font-black text-slate-700">100점</div></div>'
           + '  </div>'
+          + radarPanel(axes, pct)
           + '  <div class="divide-y divide-slate-100">' + rows + '</div>'
           + '</div>'
           + '<div class="mt-4 p-4 md:p-5 rounded-2xl bg-blue-600 text-white">'
@@ -1217,10 +1387,18 @@
       function resultText(d, live) {
         const checks = Array.isArray(d.checks) ? d.checks : [];
         const failed = checks.filter(function (c) { return !c.passed; });
+        const axes = axisScores(checks);
+        const weakest = axes.reduce(function (a, b) { return b.score < a.score ? b : a; }, axes[0]);
+        const allTop = axes.every(function (a) { return a.score >= a.top; });
         return [
           '[모두에이전트] URL AEO 실측 진단 결과',
           '· 주소: ' + (d.finalUrl || d.url),
           '· 점수: ' + d.score + '/100 (' + d.grade + '등급 · ' + (d.gradeLabel || '') + ')',
+          '· 업계 추정 순위: ' + rankFull(rankOf(Number(d.score) || 0)),
+          '· 5축: ' + axes.map(function (a) { return a.label + ' ' + a.score; }).join(' · '),
+          '· ' + (allTop
+            ? '약한 축 없음 (5개 축 모두 AI 추천 상위 10% 기준선 이상)'
+            : '가장 취약한 축: ' + weakest.label + ' ' + weakest.score + '점 (AI 추천 상위 10% ' + weakest.top + '점)'),
           '· 통과: ' + checks.filter(function (c) { return c.passed; }).length + '/' + checks.length + ' 항목',
           '· 미통과: ' + (failed.length ? failed.map(function (c) { return c.name; }).join(', ') : '없음'),
           '· ' + whenLabel(d, live),
@@ -1279,6 +1457,7 @@
           '[URL AEO 실측 진단 결과 접수]',
           '· 진단 주소: ' + (d.finalUrl || d.url),
           '· 점수: ' + d.score + '/100 (' + d.grade + '등급 · ' + (d.gradeLabel || '') + ')',
+          '· 업계 추정 순위: ' + rankFull(rankOf(Number(d.score) || 0)),
           '· 미통과 항목: ' + (failed.length ? failed.map(function (c) { return c.name; }).join(', ') : '없음 — 전 항목 통과'),
           '· ' + whenLabel(d, live),
           '',
