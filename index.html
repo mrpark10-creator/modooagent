@@ -107,13 +107,19 @@
       </div>
       <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-600">
         <a href="#services" class="hover:text-blue-600 transition">서비스 안내</a>
+        <a href="/pdm/" class="hover:text-blue-600 transition font-bold text-slate-800">모두PDM</a>
         <a href="#aeo-diag" class="hover:text-blue-600 transition">AEO 자가진단</a>
         <a href="#pricing" class="hover:text-blue-600 transition">도입 패키지</a>
         <a href="#faq" class="hover:text-blue-600 transition">FAQ</a>
       </nav>
-      <a href="#contact" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow-sm transition">
-        문의하기
-      </a>
+      <div class="flex items-center gap-2">
+        <a href="/pdm/" class="md:hidden px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-lg transition whitespace-nowrap">
+          <i class="fa-solid fa-industry text-blue-600"></i> 모두PDM
+        </a>
+        <a href="#contact" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow-sm transition whitespace-nowrap">
+          문의하기
+        </a>
+      </div>
     </div>
   </header>
 
@@ -201,6 +207,29 @@
         </ul>
       </div>
     </div>
+  </section>
+
+  <!-- 모두PDM 서브페이지 연결 배너 -->
+  <section class="px-4 pb-4 max-w-6xl mx-auto">
+    <a href="/pdm/" class="block bg-slate-900 hover:bg-slate-800 rounded-3xl p-6 md:p-8 shadow-md transition group">
+      <div class="flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
+        <div class="flex-1">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-blue-200 text-[11px] font-bold mb-3">
+            <i class="fa-solid fa-industry"></i> 중소 제조사 전용 · 5영업일 구축
+          </span>
+          <h3 class="text-xl md:text-2xl font-extrabold text-white mb-2">모두PDM — 구버전 도면 사고 · 설계변경 누락 0건</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            도면 버전·경량 BOM·ECN 전자결재·AI 검색을 5영업일 안에. 기존 PDM을 갈아엎지 않고 AI만 얹는 무교체 애드온도 있습니다.
+            팀 정액 월 25만 원부터, 현장 조회(Viewer) 무제한 무료.
+          </p>
+        </div>
+        <div class="shrink-0">
+          <span class="inline-flex items-center gap-2 px-5 py-3 bg-blue-600 group-hover:bg-blue-500 text-white text-sm font-bold rounded-xl transition">
+            모두PDM 자세히 보기 <i class="fa-solid fa-arrow-right"></i>
+          </span>
+        </div>
+      </div>
+    </a>
   </section>
 
   <!-- Interactive AEO Calculator Section -->
