@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>모두에이전트 (ModooAgent) - 대한민국 AI 에이전트 & AEO 최적화 파트너</title>
+  <meta name="description" content="전 국민 모두의 AI 시대, 기업 맞춤형 AI 에이전트 구축 및 검색에서 추천으로 이어지는 AEO(에이전트 최적화) 컨설팅을 제공합니다.">
+  
+  <!-- Schema.org JSON-LD (AI 가독성 극대화) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "모두에이전트 (ModooAgent)",
+    "description": "국산 AI 모델 기반 특화 AI 에이전트 구축, B2B 기업 AEO(에이전트 최적화) 컨설팅 및 실무 출강 전문 기업",
+    "url": "https://modooagent.com",
+    "email": "mrpark10@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "부산광역시",
+      "addressCountry": "KR"
+    },
+    "serviceType": [
+      "AI 에이전트 구축 및 마켓플레이스 연동",
+      "B2B 중소기업 AEO(에이전트 최적화) 컨설팅",
+      "모두의 AI 실무 활용 및 임직원 AX 출강",
+      "제조·공공 특화 폐쇄형 AI 솔루션"
+    ]
+  }
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    body { font-family: 'Pretendard', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+  <!-- Header / Navigation -->
+  <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-lg shadow-sm">M</div>
+        <span class="font-extrabold text-xl tracking-tight text-slate-900">모두에이전트 <span class="text-blue-600 text-sm font-semibold">ModooAgent</span></span>
+      </div>
+      <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-600">
+        <a href="#services" class="hover:text-blue-600 transition">서비스 안내</a>
+        <a href="#aeo-diag" class="hover:text-blue-600 transition">AEO 자가진단</a>
+        <a href="#pricing" class="hover:text-blue-600 transition">도입 패키지</a>
+      </nav>
+      <a href="#contact" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow-sm transition">
+        문의하기
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="py-16 md:py-24 px-4 bg-gradient-to-b from-blue-50/50 via-white to-slate-50">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-semibold mb-6">
+        <span class="w-2 h-2 rounded-full bg-blue-600 animate-ping"></span>
+        2026 대한민국 전 국민 「모두의 AI」 공식 오픈
+      </div>
+      <h1 class="text-3xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight md:leading-snug mb-6">
+        검색(SEO)의 시대는 끝났습니다.<br>
+        이제 <span class="text-blue-600">AI 에이전트가 골라주는 회사</span>가 승리합니다.
+      </h1>
+      <p class="text-base md:text-lg text-slate-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+        카카오톡 톡톡박사부터 챗GPT까지, 고객은 더 이상 링크 10개를 일일이 클릭하지 않습니다.<br class="hidden md:inline">
+        우리 회사의 제품·기술·실적을 AI가 읽고 바로 추천하도록 만드는 <strong>AEO(에이전트 최적화)</strong> 파트너, 모두에이전트입니다.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a href="#aeo-diag" class="w-full sm:w-auto px-6 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2">
+          <span>우리 회사 AEO 1분 자가진단</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="#contact" class="w-full sm:w-auto px-6 py-3.5 bg-white hover:bg-slate-100 text-slate-700 font-bold border border-slate-300 rounded-xl transition flex items-center justify-center gap-2">
+          <i class="fa-regular fa-envelope text-blue-600"></i>
+          <span>무료 상담 문의</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Services -->
+  <section id="services" class="py-16 px-4 max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mb-3">모두에이전트 3대 핵심 솔루션</h2>
+      <p class="text-slate-500 text-sm md:text-base">개인 비서부터 기업용 AX(인공지능 전환)까지 검증된 방법론으로 연결합니다.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Service 1 -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-4">
+          <i class="fa-solid fa-magnifying-glass-chart"></i>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">B2B 기업 AEO 최적화</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+          이미지·PDF로 갇혀 있는 회사 카탈로그와 설비 스펙을 AI가 읽을 수 있는 구조화 데이터(Schema/API)로 전면 정비하여 AI 추천 1순위로 올립니다.
+        </p>
+        <ul class="text-xs text-slate-500 space-y-1.5 border-t border-slate-100 pt-3">
+          <li>✔ Schema.org (JSON-LD) 데이터 마크업</li>
+          <li>✔ 톡톡박사·챗GPT 추천 노출 진단</li>
+          <li>✔ 온라인 견적·문의 연동 브릿지</li>
+        </ul>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-xl mb-4">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">특화 AI 에이전트 구축</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+          카카오 마켓플레이스 및 기업 내부 업무에 맞춘 맞춤형 AI 에이전트를 개발합니다. 제조 견적, 입찰 공고 매칭, 고객 응대를 자동화합니다.
+        </p>
+        <ul class="text-xs text-slate-500 space-y-1.5 border-t border-slate-100 pt-3">
+          <li>✔ 카카오톡 채널 연계 에이전트</li>
+          <li>✔ 2027 정부 500억 지원사업 컨설팅</li>
+          <li>✔ MCP(Model Context Protocol) 도구 연동</li>
+        </ul>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-xl mb-4">
+          <i class="fa-solid fa-chalkboard-user"></i>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">모두의 AI 실무 출강·교육</h3>
+        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+          공공기관, 상공회의소, 중소기업 임직원을 대상으로 전 국민 AI를 업무에 200% 활용하는 실무 특강 및 워크숍을 진행합니다.
+        </p>
+        <ul class="text-xs text-slate-500 space-y-1.5 border-t border-slate-100 pt-3">
+          <li>✔ 톡톡박사로 지원금·공공문서 10분 컷</li>
+          <li>✔ 중소기업 업무 자동화 실습</li>
+          <li>✔ 사내 기밀 유출 방지 AI 보안 가이드</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive AEO Calculator Section -->
+  <section id="aeo-diag" class="py-16 px-4 bg-slate-100 border-y border-slate-200">
+    <div class="max-w-3xl mx-auto bg-white p-6 md:p-8 rounded-3xl shadow-md border border-slate-200">
+      <div class="text-center mb-6">
+        <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">AEO Self-Assessment</span>
+        <h2 class="text-2xl font-black text-slate-900 mt-1">우리 회사 AEO 10항목 자가진단표</h2>
+        <p class="text-slate-500 text-xs md:text-sm mt-1">해당되는 항목을 체크하시면 AI 시대 우리 회사의 노출 경쟁력을 즉시 계산합니다.</p>
+      </div>
+
+      <div class="space-y-3" id="checklist">
+        <!-- 10 checklist items -->
+        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer transition">
+          <input type="checkbox" class="diag-item mt-1 w-4 h-4 text-blue-600 rounded" onchange="calculateScore()">
+          <span class="text-sm text-slate-700">1. 회사 소개·제품·설비 스펙이 통짜 이미지가 아닌 <strong>HTML 텍스트·표</strong>로 작성되어 있다.</span>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer transition">
+          <input type="checkbox" class="diag-item mt-1 w-4 h-4 text-blue-600 rounded" onchange="calculateScore()">
+          <span class="text-sm text-slate-700">2. PDF 카탈로그의 핵심 품목·공차·재질·MOQ가 <strong>웹페이지 본문</strong>에도 풀려 있다.</span>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer transition">
+          <input type="checkbox" class="diag-item mt-1 w-4 h-4 text-blue-600 rounded" onchange="calculateScore()">
+          <span class="text-sm text-slate-700">3. 웹페이지에 <strong>Schema.org (JSON-LD)</strong> 구조화 데이터가 적용되어 있다.</span>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer transition">
+          <input type="checkbox" class="diag-item mt-1 w-4 h-4 text-blue-600 rounded" onchange="calculateScore()">
+          <span class="text-sm text-slate-700">4. 웹사이트 로봇 설정(robots.txt)이 주요 AI 검색 크롤러를 차단하지 않고 열려 있다.</span>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer transition">
+          <input type="checkbox" class="diag-item mt-1 w-4 h-4 text-blue-600 rounded" onchange="calculateScore()">
+          <span class="text-sm text-slate-700">5. 회사명·주소·연락처가 포털 지도 및 사업자등록증과 <strong>100% 일치</strong>한다.</span>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer transition">
+          <input type="checkbox" class="diag-item mt-1 w-4 h-4 text-blue-600 rounded" onchange="calculateScore()">
+          <span class="text-sm text-slate-700">6. ISO·특허·벤처·납품 레퍼런스 등 <strong>공인 검증 근거</strong>가 텍스트로 명확히 게재되어 있다.</span>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer transition">
+          <input type="checkbox" class="diag-item mt-1 w-4 h-4 text-blue-600 rounded" onchange="calculateScore()">
+          <span class="text-sm text-slate-700">7. 최근 6개월 이내 <strong>업데이트된 실적·공지·FAQ</strong>가 홈페이지에 운영 중이다.</span>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer transition">
+          <input type="checkbox" class="diag-item mt-1 w-4 h-4 text-blue-600 rounded" onchange="calculateScore()">
+          <span class="text-sm text-slate-700">8. 고객이 조건(규격·수량·납기)을 입력해 즉시 발송하는 <strong>온라인 견적/문의 폼</strong>이 있다.</span>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer transition">
+          <input type="checkbox" class="diag-item mt-1 w-4 h-4 text-blue-600 rounded" onchange="calculateScore()">
+          <span class="text-sm text-slate-700">9. 카카오톡 채널이나 API로 <strong>실시간 상담·문의 연동</strong>이 가능하다.</span>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer transition">
+          <input type="checkbox" class="diag-item mt-1 w-4 h-4 text-blue-600 rounded" onchange="calculateScore()">
+          <span class="text-sm text-slate-700">10. 톡톡박사·챗GPT 등에서 우리 지역+업종 질문 시 <strong>우리 회사가 실제로 추천</strong>된다.</span>
+        </label>
+      </div>
+
+      <!-- Score Box -->
+      <div class="mt-6 p-4 rounded-2xl bg-blue-50 border border-blue-200 text-center">
+        <div class="text-sm font-semibold text-blue-900">자가진단 점수: <span id="scoreText" class="text-2xl font-black text-blue-600">0</span> / 100점</div>
+        <div id="gradeText" class="text-xs md:text-sm text-blue-700 mt-1 font-medium">항목을 체크해 보세요. 60점 미만이면 AI 추천에서 누락될 위험이 큽니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Packages -->
+  <section id="pricing" class="py-16 px-4 max-w-5xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mb-2">투명한 AEO 도입 패키지</h2>
+      <p class="text-slate-500 text-sm">기업 규모와 환경에 맞춰 1~2주 만에 AI 최적화를 완료합니다.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-bold text-slate-400">기초 진단 및 정비</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-1">Lite 패키지</h3>
+          <div class="text-2xl font-black text-blue-600 mt-3">150만 원 <span class="text-xs font-normal text-slate-400">/ 1회</span></div>
+          <p class="text-xs text-slate-500 mt-1">구축 기간: 1주일</p>
+          <ul class="text-xs text-slate-600 space-y-2 mt-4">
+            <li>✔ AEO 10항목 정밀 진단 리포트</li>
+            <li>✔ 핵심 제품·설비 스펙 HTML 구조화</li>
+            <li>✔ 모바일 온라인 견적 폼 구축</li>
+            <li>✔ 검색 크롤러(robots.txt) 점검</li>
+          </ul>
+        </div>
+        <a href="#contact" class="mt-6 block text-center py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition">상담 신청</a>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border-2 border-blue-600 shadow-md flex flex-col justify-between relative">
+        <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 bg-blue-600 text-white text-[11px] font-bold rounded-full">가장 인기</span>
+        <div>
+          <span class="text-xs font-bold text-blue-600">완전 연동형</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-1">Standard 패키지</h3>
+          <div class="text-2xl font-black text-blue-600 mt-3">280만 원 <span class="text-xs font-normal text-slate-400">/ 1회</span></div>
+          <p class="text-xs text-slate-500 mt-1">구축 기간: 2주일</p>
+          <ul class="text-xs text-slate-600 space-y-2 mt-4">
+            <li>✔ Lite 패키지 전체 포함</li>
+            <li>✔ Schema.org (JSON-LD) 풀 세팅</li>
+            <li>✔ 카카오톡 채널 상담 및 알림 연동</li>
+            <li>✔ 에이전트 마켓플레이스 연동 사전 준비</li>
+          </ul>
+        </div>
+        <a href="#contact" class="mt-6 block text-center py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition">선택하기</a>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-bold text-slate-400">지속 관리 옵션</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-1">월간 순위 관리</h3>
+          <div class="text-2xl font-black text-slate-800 mt-3">월 25만 원</div>
+          <p class="text-xs text-slate-500 mt-1">구독형 관리 서비스</p>
+          <ul class="text-xs text-slate-600 space-y-2 mt-4">
+            <li>✔ 월 1회 주요 AI 추천 노출 리포트</li>
+            <li>✔ 신규 납품 실적 및 설비 최신화</li>
+            <li>✔ 신규 AI 에이전트 채널 추가 반영</li>
+            <li>✔ 분기별 기술 자문</li>
+          </ul>
+        </div>
+        <a href="#contact" class="mt-6 block text-center py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition">문의하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form Section (Direct to Gmail: mrpark10@gmail.com via Formspree/Web3Forms/Mailto) -->
+  <section id="contact" class="py-16 px-4 bg-slate-900 text-white">
+    <div class="max-w-xl mx-auto">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl md:text-3xl font-extrabold mb-2">무료 1차 AEO 진단 & 도입 문의</h2>
+        <p class="text-slate-400 text-sm">회사명과 연락처를 남겨주시면, 귀사 업종 키워드로 주요 AI에서 추천되는지 무료 진단해 드립니다.</p>
+      </div>
+
+      <!-- In-page Form submitting directly to mrpark10@gmail.com via Web3Forms API (Free, no backend) -->
+      <form id="inquiryForm" action="https://api.web3forms.com/submit" method="POST" class="space-y-4 bg-slate-800/80 p-6 rounded-2xl border border-slate-700">
+        <!-- Access Key: Web3Forms 키를 발급받으면 아래 값만 교체하면 폼 전송이 바로 동작합니다. 비어 있으면 mailto 자동 전환. -->
+        <input type="hidden" id="accessKeyField" name="access_key" value="">
+        <input type="hidden" name="subject" value="[모두에이전트] 신규 홈페이지 문의가 접수되었습니다">
+        <input type="hidden" name="to_email" value="mrpark10@gmail.com">
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">회사명 / 직함 *</label>
+          <input type="text" name="company" required placeholder="예: (주)한국정밀 / 대표" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-700 border border-slate-600 text-white text-sm focus:outline-none focus:border-blue-500">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">연락처 *</label>
+            <input type="tel" name="phone" required placeholder="010-0000-0000" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-700 border border-slate-600 text-white text-sm focus:outline-none focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">이메일 *</label>
+            <input type="email" name="email" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-700 border border-slate-600 text-white text-sm focus:outline-none focus:border-blue-500">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">관심 분야</label>
+          <select name="service" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-700 border border-slate-600 text-white text-sm focus:outline-none focus:border-blue-500">
+            <option value="AEO최적화">AEO(에이전트 최적화) 기업 무료 진단</option>
+            <option value="특화에이전트">특화 AI 에이전트 구축 / 마켓플레이스</option>
+            <option value="실무출강">모두의 AI 실무 활용 임직원 출강</option>
+            <option value="기타">기타 파트너십 문의</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">문의 내용 / 홈페이지 주소</label>
+          <textarea name="message" rows="3" placeholder="현재 운영 중인 홈페이지 주소나 궁금하신 점을 편하게 남겨주세요." class="w-full px-3.5 py-2.5 rounded-lg bg-slate-700 border border-slate-600 text-white text-sm focus:outline-none focus:border-blue-500"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg shadow-md transition text-sm flex items-center justify-center gap-2">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>무료 진단 및 상담 신청하기</span>
+        </button>
+        <p class="text-[11px] text-center text-slate-400 mt-2">
+          접수 즉시 전담 컨설턴트(mrpark10@gmail.com)에게 안전하게 전달됩니다.
+        </p>
+
+        <!-- 전송 결과/대체 안내 -->
+        <div id="formStatus" class="hidden text-xs leading-relaxed rounded-lg p-3 border"></div>
+      </form>
+
+      <!-- Direct Mail Fallback -->
+      <div class="mt-6 text-center text-xs text-slate-400">
+        직접 이메일 문의: <a href="mailto:mrpark10@gmail.com" class="text-blue-400 hover:underline">mrpark10@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 px-4 bg-slate-950 text-slate-500 text-xs border-t border-slate-800">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-300">모두에이전트 (ModooAgent)</span>
+        <span>|</span>
+        <span>대표 이메일: mrpark10@gmail.com</span>
+      </div>
+      <div>
+        © 2026 ModooAgent. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script: 문의 폼 전송 (Web3Forms 키 없으면 메일 앱으로 자동 연결) -->
+  <script>
+    (function () {
+      const CONTACT_EMAIL = 'mrpark10@gmail.com';
+      const form = document.getElementById('inquiryForm');
+      const keyField = document.getElementById('accessKeyField');
+      const statusBox = document.getElementById('formStatus');
+      if (!form) return;
+
+      const PLACEHOLDERS = ['', 'YOUR_ACCESS_KEY_HERE', 'YOUR_KEY', 'undefined', 'null'];
+
+      function hasValidKey() {
+        const v = (keyField && keyField.value ? keyField.value : '').trim();
+        return v !== '' && PLACEHOLDERS.indexOf(v) === -1;
+      }
+
+      function showStatus(text, tone) {
+        if (!statusBox) return;
+        statusBox.className = 'text-xs leading-relaxed rounded-lg p-3 border ' + (tone === 'ok'
+          ? 'bg-emerald-900/40 border-emerald-600 text-emerald-100'
+          : 'bg-blue-900/40 border-blue-600 text-blue-100');
+        statusBox.innerHTML = text;
+        statusBox.classList.remove('hidden');
+      }
+
+      function buildMailto() {
+        const val = (name) => {
+          const el = form.elements[name];
+          return el && el.value ? String(el.value).trim() : '';
+        };
+        const company = val('company') || '(미기재)';
+        const phone = val('phone') || '(미기재)';
+        const email = val('email') || '(미기재)';
+        const service = val('service') || '(미선택)';
+        const message = val('message') || '(없음)';
+
+        const subject = '[모두에이전트] 무료 AEO 진단 문의 - ' + company;
+        const body = [
+          '회사명 / 직함: ' + company,
+          '연락처: ' + phone,
+          '이메일: ' + email,
+          '관심 분야: ' + service,
+          '',
+          '문의 내용 / 홈페이지 주소:',
+          message,
+          '',
+          '---',
+          '모두에이전트 홈페이지 문의 폼에서 발송되었습니다.'
+        ].join('\n');
+
+        return 'mailto:' + CONTACT_EMAIL
+          + '?subject=' + encodeURIComponent(subject)
+          + '&body=' + encodeURIComponent(body);
+      }
+
+      form.addEventListener('submit', function (e) {
+        if (!hasValidKey()) {
+          // Web3Forms 키가 아직 없을 때: 메일 앱으로 내용을 그대로 넘겨 끊김 없이 접수
+          e.preventDefault();
+          const link = buildMailto();
+          showStatus(
+            '메일 앱에서 전송 창을 엽니다. 창이 열리지 않으면 '
+            + '<a class="underline font-semibold" href="' + link + '">여기를 눌러 메일로 보내주세요</a> '
+            + '또는 <a class="underline font-semibold" href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a> 로 직접 연락 주셔도 됩니다.',
+            'info'
+          );
+          window.location.href = link;
+          return;
+        }
+
+        // Web3Forms AJAX 전송 (페이지 이동 없이 결과 표시)
+        e.preventDefault();
+        const btn = form.querySelector('button[type="submit"]');
+        const original = btn ? btn.innerHTML : '';
+        if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>전송 중...</span>'; }
+
+        fetch(form.action, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form)
+        }).then(function (r) { return r.json(); }).then(function (data) {
+          if (data && data.success) {
+            form.reset();
+            showStatus('문의가 정상 접수되었습니다. 영업일 기준 1일 내에 회신드립니다.', 'ok');
+            if (btn) { btn.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>접수 완료</span>'; btn.disabled = false; }
+          } else {
+            throw new Error((data && data.message) || '전송 실패');
+          }
+        }).catch(function () {
+          const link = buildMailto();
+          showStatus(
+            '자동 접수가 지연되고 있습니다. '
+            + '<a class="underline font-semibold" href="' + link + '">메일로 바로 보내기</a>를 눌러 주시면 확실하게 전달됩니다.',
+            'info'
+          );
+          if (btn) { btn.innerHTML = original; btn.disabled = false; }
+        });
+      });
+    })();
+  </script>
+
+  <!-- Script for Checklist Score Calculation -->
+  <script>
+    function calculateScore() {
+      const checkboxes = document.querySelectorAll('.diag-item');
+      let count = 0;
+      checkboxes.forEach(cb => { if(cb.checked) count++; });
+      const score = count * 10;
+      document.getElementById('scoreText').innerText = score;
+      
+      const grade = document.getElementById('gradeText');
+      if (score < 40) {
+        grade.innerText = '🚨 위험 (AI 투명인간): AI 에이전트 추천 후보군에서 완전히 누락될 가능성이 높습니다.';
+        grade.className = 'text-xs md:text-sm text-red-600 mt-1 font-bold';
+      } else if (score < 80) {
+        grade.innerText = '⚠️ 보완 필요: 일부 정보만 인식되어 경쟁사 대비 AI 추천 순위에서 밀릴 수 있습니다.';
+        grade.className = 'text-xs md:text-sm text-amber-600 mt-1 font-semibold';
+      } else {
+        grade.innerText = '🎉 우수 (AEO 준비 완료): 에이전트 추천과 마켓플레이스 연동에 최적화된 상태입니다.';
+        grade.className = 'text-xs md:text-sm text-emerald-600 mt-1 font-bold';
+      }
+    }
+  </script>
+</body>
+</html>
