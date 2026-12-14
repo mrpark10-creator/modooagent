@@ -1107,11 +1107,15 @@
         return r.risk ? '하위 ' + (100 - r.top) + '% — AI 추천 제외 위험군' : '상위 ' + r.top + '%';
       }
 
-      /* 5축 SVG 레이더 — 외부 차트 라이브러리 없이 viewBox 고정 좌표로만 그린다. */
+      /* 5축 SVG 레이더 — 외부 차트 라이브러리 없이 viewBox 고정 좌표로만 그린다.
+         축 라벨·점수는 SVG 안에 넣어 화면 크기와 무관하게 같은 비율로 스케일된다. */
       function radarSvg(axes) {
-        const W = 400, H = 350, CX = 200, CY = 176, R = 104, LR = 127;
+        const W = 420, H = 356, CX = 210, CY = 179, R = 100, LR = 124;
         const RAD = Math.PI / 180;
         const ANCHOR = ['middle', 'start', 'start', 'end', 'end'];
+        const allTop = axes.every(function (a) { return a.score >= a.top; });
+        const weakestIdx = axes.reduce(function (bi, a, i, arr) { return a.score < arr[bi].score ? i : bi; }, 0);
+
         function pt(pct, i) {
           const a = (-90 + i * 72) * RAD;
           const r = R * Math.max(0, Math.min(100, pct)) / 100;
@@ -1126,7 +1130,7 @@
 
         const rings = [25, 50, 75, 100].map(function (p) {
           return '<polygon points="' + poly([p, p, p, p, p]) + '" fill="none" stroke="'
-            + (p === 100 ? '#cbd5e1' : '#e6ebf2') + '" stroke-width="' + (p === 100 ? '1.2' : '1') + '"/>';
+            + (p === 100 ? '#cbd5e1' : '#e6ebf2') + '" stroke-width="' + (p === 100 ? '1.3' : '1') + '"/>';
         }).join('');
 
         const spokes = axes.map(function (_, i) {
@@ -1136,29 +1140,34 @@
         }).join('');
 
         const polygonTop = '<polygon points="' + poly(axes.map(function (a) { return a.top; }))
-          + '" fill="rgba(16,185,129,0.07)" stroke="#10b981" stroke-width="1.4" stroke-dasharray="3 3" stroke-linejoin="round"/>';
+          + '" fill="rgba(16,185,129,0.08)" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 3" stroke-linejoin="round"/>';
         const polygonAvg = '<polygon points="' + poly(axes.map(function (a) { return a.avg; }))
-          + '" fill="rgba(148,163,184,0.14)" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3" stroke-linejoin="round"/>';
+          + '" fill="rgba(148,163,184,0.16)" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" stroke-linejoin="round"/>';
         const polygonUs = '<polygon points="' + poly(axes.map(function (a) { return a.score; }))
-          + '" fill="rgba(37,99,235,0.20)" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>';
+          + '" fill="rgba(37,99,235,0.18)" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/>';
 
         const dots = axes.map(function (a, i) {
           const p = pt(a.score, i);
+          const weak = !allTop && i === weakestIdx;
           return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1)
-            + '" r="2.8" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>';
+            + '" r="' + (weak ? '4' : '3') + '" fill="' + (weak ? '#e11d48' : '#2563eb')
+            + '" stroke="#ffffff" stroke-width="1.4"/>';
         }).join('');
 
         const labels = axes.map(function (a, i) {
           const ang = (-90 + i * 72) * RAD;
           const x = (CX + LR * Math.cos(ang)).toFixed(1);
           const y = (CY + LR * Math.sin(ang)).toFixed(1);
-          return '<text x="' + x + '" y="' + (Number(y) - 4).toFixed(1) + '" text-anchor="' + ANCHOR[i]
-            + '" font-size="10" font-weight="700" fill="#334155">' + esc(a.label) + '</text>'
-            + '<text x="' + x + '" y="' + (Number(y) + 9).toFixed(1) + '" text-anchor="' + ANCHOR[i]
-            + '" font-size="10.5" font-weight="800" fill="#2563eb">' + a.score + '점</text>';
+          const weak = !allTop && i === weakestIdx;
+          const nameFill = weak ? '#be123c' : '#334155';
+          const scoreFill = weak ? '#e11d48' : '#2563eb';
+          return '<text x="' + x + '" y="' + (Number(y) - 5).toFixed(1) + '" text-anchor="' + ANCHOR[i]
+            + '" font-size="12" font-weight="700" fill="' + nameFill + '">' + esc(a.label) + '</text>'
+            + '<text x="' + x + '" y="' + (Number(y) + 10).toFixed(1) + '" text-anchor="' + ANCHOR[i]
+            + '" font-size="12.5" font-weight="800" fill="' + scoreFill + '">' + a.score + '점</text>';
         }).join('');
 
-        return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full h-auto max-w-[400px] mx-auto block"'
+        return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full h-auto max-w-[430px] mx-auto block"'
           + ' role="img" aria-label="10항목을 5축으로 묶은 스파이더맵 — 우리 회사·국내 중소기업 평균·AI 추천 상위 10% 비교">'
           + rings + spokes + polygonTop + polygonAvg + polygonUs + dots + labels
           + '</svg>';
