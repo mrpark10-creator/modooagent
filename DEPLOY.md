@@ -58,6 +58,22 @@ curl -s -o /dev/null -w '%{http_code}\n' https://modooagent.co.kr/
 - **롤백**: 문제가 생기면 `git reset --hard rollback-YYYYMMDD-HHMM && git push --force origin main` (또는 GitHub에서 이전 커밋 Revert). 태그는 배포마다 새로 남긴다.
 - `main`에 CNAME(`modooagent.co.kr`)이 계속 있어야 한다 — 머지 후 사라졌으면 **배포하지 말고** 먼저 되돌린다.
 
+## URL AEO 실측 진단기 (2026-12-15 신설)
+
+| 항목 | 값 |
+| --- | --- |
+| 프론트엔드 | `index.html` 의 `#aeo-diag` 섹션 "30초 무료 URL AEO 실측 진단" (구 체크박스 자가진단 대체) |
+| 진단 엔진 | `worker/audit-core.js` (SSRF 차단·페치·파서·10항목 판정, 의존성 0) |
+| API 엔드포인트 | `worker/aeo-audit-worker.js` — Cloudflare Worker, `GET /?url=` · `GET /health` |
+| 로컬 검증 | `node worker/test-audit.mjs` — **84 통과 / 0 실패** (2026-12-15 01:42 KST) |
+| 배포 | `worker/README.md` 참조 (`npx wrangler login` → `npx wrangler deploy`) |
+| 현재 상태 | **Worker 미배포** — `AEO_API_ENDPOINT` 가 비어 있어 위젯은 modooagent.co.kr 실측 스냅샷 + 무료 진단 접수로 폴백 |
+
+- 위젯은 `index.html` 스크립트 상단 `const AEO_API_ENDPOINT = '';` **한 줄만 채우면** 실시간 진단으로 전환됩니다.
+- 폴백 스냅샷(`AEO_SNAPSHOT_MODOO`)은 `worker/test-audit.mjs` 를 실제로 돌려 나온 `worker/test-output/audit-modooagent.json` 원본입니다(임의 예시 아님). 측정 시각은 `AEO_SNAPSHOT_META` 에 있습니다.
+- CTA("이 진단 결과로 50만 원 AEO 스타터 신청하기")는 `#contact` 폼의 관심분야·문의내용을 자동으로 채우기만 하고 **전송은 사용자가 누를 때만** 나갑니다.
+- Worker 배포에는 Cloudflare 무료 계정 로그인(또는 API 토큰)이 필요합니다. 배포 후 `ALLOWED_ORIGINS`(운영·스테이징)는 그대로 두어도 됩니다.
+
 ## 현재 상태
 
 | 항목 | 값 |
