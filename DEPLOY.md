@@ -49,6 +49,18 @@
 > 주의: DNS를 설정하기 전에 Custom domain을 먼저 입력하면 기존 github.io 주소도 도메인으로 넘어가 일시적으로 접속이 끊깁니다.
 > 순서는 반드시 1번(DNS) → 3번(Custom domain) 입니다.
 
+## 방문자 집계 (2026-12-14 추가)
+
+- 무료 오픈 카운터 Abacus API 사용: `https://abacus.jasoncameron.dev`
+  - 네임스페이스: `modooagent-co-kr`
+  - 일일 키: `daily-YYYY-MM-DD` (한국시간 기준, `Intl.DateTimeFormat` `Asia/Seoul`)
+  - 전체 키: `total`
+  - 집계: `/hit/{namespace}/{key}` (증가+조회), 조회만: `/get/{namespace}/{key}` → `{"value": N}`
+- 노출 위치: index.html 푸터 상단 배지 (`오늘 방문 N명 · 전체 방문 M명`)
+- 같은 탭 세션(`sessionStorage` 플래그 `modooagent-visited-YYYY-MM-DD`)에서는 `/get`만 호출해 새로고침 중복 집계를 막고, 세션 첫 방문에만 `/hit`를 호출합니다.
+- 수동 확인: `curl -s https://abacus.jasoncameron.dev/get/modooagent-co-kr/total`
+- V1 CounterAPI(`api.counterapi.dev/v1`)는 2026-08-07 폐기(HTTP 410)됐고 V2는 API 키·계정이 필요해 선택하지 않았습니다.
+
 ## 재배포 방법
 
 이 폴더에서 수정 후:

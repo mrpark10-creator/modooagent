@@ -446,6 +446,20 @@
 
   <!-- Footer -->
   <footer class="py-8 px-4 bg-slate-950 text-slate-500 text-xs border-t border-slate-800">
+    <!-- 방문자 집계 배지 (한국시간 기준 오늘/전체) -->
+    <div class="max-w-6xl mx-auto mb-6 flex justify-center">
+      <div id="visitorBadge" class="inline-flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-2 rounded-full bg-slate-900/80 border border-slate-800">
+        <span class="flex items-center gap-1.5 text-[11px] text-slate-400">
+          <i class="fa-solid fa-user-group text-blue-400"></i>
+          오늘 방문 <b id="todayVisitors" class="text-slate-100 font-bold text-sm tabular-nums">–</b>명
+        </span>
+        <span class="w-px h-3 bg-slate-700"></span>
+        <span class="flex items-center gap-1.5 text-[11px] text-slate-400">
+          <i class="fa-solid fa-chart-line text-emerald-400"></i>
+          전체 방문 <b id="totalVisitors" class="text-slate-100 font-bold text-sm tabular-nums">–</b>명
+        </span>
+      </div>
+    </div>
     <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
       <div class="flex items-center gap-2">
         <span class="font-bold text-slate-300">모두에이전트 (ModooAgent)</span>
@@ -559,6 +573,66 @@
           );
           if (btn) { btn.innerHTML = original; btn.disabled = false; }
         });
+      });
+    })();
+  </script>
+
+  <!-- Script: 방문자 집계 (Abacus 무료 오픈 카운터 · 한국시간 기준 일일/전체, 세션 중복 집계 방지) -->
+  <script>
+    (function () {
+      const COUNTER_BASE = 'https://abacus.jasoncameron.dev';
+      const COUNTER_SPACE = 'modooagent-co-kr';
+      const todayEl = document.getElementById('todayVisitors');
+      const totalEl = document.getElementById('totalVisitors');
+      if (!todayEl || !totalEl) return;
+
+      // 한국시간(Asia/Seoul) 기준 YYYY-MM-DD 날짜 키
+      let dayKey = '';
+      try {
+        dayKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+      } catch (e) {
+        dayKey = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      }
+      const dailyKey = 'daily-' + dayKey;
+      const SESSION_FLAG = 'modooagent-visited-' + dayKey;
+
+      let alreadyCounted = false;
+      try { alreadyCounted = sessionStorage.getItem(SESSION_FLAG) === '1'; } catch (e) { alreadyCounted = false; }
+      // 같은 세션(새로고침 포함)에서는 읽기만, 세션 첫 방문에만 집계
+      const action = alreadyCounted ? 'get' : 'hit';
+
+      function request(url) {
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+        const opts = { cache: 'no-store' };
+        if (ctrl) opts.signal = ctrl.signal;
+        return fetch(url, opts)
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+          .then(function (data) {
+            if (timer) clearTimeout(timer);
+            return data;
+          }, function (err) {
+            if (timer) clearTimeout(timer);
+            throw err;
+          });
+      }
+
+      function render(el, result) {
+        const data = result && result.status === 'fulfilled' ? result.value : null;
+        const n = data && typeof data.value === 'number' ? data.value : null;
+        el.textContent = n === null ? '–' : n.toLocaleString('ko-KR');
+      }
+
+      Promise.allSettled([
+        request(COUNTER_BASE + '/' + action + '/' + COUNTER_SPACE + '/' + dailyKey),
+        request(COUNTER_BASE + '/' + action + '/' + COUNTER_SPACE + '/total')
+      ]).then(function (results) {
+        render(todayEl, results[0]);
+        render(totalEl, results[1]);
+        const counted = results.some(function (r) { return r.status === 'fulfilled'; });
+        if (counted && !alreadyCounted) {
+          try { sessionStorage.setItem(SESSION_FLAG, '1'); } catch (e) {}
+        }
       });
     })();
   </script>
