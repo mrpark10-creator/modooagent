@@ -72,6 +72,12 @@ curl -s -o /dev/null -w '%{http_code}\n' https://modooagent.co.kr/
 - 위젯은 `index.html` 스크립트 상단 `const AEO_API_ENDPOINT = '';` **한 줄만 채우면** 실시간 진단으로 전환됩니다.
 - 폴백 스냅샷(`AEO_SNAPSHOT_MODOO`)은 `worker/test-audit.mjs` 를 실제로 돌려 나온 `worker/test-output/audit-modooagent.json` 원본입니다(임의 예시 아님). 측정 시각은 `AEO_SNAPSHOT_META` 에 있습니다.
 - CTA("이 진단 결과로 50만 원 AEO 스타터 신청하기")는 `#contact` 폼의 관심분야·문의내용을 자동으로 채우기만 하고 **전송은 사용자가 누를 때만** 나갑니다.
+- **스파이더맵(5축 레이더) — 2026-12-15 추가**: 결과 패널 안에 10항목을 5축으로 묶은 SVG 레이더를 그립니다(외부 차트 라이브러리 없음, `index.html` 의 `RADAR_AXES`·`radarSvg()`·`radarPanel()`).
+  - 축 매핑(배점 합 100) — AI 봇 접근(`robots` 12+`llms` 15) / 구조화 데이터(`jsonld` 15+`faq` 10) / 검색 메타(`og` 9+`canonical` 8) / 신뢰·측정(`viewport` 5+`analytics` 8) / 기술·탐색(`https` 10+`sitemap` 8)
+  - 축 점수는 결과 JSON 의 `check.weight` 를 합산해 0~100 정규화 → `audit-core.js` 의 `WEIGHTS` 를 바꾸면 화면도 자동 반영됩니다.
+  - 참조 폴리곤은 고정값 — 국내 중소기업 평균 42/28/55/48/62, AI 추천 상위 10% 92/90/94/88/95. 바꾸려면 `RADAR_AXES` 의 `avg`·`top` 만 수정.
+  - '업계 추정 순위'는 총점을 평균 48·표준편차 17 정규분포로 근사해 결정적으로 계산합니다(난수 없음, 같은 점수면 늘 같은 순위). 68점 → 상위 12%, 45점 → 하위 43%(AI 추천 제외 위험군).
+  - 가장 취약한 축은 빨간 점·빨간 라벨로 강조하고, 순위 요약 아래 한 줄 진단(상위 10% 기준선과의 격차)을 함께 보여줍니다.
 - Worker 배포에는 Cloudflare 무료 계정 로그인(또는 API 토큰)이 필요합니다. 배포 후 `ALLOWED_ORIGINS`(운영·스테이징)는 그대로 두어도 됩니다.
 
 ## 현재 상태
