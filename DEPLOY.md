@@ -79,3 +79,19 @@ git add -A && git commit -m "변경 내용" && git push
 ```
 
 1~2분 뒤 라이브에 반영됩니다.
+
+## Google Analytics 4 (GA4) — 2026-12-15 연결
+
+| 항목 | 값 |
+| --- | --- |
+| Google 계정 | mrpark10@gmail.com |
+| GA 계정 | ModooAgent (계정 ID 420133117) |
+| 속성 | modooagent.co.kr (속성 ID 569169664) — 시간대 대한민국(GMT+9), 통화 KRW |
+| 웹 스트림 | modooagent.co.kr · https://modooagent.co.kr (스트림 ID 16547856909), 향상된 측정 ON |
+| 측정 ID | **G-T64XXDX7RH** |
+| 대시보드 | https://analytics.google.com/analytics/web/#/a420133117p569169664/reports/intelligenthome |
+| 실시간 | https://analytics.google.com/analytics/web/#/a420133117p569169664/realtime/overview |
+
+- `index.html`·`pdm/index.html` `<head>` 상단(viewport 메타 바로 뒤)에 gtag.js 스니펫 삽입. 두 페이지가 같은 스트림으로 집계되며, 보고서에서 페이지 경로(`/`, `/pdm/`)로 구분됩니다.
+- 측정 ID를 바꾸려면 두 파일에서 `G-T64XXDX7RH`를 모두 교체.
+- 문의 폼 전송 성공을 '주요 이벤트(전환)'로 잡으려면 GA4 관리 → 이벤트에서 `generate_lead` 생성 후 폼 성공 시 `gtag('event','generate_lead')` 호출을 추가하면 됩니다(현재 미적용).
