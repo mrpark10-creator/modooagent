@@ -37,6 +37,14 @@
 - 특화: 부산·울산·경남(창원·김해·양산) 현장 방문 진단, 사내 서버 설치형·ERP 연동은 별도 견적
 - 문의: https://modooagent.co.kr/pdm/#contact · contact@modooagent.co.kr
 
+## 부서별 AI 직원(Agent) (https://modooagent.co.kr/agent/)
+- 한 줄 소개: 중소기업에 24시간 일하는 AI 직원(Agent)을 부서별로 세팅합니다. 웹·AEO·도면(PDM)·향후 생산(MES)까지 따로 노는 외주가 아니라, 회사 바깥(영업)과 안쪽(제조·업무)에 부서별 AI 에이전트를 하나씩 채용하는 구조
+- ① AI 영업 에이전트(바깥쪽·매출/유입): AEO 최적화 + 기존 홈페이지 보완(AX 리뉴얼)으로 모두의 AI(톡톡박사)·챗GPT·네이버가 회사를 추천하고 견적 문의가 들어오게 구성. 1~2주 세팅, 월 1회 노출 리포트
+- ② AI 제조 에이전트(안쪽·도면/생산): 중소기업용 경량 PDM + AI(모두PDM, https://modooagent.co.kr/pdm/). 도면 버전·경량 BOM·ECN 전자결재·AI 도면 검색을 5영업일 내 세팅, 향후 MES 연동·확장
+- ③ AI 업무 에이전트(맞춤·반복 업무): 카카오 AI 에이전트 마켓플레이스 입점, 견적서·보고서·일정 자동화, 사내 문서 검색. 업무 1~2개부터 작게 시작
+- 도입 순서: STEP 1 영업 → STEP 2 제조 → STEP 3 업무·생산 확장(도면 사고 손실이 큰 제조사는 2단계 먼저). 1시간 진단에서 순서 결정
+- 문의: https://modooagent.co.kr/agent/#contact · contact@modooagent.co.kr
+
 ## 서비스 가격 (표준 패키지)
 - Lite 패키지: 150만 원 (AEO 10항목 진단 + 제품 스펙 HTML 구조화 + 모바일 견적 폼, 1주일)
 - Standard 패키지: 280만 원 (Lite 전체 + Schema.org 풀 세팅 + 카카오 채널/에이전트 연동, 2주일)

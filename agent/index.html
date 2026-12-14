@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) — GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T64XXDX7RH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T64XXDX7RH');
+  </script>
+
+  <title>부서별 AI 직원(Agent) 구축 - 중소기업에 24시간 일하는 AI 에이전트 | 모두에이전트</title>
+  <meta name="description" content="중소기업에 24시간 일하는 AI 직원(Agent)을 세팅합니다. 영업(바깥)은 AEO·홈페이지 보완으로 문의를 데려오고, 제조(안쪽)는 경량 PDM으로 도면·BOM·설계변경을 잡고, 업무는 견적서·보고서·일정을 대신합니다. 부서별 AI 에이전트 3명을 한 회사가 세팅합니다.">
+  <meta name="keywords" content="AI 에이전트 구축, 부서별 AI, AI 직원, 중소기업 AI 도입, AEO 최적화, 모두의 AI 톡톡박사, 경량 PDM, 모두PDM, 카카오 AI 에이전트 마켓플레이스, 부산 AI 컨설팅, 제조 AX">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="author" content="모두에이전트 (ModooAgent)">
+  <link rel="canonical" href="https://modooagent.co.kr/agent/">
+
+  <!-- OpenGraph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="모두에이전트 (ModooAgent)">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://modooagent.co.kr/agent/">
+  <meta property="og:title" content="부서별 AI 직원(Agent) 구축 - 중소기업에 24시간 일하는 AI 에이전트">
+  <meta property="og:description" content="웹·AEO·도면(PDM)·생산(MES)까지 따로 노는 외주가 아니라, 회사 바깥(영업)과 안쪽(제조·업무)에 부서별 AI 직원을 한 명씩 채용하는 구조.">
+  <meta property="og:image" content="https://modooagent.co.kr/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="부서별 AI 직원(Agent) 구축 | 모두에이전트">
+  <meta name="twitter:description" content="중소기업에 24시간 일하는 AI 직원(Agent)을 세팅합니다 — 영업·제조·업무 3개 부서.">
+  <meta name="twitter:image" content="https://modooagent.co.kr/preview.png">
+
+  <!-- Schema.org JSON-LD (Service + OfferCatalog + BreadcrumbList + FAQPage) -->
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "부서별 AI 직원(Agent) 구축",
+      "serviceType": "중소기업 부서별 AI 에이전트 구축",
+      "url": "https://modooagent.co.kr/agent/",
+      "description": "중소기업에 24시간 일하는 AI 직원(Agent)을 부서별로 세팅합니다. ① AI 영업 에이전트(AEO 최적화·기존 홈페이지 AX 리뉴얼) ② AI 제조 에이전트(경량 AI-PDM·향후 MES 확장) ③ AI 업무 에이전트(카카오 AI 에이전트 마켓플레이스 입점·견적서·보고서·일정 자동화).",
+      "audience": {
+        "@type": "BusinessAudience",
+        "name": "직원 5~80명 규모의 중소기업·중소 제조사"
+      },
+      "areaServed": ["부산광역시", "울산광역시", "경상남도", "대한민국"],
+      "provider": {
+        "@type": "Organization",
+        "name": "모두에이전트 (ModooAgent)",
+        "url": "https://modooagent.co.kr/",
+        "email": "contact@modooagent.co.kr"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "부서별 AI 직원 3개 부서",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "① AI 영업 에이전트",
+              "description": "회사 바깥(매출·유입) 담당. AEO 최적화와 기존 홈페이지 보완(AX 리뉴얼)으로 모두의 AI(톡톡박사)·챗GPT·네이버가 우리 회사를 추천하고 견적 문의를 데려오게 만듭니다.",
+              "url": "https://modooagent.co.kr/agent/#agents"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "② AI 제조 에이전트",
+              "description": "회사 안쪽(도면·생산) 담당. 중소기업용 경량 PDM + AI(모두PDM)로 도면 버전·경량 BOM·설계변경 전자결재·AI 도면 검색을 1주일 내 세팅하고, 생산(MES)까지 확장합니다.",
+              "url": "https://modooagent.co.kr/pdm/"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "③ AI 업무 에이전트",
+              "description": "사내 반복 실무 대행. 카카오 AI 에이전트 마켓플레이스 입점, 견적서·보고서·일정 자동화, 사내 문서 검색을 회사 업무 방식에 맞춰 만듭니다.",
+              "url": "https://modooagent.co.kr/agent/#agents"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "모두에이전트 홈", "item": "https://modooagent.co.kr/" },
+        { "@type": "ListItem", "position": 2, "name": "부서별 AI 직원(Agent)", "item": "https://modooagent.co.kr/agent/" }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "AI 직원이 사람을 대체하는 건가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 반복되고 시간이 새는 일(검색 노출 점검, 견적 문의 1차 정리, 도면 찾기, 결재 알림, 보고서 초안)을 AI가 맡고, 사람은 판단과 관계에 집중합니다. 영업사원 한 명을 늘리는 대신, 그 사람이 하던 잡무를 먼저 없애는 방식입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이미 홈페이지와 도면 관리 시스템이 있는데 다시 만들어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 홈페이지는 버리지 않고 AI가 읽을 수 있게 보완(AX 리뉴얼)합니다. 사내 시스템도 마찬가지로, PDM이 없으면 경량 AI-PDM을 새로 세팅하고, 이미 PDM을 쓰고 있으면 기존 DB·파일서버를 읽기 전용으로 복제해 AI만 얹는 무교체 애드온으로 진행합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "세 부서 중 어디서부터 시작해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보통 1단계 AI 영업 에이전트부터 시작합니다. 유입(문의)이 있어야 견적·도면·생산으로 이어지는 나머지 두 부서의 효과도 측정되기 때문입니다. 단, 도면 사고·설계변경 누락으로 이미 손실이 큰 제조사는 2단계 AI 제조 에이전트를 먼저 세우는 편이 낫습니다. 1시간 진단에서 순서를 정합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "도면·단가 같은 기밀이 AI로 새지 않나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "영업 에이전트는 공개해도 되는 제품·설비 정보만 구조화하고, 도면·단가·거래처 정보는 공개 색인에 넣지 않습니다. 제조·업무 에이전트는 사용자별 열람·다운로드 권한을 나누고 열람 이력을 남기며, 외부에 두기 어려운 도면은 사내 서버 설치형으로 구축합니다(별도 견적)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 직원 채용 비용은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "부서와 범위에 따라 다릅니다. AI 영업 에이전트는 AEO 기초 정비 150만 원(1주일)·표준 연동 280만 원(2주일), 월간 노출 관리 월 25만 원을 기준으로 하고, AI 제조 에이전트(모두PDM)는 팀 정액 월 25만~79만 원, AI 업무 에이전트는 업무 범위 확인 후 별도 견적입니다. 모든 금액 VAT 별도이며, 정확한 범위·일정·비용은 1시간 진단 후 한 장으로 제안합니다."
+          }
+        }
+      ]
+    }
+  ]
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    body { font-family: 'Pretendard', sans-serif; }
+    html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 5rem; }
+    .flow-arrow::after {
+      content: '';
+      display: block;
+      width: 0; height: 0;
+      border-left: 6px solid #cbd5e1;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+  <!-- Header / Navigation -->
+  <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <a href="../" class="flex items-center gap-2 min-w-0">
+        <div class="w-9 h-9 shrink-0 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-lg shadow-sm">M</div>
+        <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 whitespace-nowrap">부서별 AI 직원 <span class="text-blue-600 text-xs sm:text-sm font-semibold hidden sm:inline">ModooAgent</span></span>
+      </a>
+      <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-600">
+        <a href="#agents" class="hover:text-blue-600 transition">부서별 Agent</a>
+        <a href="#roadmap" class="hover:text-blue-600 transition">도입 로드맵</a>
+        <a href="#pricing" class="hover:text-blue-600 transition">비용</a>
+        <a href="#faq" class="hover:text-blue-600 transition">FAQ</a>
+        <a href="../pdm/" class="hover:text-blue-600 transition">모두PDM</a>
+        <a href="../" class="hover:text-blue-600 transition flex items-center gap-1">
+          <i class="fa-solid fa-house text-[11px]"></i> 홈
+        </a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="#contact" class="px-3 sm:px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold rounded-lg shadow-sm transition whitespace-nowrap">
+          진단 신청
+        </a>
+        <a href="../" class="md:hidden px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition whitespace-nowrap" aria-label="모두에이전트 홈으로">
+          <i class="fa-solid fa-house"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="py-14 md:py-24 px-4 bg-gradient-to-b from-blue-50/60 via-white to-slate-50">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-semibold mb-6">
+        <span class="w-2 h-2 rounded-full bg-blue-600 animate-ping"></span>
+        중소기업 전용 · 부서별 AI Agent · 24시간 근무
+      </div>
+      <h1 class="text-3xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight md:leading-snug mb-6">
+        중소기업에 <span class="text-blue-600">24시간 일하는 AI 직원(Agent)</span>을<br class="hidden md:inline"> 세팅합니다
+      </h1>
+      <p class="text-base md:text-lg text-slate-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+        웹, AEO, 도면(PDM), 향후 생산(MES)까지 <strong>따로 노는 외주</strong>가 아니라,<br class="hidden md:inline">
+        회사 바깥(영업)과 안쪽(제조·업무)에 <strong class="text-slate-900">부서별 AI 에이전트</strong>를 하나씩 채용하는 구조입니다.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a href="#contact" class="w-full sm:w-auto px-6 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2">
+          <span>우리 회사 AI Agent 진단 신청</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="#agents" class="w-full sm:w-auto px-6 py-3.5 bg-white hover:bg-slate-100 text-slate-700 font-bold border border-slate-300 rounded-xl transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-users-viewfinder text-blue-600"></i>
+          <span>부서별 Agent 보기</span>
+        </a>
+      </div>
+
+      <div class="mt-8 flex flex-wrap justify-center gap-2 text-[11px] sm:text-xs text-slate-500">
+        <span class="px-3 py-1.5 bg-white border border-slate-200 rounded-full"><i class="fa-solid fa-user-plus text-blue-500 mr-1"></i>사람 채용 없이 부서 하나씩</span>
+        <span class="px-3 py-1.5 bg-white border border-slate-200 rounded-full"><i class="fa-solid fa-clock text-blue-500 mr-1"></i>영업 1~2주 · PDM 5영업일</span>
+        <span class="px-3 py-1.5 bg-white border border-slate-200 rounded-full"><i class="fa-solid fa-diagram-project text-blue-500 mr-1"></i>홈페이지 · 도면 · 업무가 한 줄로</span>
+        <span class="px-3 py-1.5 bg-white border border-slate-200 rounded-full"><i class="fa-solid fa-plug-circle-check text-blue-500 mr-1"></i>기존 시스템 교체 없음</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section id="problem" class="py-16 px-4 max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Problem</span>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1 mb-3">외주는 세 개인데, 회사는 그대로입니다</h2>
+      <p class="text-slate-500 text-sm md:text-base">
+        홈페이지 업체, 도면 관리 업체, 응대는 사장님 카톡. 각자 잘 만들었는데 <strong>서로 말을 하지 않습니다.</strong>
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="w-10 h-10 bg-amber-50 text-amber-500 rounded-lg flex items-center justify-center mb-4"><i class="fa-solid fa-globe"></i></div>
+        <h3 class="font-bold text-slate-900 mb-2 text-sm">홈페이지는 '회사 소개판'</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">예쁜 사진과 연혁은 있는데, AI가 읽을 수 있는 제품 스펙·설비·납기 데이터가 없습니다. 모두의 AI·챗GPT가 추천할 근거를 못 찾습니다.</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="w-10 h-10 bg-red-50 text-red-500 rounded-lg flex items-center justify-center mb-4"><i class="fa-solid fa-folder-tree"></i></div>
+        <h3 class="font-bold text-slate-900 mb-2 text-sm">도면은 NAS와 카톡에</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">Rev.03이 최신인지 확인하느라 전화가 오가고, 설계변경은 구두로 끝납니다. 사고가 나면 그때 값을 치릅니다.</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="w-10 h-10 bg-slate-100 text-slate-500 rounded-lg flex items-center justify-center mb-4"><i class="fa-solid fa-mug-hot"></i></div>
+        <h3 class="font-bold text-slate-900 mb-2 text-sm">반복 업무는 대표가 합니다</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">견적서 쓰고, 일정 정리하고, 같은 질문에 답하고, 보고서 초안을 잡습니다. 정작 영업할 시간이 남지 않습니다.</p>
+      </div>
+    </div>
+
+    <div class="mt-8 grid md:grid-cols-2 gap-5">
+      <div class="p-6 rounded-2xl bg-slate-100 border border-slate-200">
+        <div class="text-xs font-bold text-slate-500 mb-2"><i class="fa-solid fa-xmark text-red-400 mr-1"></i>따로 노는 외주 3개</div>
+        <p class="text-sm text-slate-700 leading-relaxed">홈페이지는 <strong>광고</strong>만, 도면은 <strong>보관</strong>만, 카톡 응대는 <strong>사람</strong>이. 문의가 와도 견적·도면·생산으로 이어지는 길이 없습니다.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-blue-600 text-white shadow-md">
+        <div class="text-xs font-bold text-blue-100 mb-2"><i class="fa-solid fa-check mr-1"></i>한 회사가 세운 AI 직원 3명</div>
+        <p class="text-sm leading-relaxed">영업이 문의를 데려오고, 제조가 도면과 설계변경을 잡고, 업무가 서류와 일정을 정리합니다. <strong>같은 제품 데이터</strong>를 셋이 함께 씁니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Agents (core) -->
+  <section id="agents" class="py-16 px-4 bg-slate-100 border-y border-slate-200">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Three Agents</span>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1 mb-3">부서별 AI Agent 3명</h2>
+        <p class="text-slate-500 text-sm md:text-base">바깥(매출)과 안쪽(제조·업무)을 나눠 채용합니다. 필요한 부서부터 한 명씩.</p>
+      </div>
+
+      <!-- Agent 1 -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 md:p-8 mb-6">
+        <div class="flex flex-col md:flex-row md:items-start gap-4 md:gap-8">
+          <div class="md:w-1/3">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold mb-3">
+              <i class="fa-solid fa-1"></i> 바깥쪽 · 매출 / 유입
+            </span>
+            <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 mb-2">AI 영업 에이전트</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              AEO 최적화 + 기존 홈페이지 보완(<strong>AX 리뉴얼</strong>). 모두의 AI(톡톡박사)·챗GPT·네이버가 우리 회사를 <strong>추천하고 견적 문의를 데려오게</strong> 만듭니다.
+            </p>
+            <div class="inline-flex items-center gap-2 px-3 py-2 bg-slate-900 text-white text-xs font-bold rounded-lg">
+              <i class="fa-solid fa-stopwatch"></i> 1~2주 세팅 · 이후 월간 관리
+            </div>
+          </div>
+          <div class="md:w-2/3 grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <h4 class="font-bold text-slate-900 text-sm mb-1"><i class="fa-solid fa-code text-blue-600 mr-1.5"></i>AEO 기계 가독 구조화</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">제품·설비 스펙을 Schema.org(JSON-LD)·llms.txt·구조화 데이터로 바꿉니다. AI가 인용할 수 있는 공식 정보가 됩니다.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <h4 class="font-bold text-slate-900 text-sm mb-1"><i class="fa-solid fa-wand-magic-sparkles text-blue-600 mr-1.5"></i>홈페이지 AX 리뉴얼</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">새로 만들지 않습니다. 지금 홈페이지에서 AI가 못 읽는 부분만 고치고, 모바일 견적 폼·카카오 채널 연결을 붙입니다.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <h4 class="font-bold text-slate-900 text-sm mb-1"><i class="fa-solid fa-comments text-blue-600 mr-1.5"></i>추천 → 문의로 연결</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">AI 검색에서 추천받은 고객이 견적 문의를 남기면, 회사 메일·카톡으로 바로 도착합니다. 문의가 사라지지 않게 접수·1차 정리까지.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <h4 class="font-bold text-slate-900 text-sm mb-1"><i class="fa-solid fa-chart-line text-blue-600 mr-1.5"></i>월간 노출 리포트</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">어떤 AI·어떤 질문에서 우리가 잡히는지, 경쟁사는 무엇으로 추천되는지 월 1회 정리해 드립니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-slate-500">
+          <span class="font-bold text-slate-700">확인하는 지표</span>
+          <span><i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i>AI 추천 노출 항목 수</span>
+          <span><i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i>월 견적 문의 건수</span>
+          <span><i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i>문의 → 상담 전환율</span>
+        </div>
+      </div>
+
+      <!-- Agent 2 -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 md:p-8 mb-6">
+        <div class="flex flex-col md:flex-row md:items-start gap-4 md:gap-8">
+          <div class="md:w-1/3">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold mb-3">
+              <i class="fa-solid fa-2"></i> 안쪽 · 도면 / 생산
+            </span>
+            <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 mb-2">AI 제조 에이전트</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              중소기업용 경량 PDM + AI(<strong>모두PDM</strong>). 도면 버전·경량 BOM·설계변경 전자결재·AI 도면 검색을 <strong>1주일 내</strong> 세팅하고, 생산(MES)까지 확장합니다.
+            </p>
+            <a href="../pdm/" class="inline-flex items-center gap-2 px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition">
+              <i class="fa-solid fa-cube"></i> 모두PDM 자세히 보기
+              <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+          <div class="md:w-2/3 grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <h4 class="font-bold text-slate-900 text-sm mb-1"><i class="fa-solid fa-lock text-emerald-600 mr-1.5"></i>도면 버전 관리</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">개정마다 Rev.이 쌓이고 확정본은 잠깁니다. 누가 언제 바꿨는지 남고, 구버전으로 가공하는 일이 사라집니다.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <h4 class="font-bold text-slate-900 text-sm mb-1"><i class="fa-solid fa-sitemap text-emerald-600 mr-1.5"></i>경량 BOM</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">엑셀을 붙여넣으면 다단계 BOM이 되고, 이 부품이 어느 제품에 쓰이는지 역으로 추적됩니다.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <h4 class="font-bold text-slate-900 text-sm mb-1"><i class="fa-solid fa-file-signature text-emerald-600 mr-1.5"></i>ECN 설계변경 전자결재</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">변경 사유·영향 품목·적용일을 남기고 결재선을 통과시키면, 담당자와 외주처에 자동 배포 알림이 갑니다.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <h4 class="font-bold text-slate-900 text-sm mb-1"><i class="fa-solid fa-route text-emerald-600 mr-1.5"></i>생산(MES)으로 확장</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">도면·BOM이 기준이 되면 작업지시·진도·품질 기록을 붙일 수 있습니다. 2단계에서 만든 데이터를 버리지 않고 생산까지 이어갑니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-slate-500">
+          <span class="font-bold text-slate-700">확인하는 지표</span>
+          <span><i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i>구버전 도면 사고 건수</span>
+          <span><i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i>설계변경 누락 건수</span>
+          <span><i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i>도면 찾는 데 걸리는 시간</span>
+        </div>
+      </div>
+
+      <!-- Agent 3 -->
+      <div class="bg-slate-900 rounded-3xl shadow-md p-6 md:p-8 text-white">
+        <div class="flex flex-col md:flex-row md:items-start gap-4 md:gap-8">
+          <div class="md:w-1/3">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-200 text-xs font-bold mb-3">
+              <i class="fa-solid fa-3"></i> 맞춤 · 반복 업무
+            </span>
+            <h3 class="text-xl md:text-2xl font-extrabold mb-2">AI 업무 에이전트</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              카카오 AI 에이전트 마켓플레이스 입점, 견적서·보고서·일정 자동화 등 <strong>사내 반복 실무</strong>를 대행합니다. 우리 회사 업무 방식에 맞춰 만드는 세 번째 직원입니다.
+            </p>
+            <ul class="text-xs text-slate-400 space-y-1.5">
+              <li><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i>업무 1~2개부터 작게 시작</li>
+              <li><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i>사내 문서·양식 기준으로 답변</li>
+              <li><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i>카톡·웹 어디서든 같은 직원</li>
+            </ul>
+          </div>
+          <div class="md:w-2/3 grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <h4 class="font-bold text-sm mb-1"><i class="fa-solid fa-store text-amber-300 mr-1.5"></i>카카오 에이전트 마켓 입점</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">카카오 AI 에이전트 마켓플레이스(PlayMCP·AI 빌더)에 우리 회사 전용 에이전트를 올려, 고객이 카톡에서 바로 묻고 답하게 합니다.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <h4 class="font-bold text-sm mb-1"><i class="fa-solid fa-file-invoice text-amber-300 mr-1.5"></i>견적서·보고서 자동화</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">과거 견적·납품 실적을 기준으로 견적서 초안을 잡고, 주간·월간 보고서를 양식에 맞춰 정리합니다.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <h4 class="font-bold text-sm mb-1"><i class="fa-solid fa-calendar-check text-amber-300 mr-1.5"></i>일정·납기 알림</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">납기·검사·결재 일정을 모아 아침에 한 번, 마감 전에 한 번 알려줍니다. 놓치는 일정을 줄입니다.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <h4 class="font-bold text-sm mb-1"><i class="fa-solid fa-magnifying-glass-chart text-amber-300 mr-1.5"></i>사내 문서 검색</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">"저번에 그 업체 단가 얼마였지"를 사내 문서·메일·도면 이력에서 찾아 근거와 함께 답합니다.</p>
+            </div>
+          </div>
+        </div>
+        <p class="mt-6 pt-5 border-t border-white/10 text-xs text-slate-400 leading-relaxed">
+          업무 에이전트는 만들 수 있는 것이 무한하기 때문에, <strong class="text-slate-200">가장 시간이 새는 업무 1~2개</strong>를 먼저 골라 붙입니다. 범위·일정·비용은 진단 후 제안합니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- One data line -->
+  <section class="py-16 px-4 max-w-6xl mx-auto">
+    <div class="text-center mb-10">
+      <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Connected</span>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1 mb-3">세 직원이 같은 데이터를 씁니다</h2>
+      <p class="text-slate-500 text-sm md:text-base">외주 세 개를 붙이는 것과 다른 점은 하나입니다. <strong>문의가 들어온 순간부터 납기까지 한 줄로 이어집니다.</strong></p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-[11px] font-bold text-blue-600 mb-1">① 영업</div>
+        <h3 class="font-bold text-slate-900 text-sm mb-1">AI가 추천</h3>
+        <p class="text-[11px] text-slate-600 leading-relaxed">모두의 AI·챗GPT가 우리 제품을 인용하고, 견적 문의가 접수됩니다.</p>
+      </div>
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-[11px] font-bold text-blue-600 mb-1">①③ 견적</div>
+        <h3 class="font-bold text-slate-900 text-sm mb-1">초안 자동</h3>
+        <p class="text-[11px] text-slate-600 leading-relaxed">과거 실적·단가를 기준으로 견적서 초안이 나옵니다.</p>
+      </div>
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-[11px] font-bold text-emerald-600 mb-1">② 도면</div>
+        <h3 class="font-bold text-slate-900 text-sm mb-1">버전·BOM</h3>
+        <p class="text-[11px] text-slate-600 leading-relaxed">수주하면 도면 Rev.과 BOM이 그 견적에 붙습니다.</p>
+      </div>
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-[11px] font-bold text-emerald-600 mb-1">② 변경</div>
+        <h3 class="font-bold text-slate-900 text-sm mb-1">ECN 결재</h3>
+        <p class="text-[11px] text-slate-600 leading-relaxed">설계변경이 결재선을 통과하고 현장·외주처에 동시에 배포됩니다.</p>
+      </div>
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-[11px] font-bold text-slate-500 mb-1">②③ 납기</div>
+        <h3 class="font-bold text-slate-900 text-sm mb-1">생산·납기</h3>
+        <p class="text-[11px] text-slate-600 leading-relaxed">작업지시·납기 알림까지. 같은 데이터로 생산(MES) 확장.</p>
+      </div>
+    </div>
+
+    <div class="mt-6 p-5 rounded-2xl bg-blue-50 border border-blue-200 max-w-4xl mx-auto">
+      <p class="text-sm text-blue-900 leading-relaxed">
+        <i class="fa-solid fa-circle-info text-blue-600 mr-1.5"></i>
+        그래서 저희는 <strong>한 부서만 따로 팔고 끝내지 않습니다.</strong> 첫 부서를 세팅할 때 다음 부서가 쓸 데이터(제품 스펙·도면·양식)를 같은 기준으로 정리해 둡니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- A day of the agent -->
+  <section id="day" class="py-16 px-4 bg-slate-100 border-y border-slate-200">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">24 Hours</span>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1 mb-3">AI 직원의 하루</h2>
+        <p class="text-slate-500 text-sm md:text-base">퇴근하지 않습니다. 사람이 자는 시간에 <strong>점검·정리·색인</strong>을 해 둡니다. (예시 운영 시나리오)</p>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 md:p-8">
+        <div class="space-y-4">
+          <div class="flex gap-4">
+            <div class="w-16 shrink-0 text-xs font-bold text-slate-400 pt-0.5">00:00</div>
+            <div class="flex-1 border-l-2 border-blue-200 pl-4 pb-1">
+              <h3 class="font-bold text-slate-900 text-sm">야간 점검 — AI 검색 노출·경쟁사</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mt-1">모두의 AI·챗GPT·네이버에서 우리 회사가 어떤 질문에 잡히는지 확인하고, 새로 올라온 경쟁사·키워드를 모아 둡니다.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="w-16 shrink-0 text-xs font-bold text-slate-400 pt-0.5">07:00</div>
+            <div class="flex-1 border-l-2 border-blue-200 pl-4 pb-1">
+              <h3 class="font-bold text-slate-900 text-sm">아침 브리핑 — 오늘 처리할 것</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mt-1">밤사이 들어온 문의, 오늘 마감인 납기·결재, 대기 중인 견적을 한 장으로 정리해 대표에게 보냅니다.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="w-16 shrink-0 text-xs font-bold text-slate-400 pt-0.5">09:00</div>
+            <div class="flex-1 border-l-2 border-emerald-200 pl-4 pb-1">
+              <h3 class="font-bold text-slate-900 text-sm">업무 시간 — 문의·견적·도면</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mt-1">문의 1차 응대 초안, 견적서 초안, 필요한 도면·BOM 찾기, 설계변경 결재 알림까지. 사람은 검토하고 결정합니다.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="w-16 shrink-0 text-xs font-bold text-slate-400 pt-0.5">18:00</div>
+            <div class="flex-1 border-l-2 border-amber-200 pl-4 pb-1">
+              <h3 class="font-bold text-slate-900 text-sm">일일 정리 — 새는 곳 확인</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mt-1">답 없는 문의, 오늘 바뀐 도면, 밀린 결재를 세어 보고합니다. 숫자로 남기 때문에 다음 주에 줄었는지 보입니다.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="w-16 shrink-0 text-xs font-bold text-slate-400 pt-0.5">24시간</div>
+            <div class="flex-1 border-l-2 border-slate-200 pl-4">
+              <h3 class="font-bold text-slate-900 text-sm">항상 — 색인과 축적</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mt-1">새 도면·문서·실적을 계속 색인합니다. 쓸수록 우리 회사에 더 맞는 직원이 됩니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap -->
+  <section id="roadmap" class="py-16 px-4 max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Roadmap</span>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1 mb-3">도입 로드맵 — 한 명씩, 3단계로</h2>
+      <p class="text-slate-500 text-sm md:text-base">한 번에 다 깔지 않습니다. 부서 하나를 세우고 숫자로 확인한 뒤 다음 직원을 채용합니다.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Step 1 -->
+      <div class="bg-white p-6 rounded-2xl border-2 border-blue-600 shadow-md relative flex flex-col">
+        <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 bg-blue-600 text-white text-[11px] font-bold rounded-full whitespace-nowrap">1단계 · 추천 시작점</span>
+        <div class="text-xs font-bold text-blue-600 mb-1">STEP 1 · 1~2주</div>
+        <h3 class="text-lg font-extrabold text-slate-900 mb-1">AI 영업 에이전트 채용</h3>
+        <p class="text-xs text-slate-500 mb-4">바깥쪽 — 유입 만들기</p>
+        <ul class="text-xs text-slate-600 space-y-2 flex-1">
+          <li><i class="fa-solid fa-check text-blue-600 mr-1.5"></i>AEO 10항목 진단 리포트</li>
+          <li><i class="fa-solid fa-check text-blue-600 mr-1.5"></i>제품·설비 스펙 JSON-LD 구조화</li>
+          <li><i class="fa-solid fa-check text-blue-600 mr-1.5"></i>llms.txt·robots.txt·sitemap 정비</li>
+          <li><i class="fa-solid fa-check text-blue-600 mr-1.5"></i>모바일 견적 폼·카카오 채널 연결</li>
+          <li><i class="fa-solid fa-check text-blue-600 mr-1.5"></i>월간 AI 노출 리포트 (구독)</li>
+        </ul>
+        <div class="mt-5 pt-4 border-t border-slate-100 text-[11px] text-slate-500 leading-relaxed">
+          <strong class="text-slate-700">끝나면 보이는 것</strong><br>어떤 질문에서 우리가 추천되는지, 문의가 몇 건 들어오는지.
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+        <div class="text-xs font-bold text-emerald-600 mb-1">STEP 2 · 5영업일</div>
+        <h3 class="text-lg font-extrabold text-slate-900 mb-1">AI 제조 에이전트 채용</h3>
+        <p class="text-xs text-slate-500 mb-4">안쪽 — 도면·생산 잡기</p>
+        <ul class="text-xs text-slate-600 space-y-2 flex-1">
+          <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i>경량 AI-PDM(모두PDM) 세팅</li>
+          <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i>도면 5,000건·BOM·ECN 이관</li>
+          <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i>명명규칙·결재선 설계, 교육 8시간</li>
+          <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i>기존 PDM 사용 시 무교체 AI 애드온</li>
+          <li><i class="fa-solid fa-check text-emerald-600 mr-1.5"></i>현장 조회(Viewer) 인원 무제한</li>
+        </ul>
+        <div class="mt-5 pt-4 border-t border-slate-100 text-[11px] text-slate-500 leading-relaxed">
+          <strong class="text-slate-700">끝나면 보이는 것</strong><br>구버전 도면 사고·설계변경 누락 건수, 도면 찾는 시간.
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+        <div class="text-xs font-bold text-amber-600 mb-1">STEP 3 · 범위에 따라</div>
+        <h3 class="text-lg font-extrabold text-slate-900 mb-1">AI 업무 에이전트 + 확장</h3>
+        <p class="text-xs text-slate-500 mb-4">맞춤 — 반복 업무와 생산</p>
+        <ul class="text-xs text-slate-600 space-y-2 flex-1">
+          <li><i class="fa-solid fa-check text-amber-500 mr-1.5"></i>견적서·보고서·일정 자동화</li>
+          <li><i class="fa-solid fa-check text-amber-500 mr-1.5"></i>카카오 AI 에이전트 마켓 입점</li>
+          <li><i class="fa-solid fa-check text-amber-500 mr-1.5"></i>사내 문서·이력 검색(근거 포함)</li>
+          <li><i class="fa-solid fa-check text-amber-500 mr-1.5"></i>생산(MES) 연동·작업지시 확장</li>
+          <li><i class="fa-solid fa-check text-amber-500 mr-1.5"></i>부서별 지표 월간 리뷰</li>
+        </ul>
+        <div class="mt-5 pt-4 border-t border-slate-100 text-[11px] text-slate-500 leading-relaxed">
+          <strong class="text-slate-700">끝나면 보이는 것</strong><br>대표가 하던 반복 업무 시간, 밀린 결재·일정 건수.
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 max-w-4xl mx-auto p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+      <h3 class="font-bold text-slate-900 text-sm mb-2"><i class="fa-solid fa-scale-balanced text-blue-600 mr-1.5"></i>순서를 바꿔야 하는 경우</h3>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        도면 사고·설계변경 누락으로 이미 손실이 큰 제조사는 <strong>2단계(제조)</strong>를 먼저 세우는 편이 낫습니다.
+        반대로 내부 시스템이 이미 정리되어 있고 매출만 막힌 회사는 <strong>1단계(영업)</strong>만으로 충분합니다.
+        어느 쪽인지는 1시간 진단에서 정합니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-16 px-4 bg-slate-100 border-y border-slate-200">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Cost</span>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1 mb-2">직원 한 명 값으로, 부서 하나</h2>
+        <p class="text-slate-500 text-sm">부서별 공개 기준 금액입니다. 범위가 정해지면 한 장으로 다시 제안합니다.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+          <div class="text-xs font-bold text-blue-600 mb-1">① AI 영업 에이전트</div>
+          <h3 class="text-lg font-bold text-slate-900">AEO · 홈페이지</h3>
+          <ul class="text-xs text-slate-600 space-y-2 mt-4 flex-1">
+            <li><i class="fa-solid fa-won-sign text-blue-500 mr-1.5"></i>기초 정비 <strong>150만 원</strong> (1주일)</li>
+            <li><i class="fa-solid fa-won-sign text-blue-500 mr-1.5"></i>표준 연동 <strong>280만 원</strong> (2주일)</li>
+            <li><i class="fa-solid fa-repeat text-blue-500 mr-1.5"></i>월간 노출 관리 <strong>월 25만 원</strong></li>
+          </ul>
+          <a href="../#pricing" class="mt-5 block text-center py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition">패키지 자세히</a>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border-2 border-emerald-600 shadow-md flex flex-col relative">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 bg-emerald-600 text-white text-[11px] font-bold rounded-full whitespace-nowrap">현장에서 가장 많이 찾는 조합</span>
+          <div class="text-xs font-bold text-emerald-600 mb-1">② AI 제조 에이전트</div>
+          <h3 class="text-lg font-bold text-slate-900">모두PDM</h3>
+          <ul class="text-xs text-slate-600 space-y-2 mt-4 flex-1">
+            <li><i class="fa-solid fa-won-sign text-emerald-600 mr-1.5"></i>S(편집자 1~5명) <strong>월 25만 원</strong></li>
+            <li><i class="fa-solid fa-won-sign text-emerald-600 mr-1.5"></i>M(6~15명) <strong>월 49만 원</strong></li>
+            <li><i class="fa-solid fa-won-sign text-emerald-600 mr-1.5"></i>L(16~30명) <strong>월 79만 원</strong></li>
+            <li><i class="fa-solid fa-gift text-emerald-600 mr-1.5"></i>초기 이관비 면제 · Viewer 무제한 무료</li>
+          </ul>
+          <a href="../pdm/#pricing" class="mt-5 block text-center py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition">요금 자세히</a>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+          <div class="text-xs font-bold text-amber-600 mb-1">③ AI 업무 에이전트</div>
+          <h3 class="text-lg font-bold text-slate-900">맞춤 자동화</h3>
+          <ul class="text-xs text-slate-600 space-y-2 mt-4 flex-1">
+            <li><i class="fa-solid fa-list-check text-amber-500 mr-1.5"></i>업무 1~2개부터 작게 시작</li>
+            <li><i class="fa-solid fa-file-signature text-amber-500 mr-1.5"></i>범위 확인 후 <strong>별도 견적</strong></li>
+            <li><i class="fa-solid fa-store text-amber-500 mr-1.5"></i>카카오 마켓 입점 비용 포함 여부 협의</li>
+          </ul>
+          <a href="#contact" class="mt-5 block text-center py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition">범위 상담</a>
+        </div>
+      </div>
+
+      <p class="max-w-3xl mx-auto mt-6 text-[11px] text-slate-500 leading-relaxed">
+        <strong>모든 금액 VAT 별도.</strong> 부서를 묶어 도입할 때의 범위·일정·비용은 1시간 진단 후 한 장으로 제안합니다.
+        진단 비용과 할인 여부는 그 제안에 함께 적습니다. 도면을 외부에 둘 수 없어 <strong>사내 서버 설치형</strong>으로 가는 경우, ERP 연동·특수 양식은 별도 견적입니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-16 px-4 max-w-4xl mx-auto">
+    <div class="text-center mb-10">
+      <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">FAQ</span>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1">AI 직원을 채용하기 전에</h2>
+      <p class="text-slate-500 text-sm mt-1">대체되는지, 기존 시스템은 어떻게 되는지, 기밀은 괜찮은지.</p>
+    </div>
+
+    <div class="space-y-4">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <h3 class="font-bold text-slate-900 text-base mb-2 flex items-start gap-2">
+          <span class="text-blue-600 font-black">Q.</span> AI 직원이 사람을 대체하는 건가요?
+        </h3>
+        <p class="text-slate-600 text-sm leading-relaxed pl-6">
+          아닙니다. 반복되고 시간이 새는 일(검색 노출 점검, 견적 문의 1차 정리, 도면 찾기, 결재 알림, 보고서 초안)을 AI가 맡고, 사람은 <strong>판단과 관계</strong>에 집중합니다. 영업사원을 한 명 늘리는 대신, 그 사람이 하던 잡무를 먼저 없애는 방식입니다.
+        </p>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <h3 class="font-bold text-slate-900 text-base mb-2 flex items-start gap-2">
+          <span class="text-blue-600 font-black">Q.</span> 이미 홈페이지와 도면 관리 시스템이 있는데 다시 만들어야 하나요?
+        </h3>
+        <p class="text-slate-600 text-sm leading-relaxed pl-6">
+          아닙니다. 홈페이지는 버리지 않고 AI가 읽을 수 있게 <strong>보완(AX 리뉴얼)</strong>합니다. 사내 시스템도 마찬가지로, PDM이 없으면 경량 AI-PDM을 새로 세팅하고, 이미 PDM을 쓰고 있으면 <strong>기존 DB·파일서버를 읽기 전용으로 복제해 AI만 얹는 무교체 애드온</strong>으로 진행합니다.
+        </p>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <h3 class="font-bold text-slate-900 text-base mb-2 flex items-start gap-2">
+          <span class="text-blue-600 font-black">Q.</span> 세 부서 중 어디서부터 시작해야 하나요?
+        </h3>
+        <p class="text-slate-600 text-sm leading-relaxed pl-6">
+          보통 <strong>1단계 AI 영업 에이전트</strong>부터 시작합니다. 유입(문의)이 있어야 견적·도면·생산으로 이어지는 나머지 두 부서의 효과도 측정되기 때문입니다. 단, 도면 사고·설계변경 누락으로 이미 손실이 큰 제조사는 <strong>2단계 AI 제조 에이전트</strong>를 먼저 세우는 편이 낫습니다. 1시간 진단에서 순서를 정합니다.
+        </p>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <h3 class="font-bold text-slate-900 text-base mb-2 flex items-start gap-2">
+          <span class="text-blue-600 font-black">Q.</span> 도면·단가 같은 기밀이 AI로 새지 않나요?
+        </h3>
+        <p class="text-slate-600 text-sm leading-relaxed pl-6">
+          영업 에이전트는 <strong>공개해도 되는 제품·설비 정보만</strong> 구조화하고, 도면·단가·거래처 정보는 공개 색인에 넣지 않습니다. 제조·업무 에이전트는 사용자별 열람·다운로드 권한을 나누고 열람 이력을 남기며, 외부에 두기 어려운 도면은 <strong>사내 서버 설치형</strong>으로 구축합니다(별도 견적).
+        </p>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <h3 class="font-bold text-slate-900 text-base mb-2 flex items-start gap-2">
+          <span class="text-blue-600 font-black">Q.</span> AI 직원 채용 비용은 얼마인가요?
+        </h3>
+        <p class="text-slate-600 text-sm leading-relaxed pl-6">
+          부서와 범위에 따라 다릅니다. <strong>AI 영업 에이전트</strong>는 AEO 기초 정비 150만 원(1주일)·표준 연동 280만 원(2주일), 월간 노출 관리 월 25만 원을 기준으로 하고, <strong>AI 제조 에이전트(모두PDM)</strong>는 팀 정액 월 25만~79만 원, <strong>AI 업무 에이전트</strong>는 업무 범위 확인 후 별도 견적입니다. 모든 금액 VAT 별도이며, 정확한 범위·일정·비용은 진단 후 한 장으로 제안합니다. <a href="#pricing" class="text-blue-600 hover:underline font-semibold">비용 기준 보기</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-8 text-center">
+      <a href="../#aeo-diag" class="inline-flex items-center gap-2 px-5 py-3 bg-white border border-slate-300 hover:border-blue-400 hover:bg-blue-50 text-slate-700 text-sm font-bold rounded-xl transition">
+        <i class="fa-solid fa-clipboard-check text-blue-600"></i>
+        먼저 10항목 무료 자가진단 해보기
+      </a>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section id="contact" class="py-16 px-4 bg-slate-900 text-white">
+    <div class="max-w-xl mx-auto">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl md:text-3xl font-extrabold mb-2">1시간이면, 우리 회사에 필요한 AI 직원이 보입니다</h2>
+        <p class="text-slate-400 text-sm">지금 하는 일과 막히는 곳을 보고, 어느 부서부터 채용하면 좋을지와 첫 2주에 세팅할 것을 정리해 드립니다.</p>
+      </div>
+
+      <form id="inquiryForm" action="https://api.web3forms.com/submit" method="POST" class="space-y-4 bg-slate-800/80 p-6 rounded-2xl border border-slate-700">
+        <!-- Access Key: Web3Forms 키를 발급받으면 아래 값만 교체하면 폼 전송이 바로 동작합니다. 비어 있으면 mailto 자동 전환. -->
+        <input type="hidden" id="accessKeyField" name="access_key" value="">
+        <input type="hidden" name="subject" value="[모두에이전트] AI Agent 도입 문의가 접수되었습니다">
+        <input type="hidden" name="to_email" value="contact@modooagent.co.kr">
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">회사명 / 직함 *</label>
+          <input type="text" name="company" required placeholder="예: (주)한국정밀 / 대표" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-700 border border-slate-600 text-white text-sm focus:outline-none focus:border-blue-500">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">연락처 *</label>
+            <input type="tel" name="phone" required placeholder="010-0000-0000" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-700 border border-slate-600 text-white text-sm focus:outline-none focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">이메일 *</label>
+            <input type="email" name="email" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-700 border border-slate-600 text-white text-sm focus:outline-none focus:border-blue-500">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">관심 부서</label>
+            <select name="agent" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-700 border border-slate-600 text-white text-sm focus:outline-none focus:border-blue-500">
+              <option value="AI영업">① AI 영업 에이전트 (AEO·홈페이지)</option>
+              <option value="AI제조">② AI 제조 에이전트 (모두PDM)</option>
+              <option value="AI업무">③ AI 업무 에이전트 (반복 업무)</option>
+              <option value="전체진단">어느 부서부터 할지 모름 — 전체 진단</option>
+              <option value="기타">기타 문의</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">회사 규모</label>
+            <select name="size" class="w-full px-3.5 py-2.5 rounded-lg bg-slate-700 border border-slate-600 text-white text-sm focus:outline-none focus:border-blue-500">
+              <option value="1~5명">1~5명</option>
+              <option value="6~15명">6~15명</option>
+              <option value="16~30명">16~30명</option>
+              <option value="31명 이상">31명 이상</option>
+              <option value="미정">아직 미정</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">지금 상황 / 막히는 곳</label>
+          <textarea name="message" rows="3" placeholder="예: 홈페이지는 5년 전에 만들었고 문의가 거의 없습니다. 도면은 NAS에 있고 설계변경은 카톡으로 합니다. 견적서는 제가 엑셀로 씁니다." class="w-full px-3.5 py-2.5 rounded-lg bg-slate-700 border border-slate-600 text-white text-sm focus:outline-none focus:border-blue-500"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg shadow-md transition text-sm flex items-center justify-center gap-2">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>AI Agent 진단 신청하기</span>
+        </button>
+        <p class="text-[11px] text-center text-slate-400 mt-2">
+          접수 즉시 담당자(contact@modooagent.co.kr)에게 안전하게 전달됩니다.
+        </p>
+
+        <div id="formStatus" class="hidden text-xs leading-relaxed rounded-lg p-3 border"></div>
+      </form>
+
+      <div class="mt-6 text-center text-xs text-slate-400">
+        직접 이메일 문의: <a href="mailto:contact@modooagent.co.kr" class="text-blue-400 hover:underline">contact@modooagent.co.kr</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 px-4 bg-slate-950 text-slate-500 text-xs border-t border-slate-800">
+    <div class="max-w-6xl mx-auto mb-6 flex justify-center">
+      <div class="inline-flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-2 rounded-full bg-slate-900/80 border border-slate-800">
+        <span class="flex items-center gap-1.5 text-[11px] text-slate-400">
+          <i class="fa-solid fa-user-group text-blue-400"></i>
+          이 페이지 오늘 방문 <b id="todayVisitors" class="text-slate-100 font-bold text-sm tabular-nums">–</b>명
+        </span>
+        <span class="w-px h-3 bg-slate-700"></span>
+        <span class="flex items-center gap-1.5 text-[11px] text-slate-400">
+          <i class="fa-solid fa-chart-line text-emerald-400"></i>
+          누적 방문 <b id="totalVisitors" class="text-slate-100 font-bold text-sm tabular-nums">–</b>명
+        </span>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <a href="../" class="font-bold text-slate-300 hover:text-white">모두에이전트 (ModooAgent)</a>
+        <span>|</span>
+        <span>대표 이메일: contact@modooagent.co.kr</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="../" class="hover:underline text-slate-400">모두에이전트 홈</a>
+        <span>·</span>
+        <a href="../pdm/" class="hover:underline text-slate-400">모두PDM</a>
+        <span>·</span>
+        <a href="../llms.txt" class="hover:underline text-slate-400">llms.txt</a>
+        <span>·</span>
+        <a href="../sitemap.xml" class="hover:underline text-slate-400">sitemap.xml</a>
+        <span>·</span>
+        <span>© 2026 ModooAgent. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script: 문의 폼 전송 (Web3Forms 키 없으면 메일 앱으로 자동 연결) -->
+  <script>
+    (function () {
+      const CONTACT_EMAIL = 'contact@modooagent.co.kr';
+      const form = document.getElementById('inquiryForm');
+      const keyField = document.getElementById('accessKeyField');
+      const statusBox = document.getElementById('formStatus');
+      if (!form) return;
+
+      const PLACEHOLDERS = ['', 'YOUR_ACCESS_KEY_HERE', 'YOUR_KEY', 'undefined', 'null'];
+
+      function hasValidKey() {
+        const v = (keyField && keyField.value ? keyField.value : '').trim();
+        return v !== '' && PLACEHOLDERS.indexOf(v) === -1;
+      }
+
+      function showStatus(text, tone) {
+        if (!statusBox) return;
+        statusBox.className = 'text-xs leading-relaxed rounded-lg p-3 border ' + (tone === 'ok'
+          ? 'bg-emerald-900/40 border-emerald-600 text-emerald-100'
+          : 'bg-blue-900/40 border-blue-600 text-blue-100');
+        statusBox.innerHTML = text;
+        statusBox.classList.remove('hidden');
+      }
+
+      function buildMailto() {
+        const val = (name) => {
+          const el = form.elements[name];
+          return el && el.value ? String(el.value).trim() : '';
+        };
+        const company = val('company') || '(미기재)';
+        const phone = val('phone') || '(미기재)';
+        const email = val('email') || '(미기재)';
+        const agent = val('agent') || '(미선택)';
+        const size = val('size') || '(미선택)';
+        const message = val('message') || '(없음)';
+
+        const subject = '[모두에이전트] AI Agent 도입 문의 - ' + company;
+        const body = [
+          '회사명 / 직함: ' + company,
+          '연락처: ' + phone,
+          '이메일: ' + email,
+          '관심 부서: ' + agent,
+          '회사 규모: ' + size,
+          '',
+          '지금 상황 / 막히는 곳:',
+          message,
+          '',
+          '---',
+          '모두에이전트 부서별 AI 직원(/agent/) 문의 폼에서 발송되었습니다.'
+        ].join('\n');
+
+        return 'mailto:' + CONTACT_EMAIL
+          + '?subject=' + encodeURIComponent(subject)
+          + '&body=' + encodeURIComponent(body);
+      }
+
+      form.addEventListener('submit', function (e) {
+        if (!hasValidKey()) {
+          e.preventDefault();
+          const link = buildMailto();
+          showStatus(
+            '메일 앱에서 전송 창을 엽니다. 창이 열리지 않으면 '
+            + '<a class="underline font-semibold" href="' + link + '">여기를 눌러 메일로 보내주세요</a> '
+            + '또는 <a class="underline font-semibold" href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a> 로 직접 연락 주셔도 됩니다.',
+            'info'
+          );
+          window.location.href = link;
+          return;
+        }
+
+        e.preventDefault();
+        const btn = form.querySelector('button[type="submit"]');
+        const original = btn ? btn.innerHTML : '';
+        if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>전송 중...</span>'; }
+
+        fetch(form.action, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form)
+        }).then(function (r) { return r.json(); }).then(function (data) {
+          if (data && data.success) {
+            form.reset();
+            showStatus('문의가 정상 접수되었습니다. 영업일 기준 1일 내에 회신드립니다.', 'ok');
+            if (btn) { btn.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>접수 완료</span>'; btn.disabled = false; }
+          } else {
+            throw new Error((data && data.message) || '전송 실패');
+          }
+        }).catch(function () {
+          const link = buildMailto();
+          showStatus(
+            '자동 접수가 지연되고 있습니다. '
+            + '<a class="underline font-semibold" href="' + link + '">메일로 바로 보내기</a>를 눌러 주시면 확실하게 전달됩니다.',
+            'info'
+          );
+          if (btn) { btn.innerHTML = original; btn.disabled = false; }
+        });
+      });
+    })();
+  </script>
+
+  <!-- Script: 방문자 집계 (Abacus 무료 오픈 카운터 · /agent/ 전용 키, 한국시간 기준) -->
+  <script>
+    (function () {
+      const COUNTER_BASE = 'https://abacus.jasoncameron.dev';
+      const COUNTER_SPACE = 'modooagent-co-kr';
+      const todayEl = document.getElementById('todayVisitors');
+      const totalEl = document.getElementById('totalVisitors');
+      if (!todayEl || !totalEl) return;
+
+      let dayKey = '';
+      try {
+        dayKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+      } catch (e) {
+        dayKey = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      }
+      const dailyKey = 'agent-daily-' + dayKey;
+      const SESSION_FLAG = 'modooagent-agent-visited-' + dayKey;
+
+      let alreadyCounted = false;
+      try { alreadyCounted = sessionStorage.getItem(SESSION_FLAG) === '1'; } catch (e) { alreadyCounted = false; }
+      const action = alreadyCounted ? 'get' : 'hit';
+
+      function request(url) {
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+        const opts = { cache: 'no-store' };
+        if (ctrl) opts.signal = ctrl.signal;
+        return fetch(url, opts)
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+          .then(function (data) {
+            if (timer) clearTimeout(timer);
+            return data;
+          }, function (err) {
+            if (timer) clearTimeout(timer);
+            throw err;
+          });
+      }
+
+      function render(el, result) {
+        const data = result && result.status === 'fulfilled' ? result.value : null;
+        const n = data && typeof data.value === 'number' ? data.value : null;
+        el.textContent = n === null ? '–' : n.toLocaleString('ko-KR');
+      }
+
+      Promise.allSettled([
+        request(COUNTER_BASE + '/' + action + '/' + COUNTER_SPACE + '/' + dailyKey),
+        request(COUNTER_BASE + '/' + action + '/' + COUNTER_SPACE + '/agent-total')
+      ]).then(function (results) {
+        render(todayEl, results[0]);
+        render(totalEl, results[1]);
+        const counted = results.some(function (r) { return r.status === 'fulfilled'; });
+        if (counted && !alreadyCounted) {
+          try { sessionStorage.setItem(SESSION_FLAG, '1'); } catch (e) {}
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
