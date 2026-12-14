@@ -13,7 +13,7 @@
 | 스테이징 Pages | `main` 브랜치 / (root) · HTTPS 강제 · 커스텀 도메인 없음 |
 | 스테이징 빌드 특성 | CNAME 삭제 · `robots` 메타 `noindex,nofollow` · 방문자 카운터 네임스페이스 `modooagent-dev` · GA4 `send_page_view:false` (운영 집계를 오염시키지 않음) |
 | 푸시 스크립트 | `scripts/push-staging.sh` |
-| 첫 검증 | 2026-12-15 00:33 KST — `/` `/pdm/` `/agent/` 모두 **HTTP 200**, Pages `built` |
+| 첫 검증 | 2026-12-15 00:30 KST — Pages "Your site is live"(main / root, Enforce HTTPS, Custom domain 없음) · `/` `/pdm/` `/agent/` 모두 **HTTP 200** · 운영 `modooagent.co.kr` 3경로 200 유지 |
 
 ### 왜 저장소를 나눴나
 
