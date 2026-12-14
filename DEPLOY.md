@@ -1,0 +1,59 @@
+# 모두에이전트 랜딩페이지 배포 정보 (2026-12-14)
+
+## 현재 상태
+
+| 항목 | 값 |
+| --- | --- |
+| 저장소 | https://github.com/mrpark10-creator/modooagent (public) |
+| 라이브 URL | https://mrpark10-creator.github.io/modooagent/ |
+| Pages 소스 | main 브랜치 / (root) |
+| HTTPS | 강제 적용 (Enforce HTTPS) |
+| 첫 커밋 | f596433 |
+| 라이브 검증 | HTTP 200, Pages 빌드 status=built (2026-12-14 21:29 KST) |
+
+## 문의 폼 동작 방식
+
+- 기본 action: `https://api.web3forms.com/submit` + `access_key` 히든 필드(현재 **비어 있음**).
+- 키가 비어 있으면 JS가 전송을 가로채 `mrpark10@gmail.com` 앞으로 메일 작성 창을 엽니다.
+  제목: `[모두에이전트] 무료 AEO 진단 문의 - {회사명}`, 본문에 회사명/연락처/이메일/관심분야/문의내용이 자동으로 채워집니다.
+  화면에는 "메일 앱에서 전송 창을 엽니다…" 안내와 대체 링크가 표시됩니다.
+- **Web3Forms 키를 발급받으면** index.html 의 `<input type="hidden" id="accessKeyField" name="access_key" value="">` 의 value만 채우면,
+  페이지 이동 없이 AJAX로 전송되고 "문의가 정상 접수되었습니다."가 표시됩니다(메일 앱 불필요).
+
+## 커스텀 도메인(modooagent.com) 연결 절차
+
+1. 도메인 관리(후이즈 등) DNS 설정에서 아래 레코드 입력
+
+   A 레코드 (호스트 `@` 또는 빈 값)
+
+   | 타입 | 호스트 | 값 |
+   | --- | --- | --- |
+   | A | @ | 185.199.108.153 |
+   | A | @ | 185.199.109.153 |
+   | A | @ | 185.199.110.153 |
+   | A | @ | 185.199.111.153 |
+
+   CNAME (www)
+
+   | 타입 | 호스트 | 값 |
+   | --- | --- | --- |
+   | CNAME | www | mrpark10-creator.github.io |
+
+2. DNS 전파 확인(10분~수 시간): `nslookup modooagent.com` → 185.199.108~111.153
+3. GitHub 저장소 → Settings → Pages → Custom domain 에 `modooagent.com` 입력 후 Save
+   (이때 저장소에 CNAME 파일이 자동 생성됩니다)
+4. DNS check 완료 후 **Enforce HTTPS** 체크
+5. 확인: https://modooagent.com 200 응답, https://www.modooagent.com 도 리다이렉트 확인
+
+> 주의: DNS를 설정하기 전에 Custom domain을 먼저 입력하면 기존 github.io 주소도 도메인으로 넘어가 일시적으로 접속이 끊깁니다.
+> 순서는 반드시 1번(DNS) → 3번(Custom domain) 입니다.
+
+## 재배포 방법
+
+이 폴더에서 수정 후:
+
+```bash
+git add -A && git commit -m "변경 내용" && git push
+```
+
+1~2분 뒤 라이브에 반영됩니다.
