@@ -1,5 +1,63 @@
 # 모두에이전트 랜딩페이지 배포 정보 (2026-12-14)
 
+## 개발·운영 분리 — 스테이징 미리보기 + 4단계 릴리스 게이트 (2026-12-15 신설)
+
+> 회사 표준 `standards/바이브코딩_표준개발절차서.md` **6-8(개발·운영 분리·4단계 릴리스 게이트)** 을 이 저장소에 적용한 결과입니다.
+> **승인 없이 `main`·운영 서버에 직접 반영하지 않습니다.**
+
+| 항목 | 값 |
+| --- | --- |
+| 운영 저장소 | https://github.com/mrpark10-creator/modooagent (`main` = 운영, `5fe93a7` 기준) |
+| 스테이징 저장소 | https://github.com/mrpark10-creator/modooagent-dev (public, 별도 저장소) |
+| 스테이징 URL | **https://mrpark10-creator.github.io/modooagent-dev/** |
+| 스테이징 Pages | `main` 브랜치 / (root) · HTTPS 강제 · 커스텀 도메인 없음 |
+| 스테이징 빌드 특성 | CNAME 삭제 · `robots` 메타 `noindex,nofollow` · 방문자 카운터 네임스페이스 `modooagent-dev` · GA4 `send_page_view:false` (운영 집계를 오염시키지 않음) |
+| 푸시 스크립트 | `scripts/push-staging.sh` |
+| 첫 검증 | 2026-12-15 00:33 KST — `/` `/pdm/` `/agent/` 모두 **HTTP 200**, Pages `built` |
+
+### 왜 저장소를 나눴나
+
+- 운영 저장소는 루트 `CNAME`(`modooagent.co.kr`)으로 대표 도메인을 잡고 있습니다. 같은 저장소의 다른 브랜치를 Pages로 열면 도메인·CNAME이 충돌하고, 운영 홈페이지도 함께 흔들립니다.
+- 그래서 **운영(`modooagent`, CNAME 유지) ↔ 스테이징(`modooagent-dev`, CNAME 없음)** 으로 저장소를 분리했습니다. 스테이징은 `mrpark10-creator.github.io/modooagent-dev/` 하위 경로로만 서빙되어 **`modooagent.co.kr`을 절대 건드리지 않습니다.**
+- 스테이징 푸시는 손으로 하지 않고 `scripts/push-staging.sh` 한 줄로 합니다. 이 스크립트가 임시 worktree에서 ① `CNAME` 삭제 ② `noindex` 메타 ③ 카운터 네임스페이스 교체 ④ GA4 페이지뷰 차단 을 적용해 커밋하고 `staging main`으로 force push 합니다. **`dev`·`main` 소스는 그대로**이고, 스테이징에만 미리보기용 변환이 붙습니다.
+- 서브페이지 링크는 상대경로(`pdm/`, `../`)로 통일했습니다. 루트 기준 절대경로(`/pdm/`)는 `github.io/modooagent-dev/` 하위 경로에서 404가 나기 때문입니다. 상대경로는 운영·스테이징 양쪽에서 동일하게 동작합니다.
+
+### 4단계 운영 반영 게이트 (Release Gate)
+
+| 단계 | 하는 일 | 명령·확인 | 통과 기준 |
+| :--- | :--- | :--- | :--- |
+| **1. 수정 (dev)** | 요청받은 수정은 `dev` 브랜치에서만 한다. `main` 직접 수정·직접 커밋 금지 | `git checkout dev` → 수정 → 커밋 | 커밋 본문에 `Why / Verify / Risk / AI-Tool` |
+| **2. 스테이징 배포 + AI 사전 검수** | `dev`를 스테이징에 올리고, AI가 3개 페이지를 직접 열어 캡처·검수해 보고한다 | `./scripts/push-staging.sh` → 1~2분 뒤 페이지 확인 | `/` `/pdm/` `/agent/` **HTTP 200** + 화면 캡처 + 링크·폼 동작 확인 |
+| **3. 대표님 승인** | **대표님이 스테이징 URL을 직접 열어 확인하고 승인**한다 | https://mrpark10-creator.github.io/modooagent-dev/ | 승인 발화 없이는 4단계로 넘어가지 않는다 |
+| **4. 운영 반영 + 롤백 대비** | `dev` → `main` 머지 → `origin` push(= 운영 배포) → **직전 커밋에 롤백 태그** | 아래 `## 운영 반영·롤백` 절 | 라이브 `modooagent.co.kr` 200 + 태그 푸시 완료 |
+
+### 스테이징 배포 명령 (2단계)
+
+```bash
+git checkout dev && git pull            # 최신 dev
+git status                              # 커밋 안 된 파일 0건 확인
+./scripts/push-staging.sh               # CNAME 제외·noindex·카운터 분리를 적용해 staging main으로 push
+curl -s -o /dev/null -w '%{http_code}\n' https://mrpark10-creator.github.io/modooagent-dev/
+curl -s -o /dev/null -w '%{http_code}\n' https://mrpark10-creator.github.io/modooagent-dev/pdm/
+curl -s -o /dev/null -w '%{http_code}\n' https://mrpark10-creator.github.io/modooagent-dev/agent/
+```
+
+- 다른 브랜치를 미리보기로 올리려면 `./scripts/push-staging.sh <branch>`.
+- 스테이징 저장소는 **항상 dev를 덮어쓰는 미러**입니다(force push). 이력은 dev 이력 + 스테이징 빌드 커밋 1개로 유지됩니다.
+
+### 운영 반영·롤백 (4단계 — 승인 후에만)
+
+```bash
+git checkout main && git pull
+git tag -a rollback-$(date +%Y%m%d-%H%M) -m "직전 운영 상태" && git push origin --tags   # 롤백 지점
+git merge --no-ff dev -m "release: 스테이징 승인분 운영 반영"
+git push origin main                                                                   # 1~2분 뒤 라이브 반영
+curl -s -o /dev/null -w '%{http_code}\n' https://modooagent.co.kr/
+```
+
+- **롤백**: 문제가 생기면 `git reset --hard rollback-YYYYMMDD-HHMM && git push --force origin main` (또는 GitHub에서 이전 커밋 Revert). 태그는 배포마다 새로 남긴다.
+- `main`에 CNAME(`modooagent.co.kr`)이 계속 있어야 한다 — 머지 후 사라졌으면 **배포하지 말고** 먼저 되돌린다.
+
 ## 현재 상태
 
 | 항목 | 값 |
@@ -70,15 +128,16 @@
 - 수동 확인: `curl -s https://abacus.jasoncameron.dev/get/modooagent-co-kr/total`
 - V1 CounterAPI(`api.counterapi.dev/v1`)는 2026-08-07 폐기(HTTP 410)됐고 V2는 API 키·계정이 필요해 선택하지 않았습니다.
 
-## 재배포 방법
+## 재배포 방법 (2026-12-15 갱신 — 4단계 게이트 준수)
 
-이 폴더에서 수정 후:
+운영 반영은 위 **4단계 운영 반영 게이트**를 거칩니다. 요술처럼 `main`으로 바로 push하지 않습니다.
 
 ```bash
-git add -A && git commit -m "변경 내용" && git push
+git checkout dev
+git add -A && git commit -m "..."     # 1) 수정
+./scripts/push-staging.sh              # 2) 스테이징 배포 + AI 검수·캐처 첨부
+# 3) 대표님 스테이징 승인 → 4) main 머지·push(운영), 태그로 롤백 대비
 ```
-
-1~2분 뒤 라이브에 반영됩니다.
 
 ## Google Analytics 4 (GA4) — 2026-12-15 연결
 
