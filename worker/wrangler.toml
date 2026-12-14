@@ -1,0 +1,23 @@
+#:schema https://developers.cloudflare.com/workers/wrangler/configuration/
+# AEO Auto-Audit Worker — 배포 설정
+# 배포: npx wrangler@latest deploy   (worker/ 디렉터리에서 실행)
+# 로컬: npx wrangler@latest dev --port 8787  → http://localhost:8787/?url=https://modooagent.co.kr
+
+name = "aeo-audit"
+main = "aeo-audit-worker.js"
+compatibility_date = "2025-01-15"
+workers_dev = true
+
+# 무료 플랜에서 추가 바인딩 없이 동작합니다(외부 요청은 fetch만 사용).
+# 배포 후 붙일 커스텀 도메인 예: aeo-audit.modooagent.co.kr
+# routes = [
+#   { pattern = "aeo-audit.modooagent.co.kr/*", zone_name = "modooagent.co.kr" }
+# ]
+
+[observability]
+enabled = true
+
+# 무료 플랜은 호출당 CPU 10ms 제한이 있습니다. 진단은 대부분 네트워크 대기(I/O)라
+# 보통은 문제가 없지만, 아주 큰 HTML을 긁을 때 1102(CPU 초과) 오류가 나면
+# ① audit-core.js 의 MAX_HTML_BYTES 를 150000 정도로 낮추거나 ② Workers Paid($5/월)로 올리세요.
+# limits.cpu_ms 는 무료 플랜에서 의미가 없고 배포 오류를 낼 수 있어 넣지 않았습니다.

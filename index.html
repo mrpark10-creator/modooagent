@@ -24,7 +24,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://modooagent.co.kr/">
   <meta property="og:title" content="모두에이전트 (ModooAgent) - AI 에이전트 & AEO 최적화 파트너">
-  <meta property="og:description" content="검색(SEO)의 시대는 끝났습니다. AI 에이전트가 골라주는 회사만 살아남습니다. 10항목 무료 자가진단.">
+  <meta property="og:description" content="검색(SEO)의 시대는 끝났습니다. AI 에이전트가 골라주는 회사만 살아남습니다. 홈페이지 주소만 넣으면 30초 만에 10항목 무료 실측 진단.">
   <meta property="og:image" content="https://modooagent.co.kr/preview.png">
   
   <!-- Schema.org JSON-LD (ProfessionalService + FAQPage) -->
@@ -119,7 +119,7 @@
       <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-600">
         <a href="#services" class="hover:text-blue-600 transition">서비스 안내</a>
         <a href="pdm/" class="hover:text-blue-600 transition font-bold text-slate-800">모두PDM</a>
-        <a href="#aeo-diag" class="hover:text-blue-600 transition">AEO 자가진단</a>
+        <a href="#aeo-diag" class="hover:text-blue-600 transition">AEO 실측진단</a>
         <a href="#pricing" class="hover:text-blue-600 transition">도입 패키지</a>
         <a href="#faq" class="hover:text-blue-600 transition">FAQ</a>
       </nav>
@@ -151,7 +151,7 @@
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
         <a href="#aeo-diag" class="w-full sm:w-auto px-6 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2">
-          <span>우리 회사 AEO 1분 자가진단</span>
+          <span>우리 회사 AEO 30초 실측진단</span>
           <i class="fa-solid fa-arrow-right"></i>
         </a>
         <a href="#contact" class="w-full sm:w-auto px-6 py-3.5 bg-white hover:bg-slate-100 text-slate-700 font-bold border border-slate-300 rounded-xl transition flex items-center justify-center gap-2">
@@ -243,64 +243,77 @@
     </a>
   </section>
 
-  <!-- Interactive AEO Calculator Section -->
+  <!-- URL AEO 실측 진단 (무료 · Worker 실측 엔진 연결) -->
   <section id="aeo-diag" class="py-16 px-4 bg-slate-100 border-y border-slate-200">
-    <div class="max-w-3xl mx-auto bg-white p-6 md:p-8 rounded-3xl shadow-md border border-slate-200">
+    <div class="max-w-3xl mx-auto">
       <div class="text-center mb-6">
-        <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">AEO Self-Assessment</span>
-        <h2 class="text-2xl font-black text-slate-900 mt-1">우리 회사 AEO 10항목 자가진단표</h2>
-        <p class="text-slate-500 text-xs md:text-sm mt-1">해당되는 항목을 체크하시면 AI 시대 우리 회사의 노출 경쟁력을 즉시 계산합니다.</p>
+        <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">AEO Live URL Audit</span>
+        <h2 class="text-2xl md:text-3xl font-black text-slate-900 mt-1">30초 무료 URL AEO 실측 진단</h2>
+        <p class="text-slate-500 text-xs md:text-sm mt-2 leading-relaxed">
+          회사 홈페이지 주소만 넣으세요. <strong class="text-slate-700">robots.txt · sitemap · llms.txt · JSON-LD · AI봇 허용 여부</strong>를 실제로 읽어 10항목을 채점합니다.
+        </p>
       </div>
 
-      <div class="space-y-3" id="checklist">
-        <!-- 10 checklist items -->
-        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer transition">
-          <input type="checkbox" class="diag-item mt-1 w-4 h-4 text-blue-600 rounded" onchange="calculateScore()">
-          <span class="text-sm text-slate-700">1. 회사 소개·제품·설비 스펙이 통짜 이미지가 아닌 <strong>HTML 텍스트·표</strong>로 작성되어 있다.</span>
-        </label>
-        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer transition">
-          <input type="checkbox" class="diag-item mt-1 w-4 h-4 text-blue-600 rounded" onchange="calculateScore()">
-          <span class="text-sm text-slate-700">2. PDF 카탈로그의 핵심 품목·공차·재질·MOQ가 <strong>웹페이지 본문</strong>에도 풀려 있다.</span>
-        </label>
-        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer transition">
-          <input type="checkbox" class="diag-item mt-1 w-4 h-4 text-blue-600 rounded" onchange="calculateScore()">
-          <span class="text-sm text-slate-700">3. 웹페이지에 <strong>Schema.org (JSON-LD)</strong> 구조화 데이터가 적용되어 있다.</span>
-        </label>
-        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer transition">
-          <input type="checkbox" class="diag-item mt-1 w-4 h-4 text-blue-600 rounded" onchange="calculateScore()">
-          <span class="text-sm text-slate-700">4. 웹사이트 로봇 설정(robots.txt)이 주요 AI 검색 크롤러를 차단하지 않고 열려 있다.</span>
-        </label>
-        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer transition">
-          <input type="checkbox" class="diag-item mt-1 w-4 h-4 text-blue-600 rounded" onchange="calculateScore()">
-          <span class="text-sm text-slate-700">5. 회사명·주소·연락처가 포털 지도 및 사업자등록증과 <strong>100% 일치</strong>한다.</span>
-        </label>
-        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer transition">
-          <input type="checkbox" class="diag-item mt-1 w-4 h-4 text-blue-600 rounded" onchange="calculateScore()">
-          <span class="text-sm text-slate-700">6. ISO·특허·벤처·납품 레퍼런스 등 <strong>공인 검증 근거</strong>가 텍스트로 명확히 게재되어 있다.</span>
-        </label>
-        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer transition">
-          <input type="checkbox" class="diag-item mt-1 w-4 h-4 text-blue-600 rounded" onchange="calculateScore()">
-          <span class="text-sm text-slate-700">7. 최근 6개월 이내 <strong>업데이트된 실적·공지·FAQ</strong>가 홈페이지에 운영 중이다.</span>
-        </label>
-        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer transition">
-          <input type="checkbox" class="diag-item mt-1 w-4 h-4 text-blue-600 rounded" onchange="calculateScore()">
-          <span class="text-sm text-slate-700">8. 고객이 조건(규격·수량·납기)을 입력해 즉시 발송하는 <strong>온라인 견적/문의 폼</strong>이 있다.</span>
-        </label>
-        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer transition">
-          <input type="checkbox" class="diag-item mt-1 w-4 h-4 text-blue-600 rounded" onchange="calculateScore()">
-          <span class="text-sm text-slate-700">9. 카카오톡 채널이나 API로 <strong>실시간 상담·문의 연동</strong>이 가능하다.</span>
-        </label>
-        <label class="flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer transition">
-          <input type="checkbox" class="diag-item mt-1 w-4 h-4 text-blue-600 rounded" onchange="calculateScore()">
-          <span class="text-sm text-slate-700">10. 톡톡박사·챗GPT 등에서 우리 지역+업종 질문 시 <strong>우리 회사가 실제로 추천</strong>된다.</span>
-        </label>
+      <div class="bg-white p-5 md:p-8 rounded-3xl shadow-md border border-slate-200">
+        <form id="aeoAuditForm" class="flex flex-col sm:flex-row gap-2.5" novalidate>
+          <div class="relative flex-1">
+            <i class="fa-solid fa-link absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input
+              id="aeoUrlInput"
+              type="text"
+              inputmode="url"
+              autocomplete="url"
+              spellcheck="false"
+              aria-label="진단할 홈페이지 주소"
+              placeholder="https://회사홈페이지.co.kr"
+              class="w-full pl-10 pr-3 py-3.5 rounded-xl border border-slate-300 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+          </div>
+          <button
+            id="aeoAuditBtn"
+            type="submit"
+            class="px-6 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition text-sm whitespace-nowrap flex items-center justify-center gap-2">
+            <i class="fa-solid fa-bolt"></i><span>무료 진단하기</span>
+          </button>
+        </form>
+
+        <div class="mt-3 flex flex-wrap items-center gap-2">
+          <span class="text-[11px] text-slate-400">바로 테스트:</span>
+          <button
+            type="button"
+            data-url="modooagent.co.kr"
+            class="aeo-sample-chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-[11px] font-semibold transition">
+            <i class="fa-solid fa-flask text-[10px]"></i> modooagent.co.kr 테스트해보기
+          </button>
+        </div>
+
+        <p class="mt-3 text-[11px] text-slate-400 leading-relaxed">
+          ※ 대상 사이트의 공개 페이지만 읽습니다(홈페이지 · robots.txt · sitemap.xml · llms.txt). 로그인·개인정보는 건드리지 않습니다.
+        </p>
+
+        <!-- 로딩 -->
+        <div id="aeoLoading" class="hidden mt-6 p-5 rounded-2xl bg-blue-50 border border-blue-200">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-circle-notch fa-spin text-blue-600"></i>
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-blue-900">실측 중입니다…</p>
+              <p id="aeoLoadingStep" class="text-xs text-blue-700 mt-0.5 leading-relaxed">robots.txt · sitemap · JSON-LD · AI봇 허용 여부 확인 중…</p>
+            </div>
+          </div>
+          <div class="mt-3 h-1.5 rounded-full bg-blue-100 overflow-hidden">
+            <div id="aeoLoadingBar" class="h-full w-0 bg-blue-500 transition-all duration-500"></div>
+          </div>
+        </div>
+
+        <!-- 안내·오류 -->
+        <div id="aeoNotice" class="hidden mt-6 p-4 rounded-2xl border text-xs leading-relaxed"></div>
+
+        <!-- 결과 -->
+        <div id="aeoResult" class="hidden mt-6"></div>
       </div>
 
-      <!-- Score Box -->
-      <div class="mt-6 p-4 rounded-2xl bg-blue-50 border border-blue-200 text-center">
-        <div class="text-sm font-semibold text-blue-900">자가진단 점수: <span id="scoreText" class="text-2xl font-black text-blue-600">0</span> / 100점</div>
-        <div id="gradeText" class="text-xs md:text-sm text-blue-700 mt-1 font-medium">항목을 체크해 보세요. 60점 미만이면 AI 추천에서 누락될 위험이 큽니다.</div>
-      </div>
+      <p class="mt-4 text-center text-[11px] text-slate-400">
+        측정 엔진 v1.0 · 10항목 100점 · 90↑ A / 75↑ B / 60↑ C / 40↑ D / 그 미만 F
+      </p>
     </div>
   </section>
 
@@ -677,27 +690,521 @@
     })();
   </script>
 
-  <!-- Script for Checklist Score Calculation -->
+  <!-- Script: URL AEO 실측 진단 (Cloudflare Worker 엔진 v1.0) -->
   <script>
-    function calculateScore() {
-      const checkboxes = document.querySelectorAll('.diag-item');
-      let count = 0;
-      checkboxes.forEach(cb => { if(cb.checked) count++; });
-      const score = count * 10;
-      document.getElementById('scoreText').innerText = score;
-      
-      const grade = document.getElementById('gradeText');
-      if (score < 40) {
-        grade.innerText = '🚨 위험 (AI 투명인간): AI 에이전트 추천 후보군에서 완전히 누락될 가능성이 높습니다.';
-        grade.className = 'text-xs md:text-sm text-red-600 mt-1 font-bold';
-      } else if (score < 80) {
-        grade.innerText = '⚠️ 보완 필요: 일부 정보만 인식되어 경쟁사 대비 AI 추천 순위에서 밀릴 수 있습니다.';
-        grade.className = 'text-xs md:text-sm text-amber-600 mt-1 font-semibold';
-      } else {
-        grade.innerText = '🎉 우수 (AEO 준비 완료): 에이전트 추천과 마켓플레이스 연동에 최적화된 상태입니다.';
-        grade.className = 'text-xs md:text-sm text-emerald-600 mt-1 font-bold';
+    (function () {
+      'use strict';
+
+      /* ── 배포 설정 ──────────────────────────────────────────────────────
+         Worker 배포가 끝나면 아래 한 줄만 채우면 위젯이 실시간 진단으로 바뀝니다.
+         예) const AEO_API_ENDPOINT = 'https://aeo-audit.modooagent.workers.dev';
+         비어 있으면: modooagent.co.kr 은 아래 실측 스냅샷을, 그 외 주소는 무료 진단 접수 안내를 보여줍니다. */
+      const AEO_API_ENDPOINT = '';
+      const AEO_TIMEOUT_MS = 15000;
+
+      /* ── 폴백 데이터: worker/test-audit.mjs 가 실제 사이트를 긁어 만든 원본 결과 ── */
+      const AEO_SNAPSHOT_META = {
+        measuredAt: '2026-12-15 01:42 KST',
+        label: '로컬 실측 스냅샷 (임의 예시 아님)'
+      };
+      const AEO_SNAPSHOT_MODOO = {
+        "ok": true,
+        "url": "https://modooagent.co.kr/",
+        "finalUrl": "https://modooagent.co.kr/",
+        "host": "modooagent.co.kr",
+        "score": 100,
+        "grade": "A",
+        "gradeLabel": "AI 추천 준비 우수",
+        "summary": "10항목 전부 통과(100점). AI 에이전트가 회사 정보를 읽고 인용할 최소 조건을 모두 갖췄습니다.",
+        "passedCount": 10,
+        "totalCount": 10,
+        "checks": [
+          {
+            "id": "https",
+            "category": "보안",
+            "name": "HTTPS 접속",
+            "passed": true,
+            "weight": 10,
+            "detail": "modooagent.co.kr 는 https로 정상 서비스 중입니다.",
+            "fixHint": "SSL 인증서를 발급(무료 Let's Encrypt·Cloudflare)하고 http→https 301 리다이렉트를 설정하세요. AI 에이전트는 http 사이트를 신뢰 후보에서 먼저 제외합니다."
+          },
+          {
+            "id": "robots",
+            "category": "AI 크롤러",
+            "name": "robots.txt & AI 봇 허용",
+            "passed": true,
+            "weight": 12,
+            "detail": "robots.txt(200) 확인. GPTBot·ClaudeBot·PerplexityBot·Yeti 4종 모두 허용 중입니다.",
+            "fixHint": "robots.txt 에서 User-agent: GPTBot / ClaudeBot / PerplexityBot / Yeti 에 Disallow: / 가 있는 줄을 지우세요. 그리고 Sitemap: https://내도메인/sitemap.xml 한 줄을 추가하세요."
+          },
+          {
+            "id": "sitemap",
+            "category": "AI 크롤러",
+            "name": "sitemap.xml",
+            "passed": true,
+            "weight": 8,
+            "detail": "sitemap.xml(200) 확인. URL 목록 형식이고 URL 3개가 등록되어 있습니다.",
+            "fixHint": "XML 사이트맵을 만들고(제품·회사소개·FAQ 페이지 포함) /sitemap.xml 에 올린 뒤 robots.txt 에 Sitemap: 줄로 알려주세요."
+          },
+          {
+            "id": "llms",
+            "category": "AI 명세",
+            "name": "llms.txt (AI용 사이트 명세)",
+            "passed": true,
+            "weight": 15,
+            "detail": "llms.txt(200) 확인. 2,886자 분량의 AI용 명세가 게시되어 있습니다.",
+            "fixHint": "사이트 루트에 llms.txt 를 만들고 회사명·주소·연락처·주력 제품/서비스·가격대·주요 페이지 링크를 AI가 읽기 쉬운 목록으로 적으세요. (llmstxt.org 형식)"
+          },
+          {
+            "id": "jsonld",
+            "category": "구조화 데이터",
+            "name": "Schema.org JSON-LD",
+            "passed": true,
+            "weight": 15,
+            "detail": "유효한 JSON-LD 1블록 발견. 스키마 종류: ProfessionalService, PostalAddress, FAQPage, Question, Answer. 회사 정보 스키마 포함.",
+            "fixHint": "Organization(또는 LocalBusiness) + Product/Service + FAQPage 스키마를 JSON-LD로 넣으세요. 회사명·주소·전화·영업시간·제품 스펙이 기계가 읽는 형태로 들어가야 AI가 후보로 올립니다."
+          },
+          {
+            "id": "faq",
+            "category": "구조화 데이터",
+            "name": "FAQ / 구조화 질문",
+            "passed": true,
+            "weight": 10,
+            "detail": "FAQPage(QAPage) 스키마로 질문·답변이 구조화되어 있습니다 (FAQPage).",
+            "fixHint": "실제 고객 질문 5~10개(가격·납기·MOQ·AS·지역)를 Q/A로 페이지에 쓰고, 같은 내용을 FAQPage JSON-LD로 감싸세요. AI 인용률이 가장 크게 오르는 항목입니다."
+          },
+          {
+            "id": "og",
+            "category": "메타 정보",
+            "name": "OpenGraph & Meta Description",
+            "passed": true,
+            "weight": 9,
+            "detail": "og:title·og:description·meta description 모두 있습니다. 설명: \"전 국민 모두의 AI 시대, 기업 맞춤형 AI 에이전트 구축 및 검색에서 추천으로 이어지는 AEO(에이전트 최적화) 컨설팅을 …\"",
+            "fixHint": "og:title·og:description·meta description 세 가지를 모두 채우세요. 80~120자 안에 \"무엇을·어디서·왜 우리인지\"를 숫자와 함께 적으면 AI 요약문에 그대로 인용됩니다."
+          },
+          {
+            "id": "canonical",
+            "category": "메타 정보",
+            "name": "Canonical & Title",
+            "passed": true,
+            "weight": 8,
+            "detail": "title \"모두에이전트 (ModooAgent) - 대한민국 AI 에이전트 & AEO 최적화 파트너\" · canonical https://modooagent.co.kr/",
+            "fixHint": "<title>을 \"회사명 | 핵심 서비스 | 지역\" 형태로 30~60자에 맞추고, <link rel=\"canonical\" href=\"대표주소\"> 를 넣어 중복 주소를 하나로 모으세요."
+          },
+          {
+            "id": "viewport",
+            "category": "기술",
+            "name": "Mobile Viewport",
+            "passed": true,
+            "weight": 5,
+            "detail": "viewport 메타 확인 (\"width=device-width, initial-scale=1.0\").",
+            "fixHint": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> 를 <head>에 넣고, 모바일에서 표·견적 폼이 깨지지 않는지 확인하세요."
+          },
+          {
+            "id": "analytics",
+            "category": "측정",
+            "name": "Analytics (GA4 / GTM)",
+            "passed": true,
+            "weight": 8,
+            "detail": "추적 코드 확인: G-T64XXDX7RH, gtag(), gtag.js",
+            "fixHint": "GA4 속성을 만들고 gtag.js 를 <head>에 넣으세요. AI 에이전트 유입은 직접검색으로 잡히므로, UTM·이벤트를 함께 심어야 효과를 볼 수 있습니다."
+          }
+        ],
+        "engineVersion": "1.0.0",
+        "elapsedMs": 833,
+        "evidence": {
+          "httpStatus": 200,
+          "httpsUpgraded": false,
+          "finalUrl": "https://modooagent.co.kr/",
+          "title": "모두에이전트 (ModooAgent) - 대한민국 AI 에이전트 & AEO 최적화 파트너",
+          "metaDescription": "전 국민 모두의 AI 시대, 기업 맞춤형 AI 에이전트 구축 및 검색에서 추천으로 이어지는 AEO(에이전트 최적화) 컨설팅을 제공합니다.",
+          "canonical": "https://modooagent.co.kr/",
+          "jsonLdTypes": [
+            "ProfessionalService",
+            "PostalAddress",
+            "FAQPage",
+            "Question",
+            "Answer"
+          ],
+          "jsonLdBlocks": 1,
+          "robotsStatus": 200,
+          "robotsSitemaps": [
+            "https://modooagent.co.kr/sitemap.xml"
+          ],
+          "sitemapStatus": 200,
+          "llmsStatus": 200,
+          "llmsBytes": 2887,
+          "analytics": [
+            "G-T64XXDX7RH",
+            "gtag()",
+            "gtag.js"
+          ],
+          "fetchedAt": "2026-12-14T16:18:38.638Z"
+        },
+        "snapshot": true
+      };
+
+      /* ── 요소 ── */
+      const form = document.getElementById('aeoAuditForm');
+      if (!form) return;
+      const input = document.getElementById('aeoUrlInput');
+      const btn = document.getElementById('aeoAuditBtn');
+      const loading = document.getElementById('aeoLoading');
+      const loadingStep = document.getElementById('aeoLoadingStep');
+      const loadingBar = document.getElementById('aeoLoadingBar');
+      const notice = document.getElementById('aeoNotice');
+      const resultBox = document.getElementById('aeoResult');
+
+      const BTN_IDLE = '<i class="fa-solid fa-bolt"></i><span>무료 진단하기</span>';
+      const STEPS = [
+        'robots.txt · sitemap · JSON-LD · AI봇 허용 여부 확인 중…',
+        'llms.txt(AI용 사이트 명세) 확인 중…',
+        'OpenGraph · canonical · 모바일 뷰포트 점검 중…',
+        '10항목 가중치로 채점 중…'
+      ];
+
+      let stepTimer = null;
+      let busy = false;
+      let lastResult = null;
+      let pendingUrl = '';
+
+      const esc = function (s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      };
+
+      function startLoading() {
+        notice.classList.add('hidden');
+        notice.innerHTML = '';
+        resultBox.classList.add('hidden');
+        resultBox.innerHTML = '';
+        loading.classList.remove('hidden');
+        loadingStep.textContent = STEPS[0];
+        loadingBar.style.width = '16%';
+        let i = 0;
+        stepTimer = setInterval(function () {
+          i = Math.min(i + 1, STEPS.length - 1);
+          loadingStep.textContent = STEPS[i];
+          loadingBar.style.width = (16 + i * 27) + '%';
+        }, 1200);
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>진단 중…</span>';
       }
-    }
+
+      function stopLoading() {
+        if (stepTimer) { clearInterval(stepTimer); stepTimer = null; }
+        loading.classList.add('hidden');
+        loadingBar.style.width = '0%';
+        btn.disabled = false;
+        btn.innerHTML = BTN_IDLE;
+      }
+
+      function showNotice(html, tone) {
+        notice.className = 'mt-6 p-4 rounded-2xl border text-xs leading-relaxed ' + (tone === 'warn'
+          ? 'bg-amber-50 border-amber-200 text-amber-900'
+          : 'bg-slate-50 border-slate-200 text-slate-600');
+        notice.innerHTML = html;
+        notice.classList.remove('hidden');
+      }
+
+      function normalizeInput(raw) {
+        let v = String(raw == null ? '' : raw).trim();
+        if (!v) return '';
+        if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(v)) v = 'https://' + v;
+        try {
+          const u = new URL(v);
+          if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+          return u.toString();
+        } catch (e) { return ''; }
+      }
+
+      function hostOf(url) {
+        try { return new URL(url).hostname.toLowerCase().replace(/^www\./, ''); } catch (e) { return ''; }
+      }
+
+      function whenLabel(d, live) {
+        if (!live) return '측정 ' + AEO_SNAPSHOT_META.measuredAt + ' · ' + AEO_SNAPSHOT_META.label;
+        try {
+          return '측정 ' + new Intl.DateTimeFormat('ko-KR', {
+            timeZone: 'Asia/Seoul', dateStyle: 'medium', timeStyle: 'short'
+          }).format(new Date(d.auditedAt));
+        } catch (e) { return '측정 ' + (d.auditedAt || ''); }
+      }
+
+      /* ── 실시간 진단 호출 (Worker) ── */
+      function fetchLive(url) {
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, AEO_TIMEOUT_MS) : null;
+        const endpoint = AEO_API_ENDPOINT.replace(/\/+$/, '') + '/?url=' + encodeURIComponent(url);
+        return fetch(endpoint, { signal: ctrl ? ctrl.signal : undefined, headers: { accept: 'application/json' } })
+          .then(function (r) { return r.json().then(function (d) { return { status: r.status, data: d }; }); })
+          .then(function (res) { if (timer) clearTimeout(timer); return res; })
+          .catch(function (err) { if (timer) clearTimeout(timer); return { status: 0, data: null, error: String((err && err.message) || err) }; });
+      }
+
+      /* ── 진단 실행 ── */
+      async function audit(rawUrl) {
+        const url = normalizeInput(rawUrl);
+        if (!url) {
+          showNotice('주소 형식이 올바르지 않습니다. 예) <b>https://회사홈페이지.co.kr</b> — http/https 주소만 진단합니다.', 'warn');
+          return;
+        }
+        if (busy) return;
+        busy = true;
+        pendingUrl = url;
+        input.value = url;
+        startLoading();
+
+        const host = hostOf(url);
+        let data = null;
+        let live = false;
+        let failReason = '';
+
+        if (AEO_API_ENDPOINT) {
+          const res = await fetchLive(url);
+          if (res.data && res.data.ok && Array.isArray(res.data.checks)) {
+            data = res.data;
+            live = true;
+          } else if (res.data && res.data.error) {
+            failReason = res.data.error;
+          } else if (res.error) {
+            failReason = '진단 서버에 연결하지 못했습니다(' + res.error + ').';
+          }
+        }
+
+        if (!data && (host === 'modooagent.co.kr' || host === 'modooagent.com')) {
+          data = AEO_SNAPSHOT_MODOO;
+          live = false;
+        }
+
+        stopLoading();
+
+        if (!data) {
+          busy = false;
+          showNotice(
+            '<b>이 주소를 실시간으로 긁어올 진단 서버가 아직 연결되지 않았습니다.</b>'
+            + (failReason ? '<br><span class="text-amber-700">사유: ' + esc(failReason) + '</span>' : '')
+            + '<br><br>같은 10항목을 저희가 직접 확인해 무료로 알려드립니다. 아래에서 골라주세요.'
+            + '<div class="mt-3 flex flex-wrap gap-2">'
+            + '<button type="button" class="aeo-snapshot-btn px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px]">modooagent.co.kr 실측 결과 보기</button>'
+            + '<button type="button" class="aeo-request-btn px-3 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-[11px]">이 주소로 무료 진단 신청하기</button>'
+            + '</div>',
+            'warn'
+          );
+          return;
+        }
+
+        lastResult = data;
+        render(data, live);
+        busy = false;
+        try {
+          if (typeof gtag === 'function') {
+            gtag('event', 'aeo_audit_result', {
+              score: Number(data.score) || 0,
+              grade: data.grade || '',
+              mode: live ? 'live' : 'snapshot',
+              audited_host: host
+            });
+          }
+        } catch (e) { /* 분석 실패는 화면과 무관 */ }
+      }
+
+      /* ── 결과 렌더 ── */
+      function render(d, live) {
+        const pct = Math.max(0, Math.min(100, Math.round(Number(d.score) || 0)));
+        const ringColor = pct >= 75 ? '#10b981' : pct >= 60 ? '#f59e0b' : '#f43f5e';
+        const checks = Array.isArray(d.checks) ? d.checks : [];
+        const total = Number(d.totalCount) || checks.length || 10;
+        const passedCount = checks.filter(function (c) { return c.passed; }).length;
+        const failed = checks.filter(function (c) { return !c.passed; });
+
+        if (!live) {
+          showNotice(
+            '<b>실시간 진단 서버(Cloudflare Worker)는 아직 배포 전입니다.</b>'
+            + '<br>아래는 <b>같은 엔진을 로컬에서 실행해 ' + esc(AEO_SNAPSHOT_META.measuredAt) + '에 실제로 측정한 결과</b>입니다. 다른 회사 주소를 넣으시면 저희가 직접 무료 진단해 드립니다.',
+            'info'
+          );
+        } else {
+          notice.classList.add('hidden');
+        }
+
+        const rows = checks.map(function (c) {
+          return ''
+            + '<div class="p-3.5 flex gap-3 items-start ' + (c.passed ? '' : 'bg-rose-50/50') + '">'
+            + '<span class="mt-0.5 w-5 h-5 shrink-0 rounded-full flex items-center justify-center text-[10px] '
+            + (c.passed ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-600') + '">'
+            + '<i class="fa-solid ' + (c.passed ? 'fa-check' : 'fa-xmark') + '"></i></span>'
+            + '<div class="min-w-0 flex-1">'
+            + '<div class="flex items-center gap-2 flex-wrap">'
+            + '<span class="text-sm font-bold text-slate-800">' + esc(c.name) + '</span>'
+            + '<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-semibold">' + esc(c.category) + ' · ' + esc(c.weight) + '점</span>'
+            + '</div>'
+            + '<p class="text-xs text-slate-600 mt-1 leading-relaxed">' + esc(c.detail) + '</p>'
+            + (c.passed ? '' : '<p class="text-[11px] text-rose-700 mt-1.5 leading-relaxed"><b>고치는 법</b> · ' + esc(c.fixHint) + '</p>')
+            + '</div></div>';
+        }).join('');
+
+        const ctaHead = pct >= 90
+          ? '기본기는 갖춰져 있습니다. 다음 단계는 AI가 <b>실제로 인용하는 문장</b>을 만드는 일입니다.'
+          : '미통과 <b>' + failed.length + '개 항목</b>, 1주일이면 정리됩니다.';
+
+        resultBox.innerHTML = ''
+          + '<div class="rounded-2xl border border-slate-200 overflow-hidden">'
+          + '  <div class="p-5 md:p-6 bg-slate-900 text-white flex flex-col sm:flex-row items-center gap-5">'
+          + '    <div class="relative w-24 h-24 shrink-0 rounded-full" style="background:conic-gradient(' + ringColor + ' ' + (pct * 3.6) + 'deg, rgba(255,255,255,0.12) 0deg)">'
+          + '      <div class="absolute inset-[6px] rounded-full bg-slate-900 flex flex-col items-center justify-center">'
+          + '        <span class="text-2xl font-black leading-none">' + pct + '</span>'
+          + '        <span class="text-[10px] text-slate-400 mt-1">/100</span>'
+          + '      </div>'
+          + '    </div>'
+          + '    <div class="flex-1 min-w-0 text-center sm:text-left">'
+          + '      <div class="flex flex-wrap items-center gap-2 justify-center sm:justify-start">'
+          + '        <span class="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold">' + esc(d.grade) + '등급 · ' + esc(d.gradeLabel || '') + '</span>'
+          + '        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ' + (live ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-200') + '">' + (live ? '실시간 실측' : '실측 스냅샷') + '</span>'
+          + '      </div>'
+          + '      <p class="text-sm font-bold mt-2 break-all">' + esc(d.finalUrl || d.url) + '</p>'
+          + '      <p class="text-xs text-slate-300 mt-1 leading-relaxed">' + esc(d.summary) + '</p>'
+          + '      <p class="text-[10px] text-slate-500 mt-1.5">' + esc(whenLabel(d, live)) + ' · 엔진 v' + esc(d.engineVersion || '1.0.0') + '</p>'
+          + '    </div>'
+          + '  </div>'
+          + '  <div class="grid grid-cols-3 divide-x divide-slate-200 bg-slate-50 text-center border-b border-slate-200">'
+          + '    <div class="py-2.5"><div class="text-[10px] text-slate-500">통과</div><div class="text-sm font-black text-emerald-600">' + passedCount + ' / ' + total + '</div></div>'
+          + '    <div class="py-2.5"><div class="text-[10px] text-slate-500">미통과</div><div class="text-sm font-black text-rose-500">' + failed.length + '개</div></div>'
+          + '    <div class="py-2.5"><div class="text-[10px] text-slate-500">배점</div><div class="text-sm font-black text-slate-700">100점</div></div>'
+          + '  </div>'
+          + '  <div class="divide-y divide-slate-100">' + rows + '</div>'
+          + '</div>'
+          + '<div class="mt-4 p-4 md:p-5 rounded-2xl bg-blue-600 text-white">'
+          + '  <p class="text-sm font-bold leading-relaxed">' + ctaHead + '</p>'
+          + '  <button type="button" id="aeoCTA" class="mt-3 w-full py-3 rounded-xl bg-white text-blue-700 font-black text-sm hover:bg-blue-50 transition flex items-center justify-center gap-2">'
+          + '    <i class="fa-solid fa-file-signature"></i>이 진단 결과로 50만 원 AEO 스타터 신청하기'
+          + '  </button>'
+          + '  <button type="button" id="aeoCopy" class="mt-2 w-full py-2 rounded-xl bg-white/10 border border-white/30 text-white font-bold text-[11px] hover:bg-white/20 transition">'
+          + '    <i class="fa-regular fa-copy"></i> 진단 결과 복사 (카톡·메일에 붙여넣기)'
+          + '  </button>'
+          + '</div>';
+
+        resultBox.classList.remove('hidden');
+
+        const cta = document.getElementById('aeoCTA');
+        if (cta) cta.addEventListener('click', function () { prefillContact(d, live); });
+
+        const copyBtn = document.getElementById('aeoCopy');
+        if (copyBtn) copyBtn.addEventListener('click', function () { copyResult(d, live, copyBtn); });
+      }
+
+      /* ── 결과 요약 텍스트 (카톡 붙여넣기용 평문) ── */
+      function resultText(d, live) {
+        const checks = Array.isArray(d.checks) ? d.checks : [];
+        const failed = checks.filter(function (c) { return !c.passed; });
+        return [
+          '[모두에이전트] URL AEO 실측 진단 결과',
+          '· 주소: ' + (d.finalUrl || d.url),
+          '· 점수: ' + d.score + '/100 (' + d.grade + '등급 · ' + (d.gradeLabel || '') + ')',
+          '· 통과: ' + checks.filter(function (c) { return c.passed; }).length + '/' + checks.length + ' 항목',
+          '· 미통과: ' + (failed.length ? failed.map(function (c) { return c.name; }).join(', ') : '없음'),
+          '· ' + whenLabel(d, live),
+          '· 진단: https://modooagent.co.kr/ 10항목 AEO 무료 실측 진단'
+        ].join('\n');
+      }
+
+      function copyResult(d, live, button) {
+        const text = resultText(d, live);
+        const done = function () {
+          const old = button.innerHTML;
+          button.innerHTML = '<i class="fa-solid fa-check"></i> 복사했습니다';
+          setTimeout(function () { button.innerHTML = old; }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function fallbackCopy(text, done) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          done();
+        } catch (e) { /* 복사 실패는 조용히 무시 */ }
+      }
+
+      /* ── 문의 폼 자동 채우기 ── */
+      function fillForm(lines) {
+        const f = document.getElementById('inquiryForm');
+        if (!f) return;
+        const sel = f.querySelector('select[name="service"]');
+        if (sel) { try { sel.value = 'AEO최적화'; } catch (e) {} }
+        const msg = f.querySelector('textarea[name="message"]');
+        if (msg) msg.value = lines.join('\n');
+        const contact = document.getElementById('contact');
+        if (contact) contact.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(function () {
+          const company = f.querySelector('input[name="company"]');
+          if (company) { try { company.focus({ preventScroll: true }); } catch (e) { company.focus(); } }
+        }, 550);
+      }
+
+      function prefillContact(d, live) {
+        const checks = Array.isArray(d.checks) ? d.checks : [];
+        const failed = checks.filter(function (c) { return !c.passed; });
+        fillForm([
+          '[URL AEO 실측 진단 결과 접수]',
+          '· 진단 주소: ' + (d.finalUrl || d.url),
+          '· 점수: ' + d.score + '/100 (' + d.grade + '등급 · ' + (d.gradeLabel || '') + ')',
+          '· 미통과 항목: ' + (failed.length ? failed.map(function (c) { return c.name; }).join(', ') : '없음 — 전 항목 통과'),
+          '· ' + whenLabel(d, live),
+          '',
+          '→ 이 진단 결과로 50만 원 AEO 스타터 신청을 원합니다.',
+          failed.length
+            ? '→ 가장 먼저 손봐야 할 항목: ' + failed[0].name + ' — ' + failed[0].fixHint
+            : '→ AI가 실제로 인용하는 문장·제품 스키마 정밀 진단을 요청합니다.'
+        ]);
+      }
+
+      function requestAuditFor(url) {
+        fillForm([
+          '[URL AEO 실측 진단 신청]',
+          '· 진단 희망 주소: ' + url,
+          '· 요청: 10항목(HTTPS·robots·sitemap·llms.txt·JSON-LD·FAQ·OG·canonical·모바일·분석) 실측 진단 부탁드립니다.',
+          '',
+          '→ 무료 진단 결과와 함께 50만 원 AEO 스타터 견적을 받고 싶습니다.'
+        ]);
+      }
+
+      /* ── 이벤트 ── */
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        audit(input.value);
+      });
+
+      document.querySelectorAll('.aeo-sample-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          input.value = chip.getAttribute('data-url') || '';
+          audit(input.value);
+        });
+      });
+
+      notice.addEventListener('click', function (e) {
+        const t = e.target.closest ? e.target.closest('button') : null;
+        if (!t) return;
+        if (t.classList.contains('aeo-snapshot-btn')) {
+          input.value = 'modooagent.co.kr';
+          audit(input.value);
+        } else if (t.classList.contains('aeo-request-btn')) {
+          requestAuditFor(pendingUrl || normalizeInput(input.value) || '(주소 미입력)');
+        }
+      });
+    })();
   </script>
+
 </body>
 </html>
