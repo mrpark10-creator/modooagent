@@ -7,7 +7,7 @@
 
 | 항목 | 값 |
 | --- | --- |
-| 운영 저장소 | https://github.com/mrpark10-creator/modooagent (`main` = 운영, `5fe93a7` 기준) |
+| 운영 저장소 | https://github.com/mrpark10-creator/modooagent (`main` = 운영) |
 | 스테이징 저장소 | https://github.com/mrpark10-creator/modooagent-dev (public, 별도 저장소) |
 | 스테이징 URL | **https://mrpark10-creator.github.io/modooagent-dev/** |
 | 스테이징 Pages | `main` 브랜치 / (root) · HTTPS 강제 · 커스텀 도메인 없음 |
