@@ -49,6 +49,15 @@
 > 주의: DNS를 설정하기 전에 Custom domain을 먼저 입력하면 기존 github.io 주소도 도메인으로 넘어가 일시적으로 접속이 끊깁니다.
 > 순서는 반드시 1번(DNS) → 3번(Custom domain) 입니다.
 
+## 모두PDM 서브페이지 (/pdm/) — 2026-12-14 추가
+
+- 파일: `pdm/index.html` (단일 HTML, 메인과 같은 Tailwind + Pretendard + FontAwesome 톤)
+- 라이브: https://modooagent.co.kr/pdm/ · 메인 상단 nav `모두PDM`·모바일 버튼·솔루션 섹션 아래 연결 배너에서 진입
+- 구성: 히어로 → 문제 4종 → 투트랙(경량 AI-PDM 5영업일 / 기존 PDM 무교체 AI 애드온) → 팀 정액 요금 S·M·L → 보증 4종 → FAQ 5건 → 문의 폼 → 방문자 배지
+- AEO: canonical·og:image(preview.png)·SoftwareApplication + FAQPage JSON-LD, `sitemap.xml`·`llms.txt` 반영
+- 문의 폼: 메인과 동일한 Web3Forms + mailto 폴백. 제목은 `[모두PDM] 도입 상담 문의 - {회사명}`, 관심 트랙·편집자 인원 항목 포함
+- 방문자 집계는 `/pdm/` 전용 키를 씁니다: `pdm-daily-YYYY-MM-DD`, `pdm-total` (같은 네임스페이스 `modooagent-co-kr`). 세션 플래그는 `modoopdm-visited-YYYY-MM-DD`
+
 ## 방문자 집계 (2026-12-14 추가)
 
 - 무료 오픈 카운터 Abacus API 사용: `https://abacus.jasoncameron.dev`
