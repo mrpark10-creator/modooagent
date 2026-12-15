@@ -94,12 +94,16 @@ curl -s -o /dev/null -w '%{http_code}\n' https://modooagent.co.kr/
 
 ## 문의 폼 동작 방식
 
-- 기본 action: `https://api.web3forms.com/submit` + `access_key` 히든 필드(현재 **비어 있음**).
+- 기본 action: `https://api.web3forms.com/submit` + `access_key` 히든 필드에 **2026-12-16 발급 키 적용 완료**(`index.html`·`pdm/index.html`·`agent/index.html` 동일 키).
+- **수신 주소는 Web3Forms 계정 이메일(mrpark10@gmail.com)로 고정**됩니다. Web3Forms API에는 `to_email` 필드가 없어(공식 문서: `access_key`·`subject`·`from_name`·`replyto`·`ccemail`(PRO)·`redirect`·`botcheck`만 지원) 기존 `to_email` 히든 필드는 제거했습니다.
+  - 답장 주소(replyto)는 폼의 `email` 값이 자동 사용되므로, 받은 메일에서 바로 회신하면 문의자에게 전달됩니다.
+  - `from_name`(모두에이전트 홈페이지 / 모두PDM 문의 / 모두에이전트 AI Agent)과 스팸 차단용 `botcheck` 허니팟을 추가했습니다.
+- 무료 한도: 월 250건.
 - 키가 비어 있으면 JS가 전송을 가로채 `mrpark10@gmail.com` 앞으로 메일 작성 창을 엽니다.
   제목: `[모두에이전트] 무료 AEO 진단 문의 - {회사명}`, 본문에 회사명/연락처/이메일/관심분야/문의내용이 자동으로 채워집니다.
   화면에는 "메일 앱에서 전송 창을 엽니다…" 안내와 대체 링크가 표시됩니다.
-- **Web3Forms 키를 발급받으면** index.html 의 `<input type="hidden" id="accessKeyField" name="access_key" value="">` 의 value만 채우면,
-  페이지 이동 없이 AJAX로 전송되고 "문의가 정상 접수되었습니다."가 표시됩니다(메일 앱 불필요).
+- 키가 채워져 있으면 페이지 이동 없이 AJAX로 전송되고 "문의가 정상 접수되었습니다."가 표시됩니다(메일 액 불필요).
+- 공개 안내에 적힌 `contact@modooagent.co.kr`은 **MX가 ImprovMX(mx1/mx2.improvmx.com)를 가리키지만 별칭·포워딩 설정 여부는 미확인**입니다. 실제 수신 주소는 mrpark10@gmail.com이므로, 안내 문구는 주소를 약속하지 않는 표현("담당자에게 전달됩니다")으로 바꾸었습니다.
 
 ## 커스텀 도메인(modooagent.co.kr) 연결 절차
 
