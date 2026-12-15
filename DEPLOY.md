@@ -105,6 +105,22 @@ curl -s -o /dev/null -w '%{http_code}\n' https://modooagent.co.kr/
 - 키가 채워져 있으면 페이지 이동 없이 AJAX로 전송되고 "문의가 정상 접수되었습니다."가 표시됩니다(메일 액 불필요).
 - 공개 안내에 적힌 `contact@modooagent.co.kr`은 **MX가 ImprovMX(mx1/mx2.improvmx.com)를 가리키지만 별칭·포워딩 설정 여부는 미확인**입니다. 실제 수신 주소는 mrpark10@gmail.com이므로, 안내 문구는 주소를 약속하지 않는 표현("담당자에게 전달됩니다")으로 바꾸었습니다.
 
+### Web3Forms 연동 검증 기록 (2026-12-16 02:20~02:30 KST)
+
+| 항목 | 결과 |
+| --- | --- |
+| 계정 | app.web3forms.com / mrpark10@gmail.com (이메일 인증 로그인) |
+| 폼 | `modooagent Landing Inquiry` · Website URL `https://modooagent.co.kr` |
+| Access Key | `8f9ac249-16a1-43be-97fe-2d4f3d8b9505` |
+| 코드 반영 | `dev` 커밋 `532250a` (index·pdm·agent + 이 문서) |
+| 스테이징 푸시 | `1bab41f` → `staging/main` |
+| 스테이징 확인 | `/` `/pdm/` `/agent/` **HTTP 200** · 세 페이지 HTML에 `access_key` 값 포함 |
+| 폼 실제 전송 테스트 | 스테이징 `/#contact`에서 테스트 1건 제출 → 브라우저에 "문의가 정상 접수되었습니다" 표시(AJAX, 페이지 이동 없음) |
+| 메일 도착 확인 | 02:26 Gmail 수신함 도착 · 제목 `[모두에이전트] 신규 홈페이지 문의가 접수되었습니다` · 발신 `"모두에이전트 홈페이지" <notify+...@web3forms.com>` · `reply_to: mrpark10@gmail.com`(폼의 email 값) · 회사명·연락처·이메일·관심분야·문의내용 5항목 모두 원문 그대로 |
+| 롤백 태그 | `rollback-20261216-0227` (반영 직전 운영 커밋 `b67f010`) |
+| 운영 반영 | `main` 머지 `8ef80d2` → push · `modooagent.co.kr` `/` `/pdm/` `/agent/` **HTTP 200** · 운영 `robots`(index,follow)·카운터 네임스페이스(`modooagent-co-kr`) 유지 확인 |
+| 확인 방법 | `curl -s https://modooagent.co.kr/ \| grep -o 'access_key" value="[^"]*"'` → 키가 나오면 적용 완료 |
+
 ## 커스텀 도메인(modooagent.co.kr) 연결 절차
 
 1. 도메인 관리(후이즈 등) DNS 설정에서 아래 레코드 입력
