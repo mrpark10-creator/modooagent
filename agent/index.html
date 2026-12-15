@@ -708,10 +708,12 @@
       </div>
 
       <form id="inquiryForm" action="https://api.web3forms.com/submit" method="POST" class="space-y-4 bg-slate-800/80 p-6 rounded-2xl border border-slate-700">
-        <!-- Access Key: Web3Forms 키를 발급받으면 아래 값만 교체하면 폼 전송이 바로 동작합니다. 비어 있으면 mailto 자동 전환. -->
-        <input type="hidden" id="accessKeyField" name="access_key" value="">
+        <!-- Web3Forms Access Key (2026-12-16 발급). 비어 있으면 JS가 mailto 폴백으로 전환합니다. 수신 주소는 Web3Forms 계정 이메일로 고정됩니다(to_email 필드는 Web3Forms 미지원 → 삭제). -->
+        <input type="hidden" id="accessKeyField" name="access_key" value="8f9ac249-16a1-43be-97fe-2d4f3d8b9505">
         <input type="hidden" name="subject" value="[모두에이전트] AI Agent 도입 문의가 접수되었습니다">
-        <input type="hidden" name="to_email" value="contact@modooagent.co.kr">
+        <input type="hidden" name="from_name" value="모두에이전트 AI Agent">
+        <!-- 스팸 봇 차단용 허니팟 · 사람에게는 보이지 않음 -->
+        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
 
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">회사명 / 직함 *</label>
@@ -762,7 +764,7 @@
           <span>AI Agent 진단 신청하기</span>
         </button>
         <p class="text-[11px] text-center text-slate-400 mt-2">
-          접수 즉시 담당자(contact@modooagent.co.kr)에게 안전하게 전달됩니다.
+          접수 즉시 담당자에게 안전하게 전달되며, 영업일 기준 1일 내에 회신드립니다.
         </p>
 
         <div id="formStatus" class="hidden text-xs leading-relaxed rounded-lg p-3 border"></div>
