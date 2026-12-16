@@ -11,6 +11,7 @@
  *    → dev 브랜치를 main 에 머지해도 운영 사이트에는 편집 버튼이 보이지 않습니다.
  *
  * 사용법: 스테이징 페이지 우측 하단 「✏️ 편집 모드」 → 고칠 글자를 클릭해 직접 수정
+ *         (선택 요소 위 미니 툴바: A+ A- 폰트 · 줄+ 줄- 줄간격 · 숨김 · 복원)
  *         → 하단 바에서 「📋 수정본 복사」 또는 「📧 제티(이메일)로 바로 보내기」
  * ========================================================================== */
 (function () {
@@ -80,7 +81,8 @@
       o = {
         text: text,
         html: el.innerHTML,
-        inlineFont: el.style.fontSize || ''
+        inlineFont: el.style.fontSize || '',
+        inlineLineHeight: el.style.lineHeight || ''
       };
       if (el.getAttribute('data-orig') === null) el.setAttribute('data-orig', text);
       origCache.set(el, o);
@@ -94,10 +96,14 @@
       origDisplay: o.text,
       origHTML: o.html,
       inlineFont: o.inlineFont,
+      inlineLineHeight: o.inlineLineHeight,
       textChanged: false,
       fontChanged: false,
       fontFrom: null,
       fontTo: null,
+      lineChanged: false,
+      lineFrom: null,
+      lineTo: null,
       hidden: false,
       hideTarget: null,
       hidePrevDisplay: '',
@@ -205,7 +211,7 @@
       entry.textChanged = false;
     }
 
-    if (entry && !entry.textChanged && !entry.fontChanged && !entry.hidden) {
+    if (entry && !entry.textChanged && !entry.fontChanged && !entry.lineChanged && !entry.hidden) {
       changes.delete(el);
     }
     refreshChanges();
@@ -227,13 +233,78 @@
     entry.fontTo = next;
     el.style.fontSize = next + 'px';
 
-    if (entry.fontTo === entry.fontFrom && !entry.textChanged && !entry.hidden) {
+    if (entry.fontTo === entry.fontFrom && !entry.textChanged && !entry.lineChanged && !entry.hidden) {
       el.style.fontSize = entry.inlineFont || '';
       entry.fontChanged = false;
       entry.fontFrom = null;
       entry.fontTo = null;
       changes.delete(el);
     }
+    refreshChanges();
+    positionMini();
+  }
+
+  /* ── 줄간격 줄+ / 줄- ───────────────────────────────────────────────── */
+  var LINE_STEP = 0.15;   // 한 번에 0.15배
+  var LINE_MIN = 1.0;     // 최소 1.0배
+  var LINE_MAX = 4.0;     // 최대 4.0배 (레이아웃이 깨지지 않는 선)
+
+  function fmt2(n) {
+    var v = Number(n);
+    if (!isFinite(v)) v = 0;
+    return (Math.round(v * 100) / 100).toFixed(2);
+  }
+
+  /* 현재 적용된 줄간격을 글자 크기 대비 배수로 읽는다 (computed lineHeight ÷ fontSize) */
+  function currentLineRatio(el) {
+    var cs = window.getComputedStyle(el);
+    var fs = parseFloat(cs.fontSize);
+    if (!fs || isNaN(fs)) fs = 16;
+    var raw = String(cs.lineHeight || '').trim();
+    var ratio;
+    if (/px$/i.test(raw)) {
+      ratio = parseFloat(raw) / fs;
+    } else if (/^[\d.]+$/.test(raw)) {
+      ratio = parseFloat(raw);          // 이미 배수(normal 외)인 경우
+    } else {
+      ratio = parseFloat(raw) / fs;     // 일부 브라우저가 'normal'을 px로 안 줄 때
+    }
+    if (!ratio || isNaN(ratio) || !isFinite(ratio) || ratio <= 0) ratio = 1.4;
+    return Math.round(ratio * 100) / 100;
+  }
+
+  function applyLine(delta) {
+    if (!selected) return;
+    var el = selected;
+    var entry = changes.get(el);
+    var before = currentLineRatio(el);
+    var next = Math.round((before + delta) * 100) / 100;
+    if (next < LINE_MIN) next = LINE_MIN;
+    if (next > LINE_MAX) next = LINE_MAX;
+
+    if (next === before) {
+      toast(delta > 0
+        ? '줄간격은 최대 ' + fmt2(LINE_MAX) + '배까지 넓힐 수 있습니다.'
+        : '줄간격은 최소 ' + fmt2(LINE_MIN) + '배까지 줄일 수 있습니다.');
+      positionMini();
+      return;
+    }
+
+    if (!entry) entry = createEntry(el);
+    if (!entry.lineChanged) { entry.lineFrom = before; entry.lineChanged = true; }
+    entry.lineTo = next;
+    el.style.lineHeight = fmt2(next);
+
+    /* 처음 값으로 되돌아오면 변경 내역에서 뺀다 */
+    if (entry.lineTo === entry.lineFrom && !entry.textChanged && !entry.fontChanged && !entry.hidden) {
+      el.style.lineHeight = entry.inlineLineHeight || '';
+      entry.lineChanged = false;
+      entry.lineFrom = null;
+      entry.lineTo = null;
+      changes.delete(el);
+    }
+
+    toast('줄간격 ' + fmt2(before) + ' → ' + fmt2(next) + '배');
     refreshChanges();
     positionMini();
   }
@@ -280,6 +351,7 @@
     }
     if (entry.textChanged) el.innerHTML = entry.origHTML;
     if (entry.fontChanged) el.style.fontSize = entry.inlineFont || '';
+    if (entry.lineChanged) el.style.lineHeight = entry.inlineLineHeight || '';
     changes.delete(el);
   }
 
@@ -343,6 +415,7 @@
     var s = (entry.textChanged && cur !== orig) ? (orig + ' -> ' + cur) : orig;
     var tags = [];
     if (entry.fontChanged) tags.push('폰트 크기 ' + entry.fontFrom + 'px -> ' + entry.fontTo + 'px');
+    if (entry.lineChanged) tags.push('줄간격 ' + fmt2(entry.lineFrom) + ' -> ' + fmt2(entry.lineTo));
     if (entry.hidden) tags.push('숨김');
     if (tags.length) s += ' (' + tags.join(', ') + ')';
     return s;
@@ -581,6 +654,8 @@
       + '#me-root .me-mini button:hover{background-color:rgba(255,255,255,.16);}'
       + '#me-root .me-mini button[data-act="plus"],#me-root .me-mini button[data-act="minus"]{background-color:rgba(37,99,235,.9);}'
       + '#me-root .me-mini button[data-act="plus"]:hover,#me-root .me-mini button[data-act="minus"]:hover{background-color:#2563eb;}'
+      + '#me-root .me-mini button[data-act="line-plus"],#me-root .me-mini button[data-act="line-minus"]{background-color:rgba(79,70,229,.9);}'
+      + '#me-root .me-mini button[data-act="line-plus"]:hover,#me-root .me-mini button[data-act="line-minus"]:hover{background-color:#4f46e5;}'
       + '#me-root .me-mini button[data-act="hide"]{background-color:rgba(225,29,72,.85);}'
       + '#me-root .me-mini button[data-act="hide"]:hover{background-color:#e11d48;}'
       + '#me-root .me-list{position:fixed;left:12px;right:12px;bottom:76px;z-index:2147483001;max-width:760px;margin:0 auto;'
@@ -617,6 +692,8 @@
       + '<div class="me-mini" hidden role="toolbar" aria-label="선택한 요소 편집 도구">'
       + '  <button type="button" data-act="plus" title="폰트 크게">A+</button>'
       + '  <button type="button" data-act="minus" title="폰트 작게">A-</button>'
+      + '  <button type="button" data-act="line-plus" title="줄간격 넓게" aria-label="줄간격 넓게">줄+</button>'
+      + '  <button type="button" data-act="line-minus" title="줄간격 좁게" aria-label="줄간격 좁게">줄-</button>'
       + '  <button type="button" data-act="hide" title="이 요소/섹션 숨기기">숨김</button>'
       + '  <button type="button" data-act="restore" title="원래대로 복원">복원</button>'
       + '</div>'
@@ -655,6 +732,8 @@
       var act = b.getAttribute('data-act');
       if (act === 'plus') applyFont(2);
       else if (act === 'minus') applyFont(-2);
+      else if (act === 'line-plus') applyLine(LINE_STEP);
+      else if (act === 'line-minus') applyLine(-LINE_STEP);
       else if (act === 'hide') hideSelected();
       else if (act === 'restore') restoreSelected();
     });
@@ -771,7 +850,8 @@
     isEditing: function () { return editing; },
     getCount: function () { return changes.size; },
     getText: function () { return buildChangeText(); },
-    version: '2026-12-17'
+    getLineRatio: function (el) { return el ? currentLineRatio(el) : null; },
+    version: '2026-12-17c'
   };
 
   if (document.readyState === 'loading') {
