@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 내부 작업 기준 페이지 — 검색엔진·AI 색인 금지 -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>디자인 기준 (WYSIWYG) | 모두에이전트</title>
+  <meta name="description" content="모두에이전트 웹디자인 색상·폰트·줄간격 표준 템플릿을 실제 화면 그대로 렌더링한 내부 기준 페이지.">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32 48x48">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    body { font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+    .dg-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .dg-sample { white-space: nowrap; word-break: keep-all; }
+    .dg-copy { cursor: pointer; transition: background-color .15s, border-color .15s, box-shadow .15s; }
+    .dg-copy:hover { box-shadow: 0 6px 18px rgba(15,23,42,.10); }
+    .dg-scroll { -webkit-overflow-scrolling: touch; }
+    .dg-scroll::-webkit-scrollbar { height: 6px; }
+    .dg-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 76px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+  <!-- Header -->
+  <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <a href="../" class="flex items-center gap-2 min-w-0">
+        <span class="text-xl">🎨</span>
+        <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 truncate">디자인 기준 <span class="text-blue-600 text-xs font-semibold">Design Guide</span></span>
+      </a>
+      <nav class="hidden lg:flex gap-5 text-sm font-medium text-slate-600">
+        <a href="#color" class="hover:text-blue-600 transition">01 색상</a>
+        <a href="#font" class="hover:text-blue-600 transition">02 폰트</a>
+        <a href="#line" class="hover:text-blue-600 transition">03 줄간격</a>
+        <a href="#space" class="hover:text-blue-600 transition">04 여백</a>
+        <a href="#combo" class="hover:text-blue-600 transition">05 적용 예시</a>
+      </nav>
+      <a href="../" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold rounded-lg transition whitespace-nowrap">
+        ← 홈으로
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pb-24">
+
+    <!-- Intro -->
+    <section class="pt-10 sm:pt-14 pb-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-semibold mb-5">
+        <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+        표준 v1.0 · 2026-12-17 제정 · 내부 작업용 (검색 비노출)
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-[1.35]" style="word-break:keep-all">
+        보이는 그대로가 기준입니다.
+      </h1>
+      <p class="mt-4 text-sm sm:text-base text-slate-600 leading-[1.85] max-w-3xl" style="word-break:keep-all">
+        <strong class="text-slate-800">standards/웹디자인_색상_폰트_표준템플릿.md</strong> 의 내용을 실제 화면 그대로 렌더링한 페이지입니다.
+        색상 칩, 글자 크기, 줄간격, 여백이 <strong class="text-slate-800">축소나 보정 없이 실제 값</strong>으로 보입니다.
+        코드(<span class="dg-mono text-blue-700">C1</span>·<span class="dg-mono text-blue-700">F2</span>·<span class="dg-mono text-blue-700">L3</span>·<span class="dg-mono text-blue-700">S2</span>)를 누르면 값이 복사됩니다.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-2">
+        <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-600">“버튼 색을 <b class="text-slate-900">C3</b>로 바꿔”</span>
+        <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-600">“이 제목 <b class="text-slate-900">F2</b>로 키워”</span>
+        <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-600">“첫 문단 <b class="text-slate-900">L3</b>로 넓혀”</span>
+        <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-600">“카드 사이는 <b class="text-slate-900">S2</b>”</span>
+      </div>
+    </section>
+
+    <!-- 01 색상 -->
+    <section id="color" class="pt-6 pb-10">
+      <div class="flex items-end justify-between gap-3 mb-5 border-b border-slate-200 pb-3">
+        <div>
+          <span class="dg-mono text-blue-600 font-bold text-xs tracking-wider">01</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">색상 팔레트 <span class="text-sm font-bold text-slate-400">C1 ~ C5</span></h2>
+        </div>
+        <p class="text-xs text-slate-500 hidden sm:block">카드를 누르면 HEX가 복사됩니다</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+        <!-- C1 -->
+        <button type="button" class="dg-copy text-left bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm" data-copy="#2563EB" data-label="C1 #2563EB">
+          <span class="block h-24 w-full flex items-end justify-between px-4 pb-3" style="background:#2563EB">
+            <span class="dg-mono text-white font-extrabold text-lg">C1</span>
+            <span class="dg-mono text-white/90 text-xs">#2563EB</span>
+          </span>
+          <span class="block p-4">
+            <span class="block text-sm font-bold text-slate-900">트러스트 블루 <span class="text-xs font-semibold text-blue-600">· 메인 브랜드</span></span>
+            <span class="block text-xs text-slate-500 mt-1 leading-relaxed">기본 버튼, 핵심 강조 단어, 로고 바탕</span>
+          </span>
+        </button>
+
+        <!-- C2 -->
+        <button type="button" class="dg-copy text-left bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm" data-copy="#1E3A8A" data-label="C2 #1E3A8A">
+          <span class="block h-24 w-full flex items-end justify-between px-4 pb-3" style="background:#1E3A8A">
+            <span class="dg-mono text-white font-extrabold text-lg">C2</span>
+            <span class="dg-mono text-white/90 text-xs">#1E3A8A</span>
+          </span>
+          <span class="block p-4">
+            <span class="block text-sm font-bold text-slate-900">딥 네이비 <span class="text-xs font-semibold text-blue-600">· 딥 포인트</span></span>
+            <span class="block text-xs text-slate-500 mt-1 leading-relaxed">파비콘 테두리, 진한 배지, 다크 섹션</span>
+          </span>
+        </button>
+
+        <!-- C3 -->
+        <button type="button" class="dg-copy text-left bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm" data-copy="#10B981" data-label="C3 #10B981">
+          <span class="block h-24 w-full flex items-end justify-between px-4 pb-3" style="background:#10B981">
+            <span class="dg-mono text-white font-extrabold text-lg">C3</span>
+            <span class="dg-mono text-white/90 text-xs">#10B981</span>
+          </span>
+          <span class="block p-4">
+            <span class="block text-sm font-bold text-slate-900">민트 그린 <span class="text-xs font-semibold text-emerald-600">· 서브/긍정</span></span>
+            <span class="block text-xs text-slate-500 mt-1 leading-relaxed">성공·완료 배지, 체크 아이콘, A등급 표시</span>
+          </span>
+        </button>
+
+        <!-- C4-1 -->
+        <button type="button" class="dg-copy text-left bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm" data-copy="#0F172A" data-label="C4-1 #0F172A">
+          <span class="block h-24 w-full flex items-end justify-between px-4 pb-3" style="background:#0F172A">
+            <span class="dg-mono text-white font-extrabold text-lg">C4-1</span>
+            <span class="dg-mono text-white/90 text-xs">#0F172A</span>
+          </span>
+          <span class="block p-4">
+            <span class="block text-sm font-bold text-slate-900">다크 슬레이트 <span class="text-xs font-semibold text-blue-600">· 제목 글자</span></span>
+            <span class="block text-xs text-slate-500 mt-1 leading-relaxed">H1·H2·H3 대제목 및 진한 본문</span>
+          </span>
+        </button>
+
+        <!-- C4-2 -->
+        <button type="button" class="dg-copy text-left bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm" data-copy="#475569" data-label="C4-2 #475569">
+          <span class="block h-24 w-full flex items-end justify-between px-4 pb-3" style="background:#475569">
+            <span class="dg-mono text-white font-extrabold text-lg">C4-2</span>
+            <span class="dg-mono text-white/90 text-xs">#475569</span>
+          </span>
+          <span class="block p-4">
+            <span class="block text-sm font-bold text-slate-900">미디엄 슬레이트 <span class="text-xs font-semibold text-blue-600">· 본문 글자</span></span>
+            <span class="block text-xs text-slate-500 mt-1 leading-relaxed">설명 문단, 카드 내부 본문</span>
+          </span>
+        </button>
+
+        <!-- C4-3 -->
+        <button type="button" class="dg-copy text-left bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm" data-copy="#94A3B8" data-label="C4-3 #94A3B8">
+          <span class="block h-24 w-full flex items-end justify-between px-4 pb-3" style="background:#94A3B8">
+            <span class="dg-mono text-white font-extrabold text-lg">C4-3</span>
+            <span class="dg-mono text-white/90 text-xs">#94A3B8</span>
+          </span>
+          <span class="block p-4">
+            <span class="block text-sm font-bold text-slate-900">라이트 슬레이트 <span class="text-xs font-semibold text-blue-600">· 보조 글자</span></span>
+            <span class="block text-xs text-slate-500 mt-1 leading-relaxed">캡션, 날짜, 푸터 안내</span>
+          </span>
+        </button>
+
+        <!-- C5-1 -->
+        <button type="button" class="dg-copy text-left bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm" data-copy="#FFFFFF" data-label="C5-1 #FFFFFF">
+          <span class="block h-24 w-full flex items-end justify-between px-4 pb-3 border-b border-slate-200" style="background:#FFFFFF">
+            <span class="dg-mono text-slate-900 font-extrabold text-lg">C5-1</span>
+            <span class="dg-mono text-slate-500 text-xs">#FFFFFF</span>
+          </span>
+          <span class="block p-4">
+            <span class="block text-sm font-bold text-slate-900">순백 <span class="text-xs font-semibold text-blue-600">· 기본 배경</span></span>
+            <span class="block text-xs text-slate-500 mt-1 leading-relaxed">히어로, 기본 섹션, 카드 내부</span>
+          </span>
+        </button>
+
+        <!-- C5-2 -->
+        <button type="button" class="dg-copy text-left bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm" data-copy="#F8FAFC" data-label="C5-2 #F8FAFC">
+          <span class="block h-24 w-full flex items-end justify-between px-4 pb-3 border-b border-slate-200" style="background:#F8FAFC">
+            <span class="dg-mono text-slate-900 font-extrabold text-lg">C5-2</span>
+            <span class="dg-mono text-slate-500 text-xs">#F8FAFC</span>
+          </span>
+          <span class="block p-4">
+            <span class="block text-sm font-bold text-slate-900">연한 쿨그레이 <span class="text-xs font-semibold text-blue-600">· 구분 배경</span></span>
+            <span class="block text-xs text-slate-500 mt-1 leading-relaxed">교차 섹션 배경(시각적 구획 나눔)</span>
+          </span>
+        </button>
+
+        <!-- C5-3 -->
+        <button type="button" class="dg-copy text-left bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm" data-copy="#E2E8F0" data-label="C5-3 #E2E8F0">
+          <span class="block h-24 w-full flex items-end justify-between px-4 pb-3 border-b border-slate-200" style="background:#E2E8F0">
+            <span class="dg-mono text-slate-900 font-extrabold text-lg">C5-3</span>
+            <span class="dg-mono text-slate-500 text-xs">#E2E8F0</span>
+          </span>
+          <span class="block p-4">
+            <span class="block text-sm font-bold text-slate-900">연회색 <span class="text-xs font-semibold text-blue-600">· 테두리</span></span>
+            <span class="block text-xs text-slate-500 mt-1 leading-relaxed">카드 외곽선, 입력창 테두리</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- 색 사용 예시 -->
+      <div class="mt-6 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+        <h3 class="text-sm font-extrabold text-slate-900 mb-4">조합 예시 — 이렇게 쓰입니다</h3>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-xl p-4" style="background:#F8FAFC;border:1px solid #E2E8F0">
+            <span class="inline-block px-2.5 py-1.5 rounded-lg text-white text-xs font-bold" style="background:#2563EB">C1 버튼</span>
+            <p class="mt-2 text-xs" style="color:#475569">배경 C5-2 · 테두리 C5-3</p>
+          </div>
+          <div class="rounded-xl p-4" style="background:#0F172A">
+            <span class="inline-block px-2.5 py-1.5 rounded-lg text-white text-xs font-bold" style="background:#1E3A8A">C2 다크 배지</span>
+            <p class="mt-2 text-xs" style="color:#94A3B8">다크 섹션 배경 C4-1</p>
+          </div>
+          <div class="rounded-xl p-4" style="background:#FFFFFF;border:1px solid #E2E8F0">
+            <span class="inline-block px-2.5 py-1.5 rounded-lg text-white text-xs font-bold" style="background:#10B981">✓ C3 A등급</span>
+            <p class="mt-2 text-xs" style="color:#94A3B8">완료·성공 표시</p>
+          </div>
+          <div class="rounded-xl p-4" style="background:#FFFFFF;border:1px solid #E2E8F0">
+            <p class="text-sm font-extrabold" style="color:#0F172A">C4-1 제목</p>
+            <p class="text-xs mt-1" style="color:#475569">C4-2 본문 설명 문단입니다.</p>
+            <p class="text-[11px] mt-1" style="color:#94A3B8">C4-3 캡션 · 2026-12-17</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 폰트 -->
+    <section id="font" class="pt-6 pb-10">
+      <div class="flex items-end justify-between gap-3 mb-2 border-b border-slate-200 pb-3">
+        <div>
+          <span class="dg-mono text-blue-600 font-bold text-xs tracking-wider">02</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">폰트 크기 <span class="text-sm font-bold text-slate-400">F1 ~ F6</span></h2>
+        </div>
+        <p class="text-xs text-slate-500 hidden sm:block">모두 100% 실제 크기 · 크기표를 누르면 복사</p>
+      </div>
+      <p class="text-xs text-slate-500 mb-5">
+        기본 서체 <strong class="text-slate-700">Pretendard</strong> (폴백 Apple SD Gothic Neo · Malgun Gothic) · 좁은 화면에서는 옆으로 밀어 실제 크기 그대로 볼 수 있습니다.
+      </p>
+
+      <div class="space-y-4">
+
+        <!-- F1 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="dg-mono px-2 py-1 rounded-md bg-blue-600 text-white text-xs font-extrabold">F1</span>
+            <span class="text-sm font-extrabold text-slate-900">히어로 대제목 (H1)</span>
+            <span class="text-xs text-slate-500">굵기 800 · <span class="dg-mono">text-4xl md:text-5xl</span></span>
+          </div>
+          <div class="dg-scroll overflow-x-auto pb-1">
+            <div class="min-w-max space-y-2">
+              <div class="flex items-center gap-3">
+                <button type="button" class="dg-copy dg-mono shrink-0 px-2 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600" data-copy="font-size:48px" data-label="font-size:48px">PC 48px</button>
+                <p class="dg-sample" style="font-size:48px;line-height:1.25;font-weight:800;color:#0F172A">검색의 시대는 끝났습니다</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" class="dg-copy dg-mono shrink-0 px-2 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600" data-copy="font-size:40px" data-label="font-size:40px">태블릿 40px</button>
+                <p class="dg-sample" style="font-size:40px;line-height:1.25;font-weight:800;color:#0F172A">검색의 시대는 끝났습니다</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" class="dg-copy dg-mono shrink-0 px-2 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600" data-copy="font-size:36px" data-label="font-size:36px">모바일 36px</button>
+                <p class="dg-sample" style="font-size:36px;line-height:1.25;font-weight:800;color:#0F172A">검색의 시대는 끝났습니다</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- F2 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="dg-mono px-2 py-1 rounded-md bg-blue-600 text-white text-xs font-extrabold">F2</span>
+            <span class="text-sm font-extrabold text-slate-900">히어로 부제 · 섹션 제목 (H2)</span>
+            <span class="text-xs text-slate-500">굵기 700 · <span class="dg-mono">text-2xl md:text-3xl</span></span>
+          </div>
+          <div class="dg-scroll overflow-x-auto pb-1">
+            <div class="min-w-max space-y-2">
+              <div class="flex items-center gap-3">
+                <button type="button" class="dg-copy dg-mono shrink-0 px-2 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600" data-copy="font-size:30px" data-label="font-size:30px">PC 30px</button>
+                <p class="dg-sample" style="font-size:30px;line-height:1.4;font-weight:700;color:#0F172A">당신의 회사를 AI Native Company로</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" class="dg-copy dg-mono shrink-0 px-2 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600" data-copy="font-size:24px" data-label="font-size:24px">모바일 24px</button>
+                <p class="dg-sample" style="font-size:24px;line-height:1.4;font-weight:700;color:#0F172A">당신의 회사를 AI Native Company로</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- F3 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="dg-mono px-2 py-1 rounded-md bg-blue-600 text-white text-xs font-extrabold">F3</span>
+            <span class="text-sm font-extrabold text-slate-900">카드 제목 (H3)</span>
+            <span class="text-xs text-slate-500">굵기 700 · <span class="dg-mono">text-lg md:text-xl</span></span>
+          </div>
+          <div class="dg-scroll overflow-x-auto pb-1">
+            <div class="min-w-max space-y-2">
+              <div class="flex items-center gap-3">
+                <button type="button" class="dg-copy dg-mono shrink-0 px-2 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600" data-copy="font-size:20px" data-label="font-size:20px">PC 20px</button>
+                <p class="dg-sample" style="font-size:20px;line-height:1.4;font-weight:700;color:#0F172A">AI Agent에 노출</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" class="dg-copy dg-mono shrink-0 px-2 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600" data-copy="font-size:18px" data-label="font-size:18px">모바일 18px</button>
+                <p class="dg-sample" style="font-size:18px;line-height:1.4;font-weight:700;color:#0F172A">AI Agent에 노출</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- F4 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="dg-mono px-2 py-1 rounded-md bg-blue-600 text-white text-xs font-extrabold">F4</span>
+            <span class="text-sm font-extrabold text-slate-900">강조 본문 (Body-L)</span>
+            <span class="text-xs text-slate-500">굵기 400~500 · <span class="dg-mono">text-base md:text-lg</span></span>
+          </div>
+          <div class="dg-scroll overflow-x-auto pb-1">
+            <div class="min-w-max space-y-2">
+              <div class="flex items-center gap-3">
+                <button type="button" class="dg-copy dg-mono shrink-0 px-2 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600" data-copy="font-size:18px" data-label="font-size:18px">PC 18px</button>
+                <p class="dg-sample" style="font-size:18px;line-height:1.6;font-weight:400;color:#475569">우리 회사의 제품·기술·실적을 AI가 읽고 바로 추천하도록 만듭니다.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" class="dg-copy dg-mono shrink-0 px-2 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600" data-copy="font-size:16px" data-label="font-size:16px">모바일 16px</button>
+                <p class="dg-sample" style="font-size:16px;line-height:1.6;font-weight:400;color:#475569">우리 회사의 제품·기술·실적을 AI가 읽고 바로 추천하도록 만듭니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- F5 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="dg-mono px-2 py-1 rounded-md bg-blue-600 text-white text-xs font-extrabold">F5</span>
+            <span class="text-sm font-extrabold text-slate-900">기본 본문 (Body-M)</span>
+            <span class="text-xs text-slate-500">굵기 400 · <span class="dg-mono">text-sm ~ text-[15px]</span></span>
+          </div>
+          <div class="dg-scroll overflow-x-auto pb-1">
+            <div class="min-w-max space-y-2">
+              <div class="flex items-center gap-3">
+                <button type="button" class="dg-copy dg-mono shrink-0 px-2 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600" data-copy="font-size:15px" data-label="font-size:15px">PC 15px</button>
+                <p class="dg-sample" style="font-size:15px;line-height:1.6;font-weight:400;color:#475569">카카오톡 톡톡박사부터 챗GPT까지, 고객은 더 이상 링크 10개를 클릭하지 않습니다.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" class="dg-copy dg-mono shrink-0 px-2 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600" data-copy="font-size:14px" data-label="font-size:14px">모바일 14px</button>
+                <p class="dg-sample" style="font-size:14px;line-height:1.6;font-weight:400;color:#475569">카카오톡 톡톡박사부터 챗GPT까지, 고객은 더 이상 링크 10개를 클릭하지 않습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- F6 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="dg-mono px-2 py-1 rounded-md bg-blue-600 text-white text-xs font-extrabold">F6</span>
+            <span class="text-sm font-extrabold text-slate-900">보조 · 캡션</span>
+            <span class="text-xs text-slate-500">굵기 400~500 · <span class="dg-mono">text-xs ~ text-[13px]</span></span>
+          </div>
+          <div class="dg-scroll overflow-x-auto pb-1">
+            <div class="min-w-max space-y-2">
+              <div class="flex items-center gap-3">
+                <button type="button" class="dg-copy dg-mono shrink-0 px-2 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600" data-copy="font-size:13px" data-label="font-size:13px">PC 13px</button>
+                <p class="dg-sample" style="font-size:13px;line-height:1.5;font-weight:400;color:#94A3B8">2026 대한민국 전 국민 「모두의 AI」 공식 오픈 · 최종 수정 2026-12-17</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" class="dg-copy dg-mono shrink-0 px-2 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600" data-copy="font-size:12px" data-label="font-size:12px">모바일 12px</button>
+                <p class="dg-sample" style="font-size:12px;line-height:1.5;font-weight:400;color:#94A3B8">2026 대한민국 전 국민 「모두의 AI」 공식 오픈 · 최종 수정 2026-12-17</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="mt-4 text-xs text-slate-500">규칙: 같은 줄에 나란히 놓이는 카드 본문은 모두 <strong class="text-slate-700">동일한 단계(예: F5 15px)</strong>로 통일합니다.</p>
+    </section>
+
+    <!-- 03 줄간격 -->
+    <section id="line" class="pt-6 pb-10">
+      <div class="flex items-end justify-between gap-3 mb-2 border-b border-slate-200 pb-3">
+        <div>
+          <span class="dg-mono text-blue-600 font-bold text-xs tracking-wider">03</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">줄간격 <span class="text-sm font-bold text-slate-400">L1 ~ L3</span></h2>
+        </div>
+        <p class="text-xs text-slate-500 hidden sm:block">같은 문단 · 같은 16px 글자로 비교</p>
+      </div>
+      <p class="text-xs text-slate-500 mb-5">세 카드의 글자 크기는 모두 같고 <strong class="text-slate-700">줄 사이 간격만</strong> 다릅니다. 카드 아래 숫자는 실제로 렌더링된 문단 높이입니다.</p>
+
+      <div class="grid gap-4 md:grid-cols-3">
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="dg-mono px-2 py-1 rounded-md bg-indigo-600 text-white text-xs font-extrabold">L1</span>
+            <span class="text-sm font-extrabold text-slate-900">촘촘 · 제목</span>
+          </div>
+          <div class="flex items-center gap-2 mb-3">
+            <button type="button" class="dg-copy dg-mono px-2 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600" data-copy="line-height:1.35" data-label="line-height:1.35">1.35</button>
+            <span class="dg-mono text-[11px] text-slate-400">leading-snug</span>
+          </div>
+          <p class="dg-measure" style="font-size:16px;line-height:1.35;color:#475569;word-break:keep-all">카카오톡 톡톡박사부터 챗GPT까지, 고객은 더 이상 링크 10개를 일일이 클릭하지 않습니다. 우리 회사의 제품·기술·실적을 AI가 읽고 바로 추천하도록 만드는 에이전트 최적화(AEO) 파트너, 모두에이전트입니다.</p>
+          <p class="mt-3 text-[11px] text-slate-400 dg-mono">문단 높이 <span class="dg-h">-</span></p>
+          <p class="mt-2 text-[11px] text-slate-500 border-t border-slate-100 pt-2">2줄 이하 큰 제목(H1·H2)</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="dg-mono px-2 py-1 rounded-md bg-indigo-600 text-white text-xs font-extrabold">L2</span>
+            <span class="text-sm font-extrabold text-slate-900">표준 · 카드</span>
+          </div>
+          <div class="flex items-center gap-2 mb-3">
+            <button type="button" class="dg-copy dg-mono px-2 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600" data-copy="line-height:1.6" data-label="line-height:1.6">1.6</button>
+            <span class="dg-mono text-[11px] text-slate-400">leading-relaxed</span>
+          </div>
+          <p class="dg-measure" style="font-size:16px;line-height:1.6;color:#475569;word-break:keep-all">카카오톡 톡톡박사부터 챗GPT까지, 고객은 더 이상 링크 10개를 일일이 클릭하지 않습니다. 우리 회사의 제품·기술·실적을 AI가 읽고 바로 추천하도록 만드는 에이전트 최적화(AEO) 파트너, 모두에이전트입니다.</p>
+          <p class="mt-3 text-[11px] text-slate-400 dg-mono">문단 높이 <span class="dg-h">-</span></p>
+          <p class="mt-2 text-[11px] text-slate-500 border-t border-slate-100 pt-2">일반 본문, 카드 내 설명(F5)</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border-2 border-indigo-300 p-4 sm:p-5 relative">
+          <span class="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-bold">첫 화면 권장</span>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="dg-mono px-2 py-1 rounded-md bg-indigo-600 text-white text-xs font-extrabold">L3</span>
+            <span class="text-sm font-extrabold text-slate-900">넓음 · 첫인상</span>
+          </div>
+          <div class="flex items-center gap-2 mb-3">
+            <button type="button" class="dg-copy dg-mono px-2 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600" data-copy="line-height:1.85" data-label="line-height:1.85">1.85</button>
+            <span class="dg-mono text-[11px] text-slate-400">leading-[1.8] ~ loose</span>
+          </div>
+          <p class="dg-measure" style="font-size:16px;line-height:1.85;color:#475569;word-break:keep-all">카카오톡 톡톡박사부터 챗GPT까지, 고객은 더 이상 링크 10개를 일일이 클릭하지 않습니다. 우리 회사의 제품·기술·실적을 AI가 읽고 바로 추천하도록 만드는 에이전트 최적화(AEO) 파트너, 모두에이전트입니다.</p>
+          <p class="mt-3 text-[11px] text-slate-400 dg-mono">문단 높이 <span class="dg-h">-</span></p>
+          <p class="mt-2 text-[11px] text-slate-500 border-t border-slate-100 pt-2">히어로 설명문(F4), 핵심 스토리 문단</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 여백 -->
+    <section id="space" class="pt-6 pb-10">
+      <div class="flex items-end justify-between gap-3 mb-2 border-b border-slate-200 pb-3">
+        <div>
+          <span class="dg-mono text-blue-600 font-bold text-xs tracking-wider">04</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">요소 · 섹션 간격 <span class="text-sm font-bold text-slate-400">S1 ~ S3</span></h2>
+        </div>
+        <p class="text-xs text-slate-500 hidden sm:block">회색 = 여백 구간</p>
+      </div>
+      <p class="text-xs text-slate-500 mb-5">위·아래 상자 사이의 <strong class="text-slate-700">회색 띠 높이가 실제 여백</strong>입니다.</p>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="dg-mono px-2 py-1 rounded-md bg-slate-800 text-white text-xs font-extrabold">S1</span>
+            <span class="text-sm font-bold text-slate-900">좁음</span>
+          </div>
+          <div class="flex items-center gap-2 mb-3">
+            <button type="button" class="dg-copy dg-mono px-2 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600" data-copy="margin:16px" data-label="margin:16px">12~16px</button>
+          </div>
+          <div class="rounded-lg bg-slate-50 border border-slate-200 h-7"></div>
+          <div class="w-full flex items-center justify-center text-[10px] dg-mono text-blue-700 font-bold" style="height:16px;background:#DBEAFE">16px</div>
+          <div class="rounded-lg bg-slate-50 border border-slate-200 h-7"></div>
+          <p class="mt-3 text-[11px] text-slate-500 border-t border-slate-100 pt-2">제목 ↔ 바로 아래 부제, 버튼 내부 요소</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="dg-mono px-2 py-1 rounded-md bg-slate-800 text-white text-xs font-extrabold">S2</span>
+            <span class="text-sm font-bold text-slate-900">보통</span>
+          </div>
+          <div class="flex items-center gap-2 mb-3">
+            <button type="button" class="dg-copy dg-mono px-2 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600" data-copy="margin:32px" data-label="margin:32px">24~32px</button>
+          </div>
+          <div class="rounded-lg bg-slate-50 border border-slate-200 h-7"></div>
+          <div class="w-full flex items-center justify-center text-[10px] dg-mono text-blue-700 font-bold" style="height:32px;background:#DBEAFE">32px</div>
+          <div class="rounded-lg bg-slate-50 border border-slate-200 h-7"></div>
+          <p class="mt-3 text-[11px] text-slate-500 border-t border-slate-100 pt-2">배지 ↔ 제목 ↔ 설명 ↔ CTA 버튼</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="dg-mono px-2 py-1 rounded-md bg-slate-800 text-white text-xs font-extrabold">S3</span>
+            <span class="text-sm font-bold text-slate-900">넓음</span>
+          </div>
+          <div class="flex items-center gap-2 mb-3">
+            <button type="button" class="dg-copy dg-mono px-2 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600" data-copy="margin:64px" data-label="margin:64px">48~64px</button>
+          </div>
+          <div class="rounded-lg bg-slate-50 border border-slate-200 h-7"></div>
+          <div class="w-full flex items-center justify-center text-[10px] dg-mono text-blue-700 font-bold" style="height:64px;background:#DBEAFE">64px</div>
+          <div class="rounded-lg bg-slate-50 border border-slate-200 h-7"></div>
+          <p class="mt-3 text-[11px] text-slate-500 border-t border-slate-100 pt-2">카드 그리드 위 여백, 주요 블록 전환</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="dg-mono px-2 py-1 rounded-md bg-slate-800 text-white text-xs font-extrabold">§</span>
+            <span class="text-sm font-bold text-slate-900">섹션 상하</span>
+          </div>
+          <div class="flex items-center gap-2 mb-3">
+            <button type="button" class="dg-copy dg-mono px-2 py-1 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600" data-copy="padding:96px 0" data-label="padding:96px 0">80~96px</button>
+          </div>
+          <div class="rounded-lg bg-slate-50 border border-slate-200 h-7"></div>
+          <div class="w-full flex items-center justify-center text-[10px] dg-mono text-blue-700 font-bold" style="height:96px;background:#DBEAFE">96px</div>
+          <div class="rounded-lg bg-slate-50 border border-slate-200 h-7"></div>
+          <p class="mt-3 text-[11px] text-slate-500 border-t border-slate-100 pt-2">섹션과 섹션 사이 (<span class="dg-mono">py-20~py-24</span>)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 적용 예시 -->
+    <section id="combo" class="pt-6 pb-10">
+      <div class="flex items-end justify-between gap-3 mb-2 border-b border-slate-200 pb-3">
+        <div>
+          <span class="dg-mono text-blue-600 font-bold text-xs tracking-wider">05</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">적용 예시 <span class="text-sm font-bold text-slate-400">조합해서 보기</span></h2>
+        </div>
+        <p class="text-xs text-slate-500 hidden sm:block">C1 · F1 · F4 · L3 · S2 조합</p>
+      </div>
+      <p class="text-xs text-slate-500 mb-5">같은 코드를 조합하면 실제 첫 화면이 이렇게 됩니다(데스크톱 1280px 기준 값).</p>
+
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+        <div class="px-4 py-2 bg-slate-100 border-b border-slate-200 flex items-center gap-2 text-[11px] text-slate-500 dg-mono">
+          <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+          <span class="ml-2">modooagent.co.kr — 첫 화면(히어로)</span>
+        </div>
+        <div class="px-5 sm:px-8 py-10 sm:py-14 text-center" style="background:linear-gradient(to bottom,#EFF6FF80,#FFFFFF,#F8FAFC)">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold" style="background:#DBEAFE;color:#1E3A8A">
+            <span class="w-2 h-2 rounded-full" style="background:#2563EB"></span>
+            2026 대한민국 전 국민 「모두의 AI」 공식 오픈
+          </span>
+          <h3 class="mt-6" style="font-size:40px;line-height:1.3;font-weight:800;color:#0F172A;word-break:keep-all">검색의 시대는 끝났습니다.<br>이제 AI 에이전트가 골라주는 회사가 승리합니다.</h3>
+          <p class="mt-6" style="font-size:30px;line-height:1.4;font-weight:700;color:#0F172A;word-break:keep-all">당신의 회사를 <span style="color:#2563EB">AI Native Company</span>로 만들어 드립니다</p>
+          <p class="mt-8 max-w-2xl mx-auto" style="font-size:18px;line-height:1.85;color:#475569;word-break:keep-all">카카오톡 톡톡박사부터 챗GPT까지, 고객은 더 이상 링크 10개를 일일이 클릭하지 않습니다. 우리 회사의 제품·기술·실적을 AI가 읽고 바로 추천하도록 만드는 <b style="color:#0F172A">에이전트 최적화(AEO)</b> 파트너, 모두에이전트입니다.</p>
+          <div class="mt-10 flex flex-wrap justify-center gap-4">
+            <span class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-white font-bold text-[15px]" style="background:#2563EB">우리 회사 진단 →</span>
+            <span class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-[15px]" style="background:#FFFFFF;color:#475569;border:1px solid #E2E8F0">무료 상담 문의</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 grid gap-4 sm:grid-cols-3">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <p class="text-sm font-extrabold text-slate-900 mb-2">① 첫 화면</p>
+          <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+            <li>· 제목 F1 48px · 굵기 800</li>
+            <li>· 부제 F2 30px · 굵기 700</li>
+            <li>· 설명 F4 18px · L3 1.85</li>
+            <li>· 버튼 사이 S2 20px</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <p class="text-sm font-extrabold text-slate-900 mb-2">② 카드</p>
+          <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+            <li>· 카드 제목 F3 20px · 굵기 700</li>
+            <li>· 카드 본문 F5 15px · L2 1.6</li>
+            <li>· 배경 C5-1 · 테두리 C5-3</li>
+            <li>· 카드 사이 S2 24px</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <p class="text-sm font-extrabold text-slate-900 mb-2">③ 강조·상태</p>
+          <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+            <li>· 핵심 단어·버튼 C1</li>
+            <li>· 완료·A등급 C3</li>
+            <li>· 캡션 F6 13px · C4-3</li>
+            <li>· 섹션 구분 C5-2 교차</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 첫 화면 원칙 -->
+    <section id="rule" class="pt-6 pb-4">
+      <div class="border-b border-slate-200 pb-3 mb-5">
+        <span class="dg-mono text-blue-600 font-bold text-xs tracking-wider">06</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">첫 화면(1페이지) 레이아웃 원칙</h2>
+      </div>
+      <div class="grid gap-4 md:grid-cols-3">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <p class="dg-mono text-xs font-bold text-blue-600 mb-2">원칙 1 · 뷰포트 맞춤</p>
+          <p class="text-sm text-slate-600 leading-relaxed">헤더(64px) + 히어로 = 100vh (<span class="dg-mono text-xs">min-height: calc(100svh - 4rem)</span>). 다음 섹션 제목이 첫 화면 하단에 걸쳐 잘리지 않게 합니다.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <p class="dg-mono text-xs font-bold text-blue-600 mb-2">원칙 2 · 가독성 우선</p>
+          <p class="text-sm text-slate-600 leading-relaxed">글자를 줄여 구겨 넣지 않고 <b class="text-slate-900">L3(1.8)</b> 줄간격과 <b class="text-slate-900">S2(24~32px)</b> 문단 간격으로 시원한 첫인상을 줍니다.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <p class="dg-mono text-xs font-bold text-blue-600 mb-2">원칙 3 · 한 줄 원칙</p>
+          <p class="text-sm text-slate-600 leading-relaxed">핵심 슬로건·부제는 PC(1280px 이상)에서 의도치 않게 2줄로 꺾이지 않게 폰트·컨테이너 폭을 맞춥니다.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-xs text-slate-500 leading-relaxed text-center sm:text-left">
+        <p class="font-bold text-slate-700">모두에이전트 디자인 기준 (WYSIWYG)</p>
+        <p>표준 v1.0 · 2026-12-17 · 내부 작업용 페이지(<span class="dg-mono">noindex, nofollow</span>) — 검색에 노출되지 않습니다.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="../pdm/" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition">모두PDM</a>
+        <a href="../agent/" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition">AI 직원</a>
+        <a href="../" class="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition">홈으로 →</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 복사 토스트 -->
+  <div id="dg-toast" class="fixed left-1/2 bottom-20 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      /* ── 코드·값 복사 ── */
+      var toast = document.getElementById('dg-toast');
+      var toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.style.opacity = '1';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.style.opacity = '0'; }, 1600);
+      }
+
+      function copyText(text, done) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+        } else {
+          fallback();
+        }
+        function fallback() {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-1000px';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, text.length);
+            var ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (ok) done(); else showToast('복사가 막혔습니다 — ' + text);
+          } catch (e) {
+            showToast('복사가 막혔습니다 — ' + text);
+          }
+        }
+      }
+
+      document.querySelectorAll('[data-copy]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var value = el.getAttribute('data-copy');
+          var label = el.getAttribute('data-label') || value;
+          copyText(value, function () { showToast(label + ' 복사됨'); });
+        });
+      });
+
+      /* ── 줄간격 문단 실제 높이 측정 ── */
+      function measure() {
+        document.querySelectorAll('.dg-measure').forEach(function (p) {
+          var card = p.closest('div');
+          var out = card ? card.querySelector('.dg-h') : null;
+          if (!out) return;
+          var h = Math.round(p.getBoundingClientRect().height);
+          out.textContent = h + 'px';
+        });
+      }
+      measure();
+      window.addEventListener('resize', measure);
+      window.addEventListener('load', measure);
+    })();
+  </script>
+
+</body>
+</html>
