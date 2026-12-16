@@ -975,5 +975,28 @@
       });
     })();
   </script>
+
+  <!-- ── [임시] 🎨 디자인 기준(WYSIWYG) 진입 버튼 — 2026-12-17 추가, 대표님 지시로 당분간 운영. 제거 시 이 주석 블록만 삭제 ── -->
+  <a href="../design-guide/" aria-label="디자인 기준(WYSIWYG) 페이지 열기" title="디자인 기준 (WYSIWYG)"
+     style="position:fixed;left:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.82);color:#475569;font-size:12px;font-weight:700;line-height:1;text-decoration:none;border:1px solid #E2E8F0;box-shadow:0 4px 14px rgba(15,23,42,.10);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s;"
+     onmouseover="this.style.background='#2563EB';this.style.color='#FFFFFF';this.style.borderColor='#2563EB';this.style.boxShadow='0 6px 18px rgba(37,99,235,.35)'"
+     onmouseout="this.style.background='rgba(255,255,255,.82)';this.style.color='#475569';this.style.borderColor='#E2E8F0';this.style.boxShadow='0 4px 14px rgba(15,23,42,.10)'">🎨 디자인 기준</a>
+  <!-- ── [임시] 디자인 기준 버튼 끝 ── -->
+
+  <!-- Script: 스테이징 전용 「✏️ 편집 모드」 로더 — 운영 도메인(modooagent.co.kr)에서는 절대 로드하지 않음 (2026-12-17, dev 전용) -->
+  <script>
+    (function () {
+      var host = location.hostname.toLowerCase();
+      var isProd = host === 'modooagent.co.kr' || (host.length > 17 && host.slice(-17) === '.modooagent.co.kr');
+      var stagingPath = location.pathname.indexOf('/modooagent-dev') === 0;
+      var editFlag = /(?:^|[?&])edit=1(?:&|$)/.test(location.search);
+      if (isProd || !(stagingPath || editFlag)) return;
+      var inSub = /\/(pdm|agent)\/(index\.html)?$/.test(location.pathname);
+      var s = document.createElement('script');
+      s.src = (inSub ? '../' : '') + 'edit-mode.js?v=20261217c';
+      s.async = true;
+      document.body.appendChild(s);
+    })();
+  </script>
 </body>
 </html>
