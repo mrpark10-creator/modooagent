@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 내부 고객용 데모 쇼룸 — 검색엔진·AI 색인 금지 -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>고객용 표준 데모 쇼룸 — 색상 10종 · 레이아웃 10종 | 모두에이전트</title>
+  <meta name="description" content="모두에이전트 고객용 표준 홈페이지 데모 쇼룸. 색상 데모 Color1~Color10(쿨톤 4종·웜톤 6종)과 레이아웃 타입 Type1~Type10을 한눈에 비교하고 바로 열어봅니다.">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32 48x48">
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    body { font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+    html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 76px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+  <!-- Header -->
+  <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <a href="../" class="flex items-center gap-2 min-w-0">
+        <span class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-lg shadow-sm shrink-0">M</span>
+        <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 truncate">모두에이전트 <span class="text-blue-600 text-xs sm:text-sm font-semibold">고객용 Demo 쇼룸</span></span>
+      </a>
+      <nav class="hidden md:flex gap-5 text-sm font-medium text-slate-600">
+        <a href="#colors" class="hover:text-blue-600 transition">색상 데모 10종</a>
+        <a href="#types" class="hover:text-blue-600 transition">레이아웃 타입 10종</a>
+        <a href="#notice" class="hover:text-blue-600 transition">공통 안내</a>
+      </nav>
+      <a href="../" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold rounded-lg transition whitespace-nowrap">← 홈으로</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Intro -->
+    <section class="px-4 pt-10 sm:pt-14 pb-8 border-b border-slate-200 bg-gradient-to-b from-blue-50/60 via-white to-slate-50">
+      <div class="max-w-6xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 text-white text-xs font-semibold mb-5">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          내부 검토용 · 검색엔진 비노출 (noindex, nofollow)
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-[1.4]" style="word-break:keep-all">
+          색상 10종 × 레이아웃 10종,<br class="hidden sm:inline"> 고객용 표준 데모 쇼룸
+        </h1>
+        <p class="mt-4 text-sm sm:text-base text-slate-600 leading-[1.85] max-w-3xl" style="word-break:keep-all">
+          같은 내용이라도 색상과 골격에 따라 첫인상이 달라집니다. <strong class="text-slate-800">색상 데모(Color1~10)</strong>은 동일한 기본 구조 위에서 팔레트만 바꾼 비교용,
+          <strong class="text-slate-800">레이아웃 타입(Type1~10)</strong>은 구조 자체가 뚜렷하게 다른 10가지 홈페이지 골격입니다. 카드를 누르면 실제 화면이 열립니다.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-2 text-xs">
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600">총 <b class="text-slate-900">20종</b> 데모</span>
+          <span class="px-3 py-1.5 rounded-lg bg-sky-50 border border-sky-200 text-sky-800">❄ <b>쿨톤 4종</b> · Color1~4</span>
+          <span class="px-3 py-1.5 rounded-lg bg-orange-50 border border-orange-200 text-orange-800">☀ <b>웜톤 6종</b> · Color5~10</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600">AEO 구조화 <b class="text-slate-900">JSON-LD</b></span>
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600">모바일·PC <b class="text-slate-900">반응형</b></span>
+          <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600">작동하는 <b class="text-slate-900">문의 폼 시연</b></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 색상 데모 10종 ============ -->
+    <section id="colors" class="px-4 py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-6">
+          <span class="mono text-blue-600 font-bold text-xs tracking-wider">01</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">색상 데모 <span class="text-blue-600">Color1 ~ Color10</span></h2>
+          <p class="mt-2 text-sm text-slate-600 max-w-3xl leading-relaxed">동일한 기본 구조(가상 기업 <b>한결테크놀로지</b>)에 팔레트를 통째로 적용한 비교용 데모입니다. 각 페이지 상단에 <b>Color 번호·색상명·HEX 코드</b>가 표시됩니다.</p>
+        </div>
+
+        <!-- 쿨톤 / 웜톤 한눈에 요약 -->
+        <div class="grid md:grid-cols-2 gap-4 mb-8">
+          <a href="#cool-colors" class="rounded-2xl border-2 border-sky-200 bg-sky-50/70 p-4 flex items-center justify-between gap-3 hover:border-sky-400 transition">
+            <div>
+              <p class="text-sm font-extrabold text-sky-900">❄ 쿨톤 · 모던 계열 <span class="text-xs font-bold text-sky-700">4종</span></p>
+              <p class="mt-0.5 text-xs text-sky-800/80">Color1~4 · 블루·네이비 다크·에메랄드 시안·모노크롬 차콜</p>
+            </div>
+            <div class="flex gap-1.5 shrink-0">
+              <span class="w-6 h-6 rounded-md border border-white shadow-sm" style="background:#2563EB"></span>
+              <span class="w-6 h-6 rounded-md border border-white shadow-sm" style="background:#0B1220"></span>
+              <span class="w-6 h-6 rounded-md border border-white shadow-sm" style="background:#0D9488"></span>
+              <span class="w-6 h-6 rounded-md border border-white shadow-sm" style="background:#1F2937"></span>
+            </div>
+          </a>
+          <a href="#warm-colors" class="rounded-2xl border-2 border-orange-200 bg-orange-50/70 p-4 flex items-center justify-between gap-3 hover:border-orange-400 transition">
+            <div>
+              <p class="text-sm font-extrabold text-orange-900">☀ 웜톤 · 따뜻한 계열 <span class="text-xs font-bold text-orange-700">6종</span></p>
+              <p class="mt-0.5 text-xs text-orange-800/80">Color5~10 · 테라코타·앰버골드·세이지·코랄·버건디·선셋오렌지</p>
+            </div>
+            <div class="flex gap-1.5 shrink-0">
+              <span class="w-6 h-6 rounded-md border border-white shadow-sm" style="background:#C2410C"></span>
+              <span class="w-6 h-6 rounded-md border border-white shadow-sm" style="background:#E0A63B"></span>
+              <span class="w-6 h-6 rounded-md border border-white shadow-sm" style="background:#6B7F3A"></span>
+              <span class="w-6 h-6 rounded-md border border-white shadow-sm" style="background:#E0604A"></span>
+              <span class="w-6 h-6 rounded-md border border-white shadow-sm" style="background:#7F1D3A"></span>
+              <span class="w-6 h-6 rounded-md border border-white shadow-sm" style="background:#EA580C"></span>
+            </div>
+          </a>
+        </div>
+
+        <!-- 쿨톤 4종 -->
+        <div id="cool-colors" class="mb-10">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-900 text-xs font-extrabold">❄ 쿨톤 · 모던</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">차가운 계열 4종 <span class="text-xs font-semibold text-slate-400">Color1 ~ Color4</span></h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+            <!-- Color1 -->
+            <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col ring-1 ring-sky-100">
+              <div class="p-4" style="background:#EFF6FF">
+                <div class="rounded-xl overflow-hidden border" style="border-color:#DBEAFE;background:#FFFFFF">
+                  <div class="h-4 flex items-center px-2 gap-1.5 border-b" style="border-color:#EFF6FF"><span class="w-1.5 h-1.5 rounded-full" style="background:#2563EB"></span><span class="h-1 w-8 rounded" style="background:#CBD5E1"></span><span class="ml-auto h-1.5 w-5 rounded" style="background:#2563EB"></span></div>
+                  <div class="p-3"><div class="h-1.5 w-14 rounded mb-1.5" style="background:#DBEAFE"></div><div class="h-2.5 w-4/5 rounded mb-1" style="background:#0F172A"></div><div class="h-2.5 w-1/2 rounded mb-2" style="background:#2563EB"></div><div class="h-1 w-2/3 rounded mb-1" style="background:#CBD5E1"></div><div class="flex gap-1.5 mt-2.5"><span class="h-3.5 w-12 rounded" style="background:#2563EB"></span><span class="h-3.5 w-12 rounded border" style="border-color:#CBD5E1"></span></div></div>
+                </div>
+              </div>
+              <div class="p-4 flex flex-col flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold text-white" style="background:#2563EB">Color1</span>
+                  <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">쿨톤</span>
+                </div>
+                <h4 class="mt-2 text-base font-extrabold text-slate-900">트러스트 블루</h4>
+                <p class="mt-1 text-xs text-slate-500 leading-relaxed">신뢰·안정의 기본 B2B 톤</p>
+                <div class="mt-3 flex gap-1.5">
+                  <span class="w-5 h-5 rounded-md" style="background:#2563EB" title="#2563EB"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#1E3A8A" title="#1E3A8A"></span>
+                  <span class="w-5 h-5 rounded-md border border-slate-200" style="background:#EFF6FF" title="#EFF6FF"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#10B981" title="#10B981"></span>
+                </div>
+                <p class="mt-2 text-[11px] text-slate-500 mono">#2563EB · #1E3A8A · #EFF6FF</p>
+                <a href="color1.html" class="mt-auto pt-4 block w-full text-center px-4 py-2.5 text-white font-bold rounded-xl text-sm transition hover:opacity-90" style="background:#2563EB">화면 보기 →</a>
+              </div>
+            </article>
+
+            <!-- Color2 -->
+            <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col ring-1 ring-sky-100">
+              <div class="p-4" style="background:#0F1D36">
+                <div class="rounded-xl overflow-hidden border" style="border-color:#1E2D48;background:#0B1220">
+                  <div class="h-4 flex items-center px-2 gap-1.5 border-b" style="border-color:#1E2D48"><span class="w-1.5 h-1.5 rounded-full" style="background:#38BDF8"></span><span class="h-1 w-8 rounded" style="background:#334155"></span><span class="ml-auto h-1.5 w-5 rounded" style="background:#38BDF8"></span></div>
+                  <div class="p-3"><div class="h-1.5 w-14 rounded mb-1.5" style="background:#0C4A6E"></div><div class="h-2.5 w-4/5 rounded mb-1" style="background:#F8FAFC"></div><div class="h-2.5 w-1/2 rounded mb-2" style="background:#38BDF8"></div><div class="h-1 w-2/3 rounded mb-1" style="background:#475569"></div><div class="flex gap-1.5 mt-2.5"><span class="h-3.5 w-12 rounded" style="background:#38BDF8"></span><span class="h-3.5 w-12 rounded border" style="border-color:#334155"></span></div></div>
+                </div>
+              </div>
+              <div class="p-4 flex flex-col flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold" style="background:#38BDF8;color:#0B1220">Color2</span>
+                  <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">쿨톤</span>
+                </div>
+                <h4 class="mt-2 text-base font-extrabold text-slate-900">딥 네이비 다크</h4>
+                <p class="mt-1 text-xs text-slate-500 leading-relaxed">기술·프리미엄 다크 테마</p>
+                <div class="mt-3 flex gap-1.5">
+                  <span class="w-5 h-5 rounded-md" style="background:#38BDF8" title="#38BDF8"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#0EA5E9" title="#0EA5E9"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#0C4A6E" title="#0C4A6E"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#0B1220" title="#0B1220"></span>
+                </div>
+                <p class="mt-2 text-[11px] text-slate-500 mono">#38BDF8 · #0EA5E9 · #0C4A6E</p>
+                <a href="color2.html" class="mt-auto pt-4 block w-full text-center px-4 py-2.5 font-bold rounded-xl text-sm transition hover:opacity-90" style="background:#0F172A;color:#38BDF8">화면 보기 →</a>
+              </div>
+            </article>
+
+            <!-- Color3 -->
+            <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col ring-1 ring-sky-100">
+              <div class="p-4" style="background:#ECFEFB">
+                <div class="rounded-xl overflow-hidden border" style="border-color:#CDEDEA;background:#FFFFFF">
+                  <div class="h-4 flex items-center px-2 gap-1.5 border-b" style="border-color:#ECFEFB"><span class="w-1.5 h-1.5 rounded-full" style="background:#0D9488"></span><span class="h-1 w-8 rounded" style="background:#CBD5E1"></span><span class="ml-auto h-1.5 w-5 rounded" style="background:#0D9488"></span></div>
+                  <div class="p-3"><div class="h-1.5 w-14 rounded mb-1.5" style="background:#CCFBF1"></div><div class="h-2.5 w-4/5 rounded mb-1" style="background:#0B2423"></div><div class="h-2.5 w-1/2 rounded mb-2" style="background:#0D9488"></div><div class="h-1 w-2/3 rounded mb-1" style="background:#B7D9D6"></div><div class="flex gap-1.5 mt-2.5"><span class="h-3.5 w-12 rounded" style="background:#0D9488"></span><span class="h-3.5 w-12 rounded border" style="border-color:#CDEDEA"></span></div></div>
+                </div>
+              </div>
+              <div class="p-4 flex flex-col flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold text-white" style="background:#0D9488">Color3</span>
+                  <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">쿨톤</span>
+                </div>
+                <h4 class="mt-2 text-base font-extrabold text-slate-900">에메랄드 시안</h4>
+                <p class="mt-1 text-xs text-slate-500 leading-relaxed">청결·스마트·테크놀로지</p>
+                <div class="mt-3 flex gap-1.5">
+                  <span class="w-5 h-5 rounded-md" style="background:#0D9488" title="#0D9488"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#115E59" title="#115E59"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#ECFEFB" title="#ECFEFB"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#22D3EE" title="#22D3EE"></span>
+                </div>
+                <p class="mt-2 text-[11px] text-slate-500 mono">#0D9488 · #115E59 · #ECFEFB</p>
+                <a href="color3.html" class="mt-auto pt-4 block w-full text-center px-4 py-2.5 text-white font-bold rounded-xl text-sm transition hover:opacity-90" style="background:#0D9488">화면 보기 →</a>
+              </div>
+            </article>
+
+            <!-- Color4 -->
+            <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col ring-1 ring-sky-100">
+              <div class="p-4" style="background:#F3F4F6">
+                <div class="rounded-xl overflow-hidden border" style="border-color:#E2E4E8;background:#FFFFFF">
+                  <div class="h-4 flex items-center px-2 gap-1.5 border-b" style="border-color:#F3F4F6"><span class="w-1.5 h-1.5 rounded-full" style="background:#1F2937"></span><span class="h-1 w-8 rounded" style="background:#CBD5E1"></span><span class="ml-auto h-1.5 w-5 rounded" style="background:#1F2937"></span></div>
+                  <div class="p-3"><div class="h-1.5 w-14 rounded mb-1.5" style="background:#E5E7EB"></div><div class="h-2.5 w-4/5 rounded mb-1" style="background:#111318"></div><div class="h-2.5 w-1/2 rounded mb-2" style="background:#1F2937"></div><div class="h-1 w-2/3 rounded mb-1" style="background:#CBD0D6"></div><div class="flex gap-1.5 mt-2.5"><span class="h-3.5 w-12 rounded" style="background:#1F2937"></span><span class="h-3.5 w-12 rounded border" style="border-color:#CBD0D6"></span></div></div>
+                </div>
+              </div>
+              <div class="p-4 flex flex-col flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold text-white" style="background:#1F2937">Color4</span>
+                  <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">쿨톤</span>
+                </div>
+                <h4 class="mt-2 text-base font-extrabold text-slate-900">모노크롬 차콜</h4>
+                <p class="mt-1 text-xs text-slate-500 leading-relaxed">미니멀·강인한 흑백 대비</p>
+                <div class="mt-3 flex gap-1.5">
+                  <span class="w-5 h-5 rounded-md" style="background:#1F2937" title="#1F2937"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#0B1220" title="#0B1220"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#F3F4F6" title="#F3F4F6"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#6B7280" title="#6B7280"></span>
+                </div>
+                <p class="mt-2 text-[11px] text-slate-500 mono">#1F2937 · #0B1220 · #F3F4F6</p>
+                <a href="color4.html" class="mt-auto pt-4 block w-full text-center px-4 py-2.5 text-white font-bold rounded-xl text-sm transition hover:opacity-90" style="background:#1F2937">화면 보기 →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 웜톤 6종 -->
+        <div id="warm-colors">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-900 text-xs font-extrabold">☀ 웜톤 · 따뜻한 계열</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">따뜻한 계열 6종 <span class="text-xs font-semibold text-slate-400">Color5 ~ Color10</span></h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+            <!-- Color5 -->
+            <article class="bg-white rounded-2xl border border-orange-200 shadow-sm overflow-hidden flex flex-col">
+              <div class="p-4" style="background:#FFF3E6">
+                <div class="rounded-xl overflow-hidden border" style="border-color:#F0DCCB;background:#FFFBF5">
+                  <div class="h-4 flex items-center px-2 gap-1.5 border-b" style="border-color:#FFF3E6"><span class="w-1.5 h-1.5 rounded-full" style="background:#C2410C"></span><span class="h-1 w-8 rounded" style="background:#D9C3B0"></span><span class="ml-auto h-1.5 w-5 rounded" style="background:#C2410C"></span></div>
+                  <div class="p-3"><div class="h-1.5 w-14 rounded mb-1.5" style="background:#FFE1C7"></div><div class="h-2.5 w-4/5 rounded mb-1" style="background:#2B1A11"></div><div class="h-2.5 w-1/2 rounded mb-2" style="background:#C2410C"></div><div class="h-1 w-2/3 rounded mb-1" style="background:#D9C3B0"></div><div class="flex gap-1.5 mt-2.5"><span class="h-3.5 w-12 rounded" style="background:#C2410C"></span><span class="h-3.5 w-12 rounded border" style="border-color:#D9C3B0"></span></div></div>
+                </div>
+              </div>
+              <div class="p-4 flex flex-col flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold text-white" style="background:#C2410C">Color5</span>
+                  <span class="px-1.5 py-0.5 rounded bg-orange-100 text-orange-800 text-[10px] font-bold">웜톤</span>
+                </div>
+                <h4 class="mt-2 text-base font-extrabold text-slate-900">웜 테라코타 &amp; 크림</h4>
+                <p class="mt-1 text-xs text-slate-500 leading-relaxed">활기·친근·제조 현장의 에너지</p>
+                <div class="mt-3 flex gap-1.5">
+                  <span class="w-5 h-5 rounded-md" style="background:#C2410C" title="#C2410C"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#7C2D12" title="#7C2D12"></span>
+                  <span class="w-5 h-5 rounded-md border border-orange-200" style="background:#FFF4EA" title="#FFF4EA"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#EA580C" title="#EA580C"></span>
+                </div>
+                <p class="mt-2 text-[11px] text-slate-500 mono">#C2410C · #7C2D12 · #FFF4EA</p>
+                <a href="color5.html" class="mt-auto pt-4 block w-full text-center px-4 py-2.5 text-white font-bold rounded-xl text-sm transition hover:opacity-90" style="background:#C2410C">화면 보기 →</a>
+              </div>
+            </article>
+
+            <!-- Color6 -->
+            <article class="bg-white rounded-2xl border border-orange-200 shadow-sm overflow-hidden flex flex-col">
+              <div class="p-4" style="background:#1A120B">
+                <div class="rounded-xl overflow-hidden border" style="border-color:#3D2A1C;background:#1F150D">
+                  <div class="h-4 flex items-center px-2 gap-1.5 border-b" style="border-color:#3D2A1C"><span class="w-1.5 h-1.5 rounded-full" style="background:#E0A63B"></span><span class="h-1 w-8 rounded" style="background:#5C4630"></span><span class="ml-auto h-1.5 w-5 rounded" style="background:#E0A63B"></span></div>
+                  <div class="p-3"><div class="h-1.5 w-14 rounded mb-1.5" style="background:#3D2B12"></div><div class="h-2.5 w-4/5 rounded mb-1" style="background:#FBF3E6"></div><div class="h-2.5 w-1/2 rounded mb-2" style="background:#E0A63B"></div><div class="h-1 w-2/3 rounded mb-1" style="background:#6B5640"></div><div class="flex gap-1.5 mt-2.5"><span class="h-3.5 w-12 rounded" style="background:#E0A63B"></span><span class="h-3.5 w-12 rounded border" style="border-color:#5C4630"></span></div></div>
+                </div>
+              </div>
+              <div class="p-4 flex flex-col flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold" style="background:#E0A63B;color:#1A120B">Color6</span>
+                  <span class="px-1.5 py-0.5 rounded bg-orange-100 text-orange-800 text-[10px] font-bold">웜톤</span>
+                  <span class="px-1.5 py-0.5 rounded bg-stone-800 text-amber-200 text-[10px] font-bold">다크</span>
+                </div>
+                <h4 class="mt-2 text-base font-extrabold text-slate-900">앰버 골드 &amp; 다크 에스프레소</h4>
+                <p class="mt-1 text-xs text-slate-500 leading-relaxed">고급·전통·프리미엄 브랜드</p>
+                <div class="mt-3 flex gap-1.5">
+                  <span class="w-5 h-5 rounded-md" style="background:#E0A63B" title="#E0A63B"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#F5C56B" title="#F5C56B"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#3B2B15" title="#3B2B15"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#1A120B" title="#1A120B"></span>
+                </div>
+                <p class="mt-2 text-[11px] text-slate-500 mono">#E0A63B · #F5C56B · #1A120B</p>
+                <a href="color6.html" class="mt-auto pt-4 block w-full text-center px-4 py-2.5 font-bold rounded-xl text-sm transition hover:opacity-90" style="background:#1A120B;color:#E0A63B">화면 보기 →</a>
+              </div>
+            </article>
+
+            <!-- Color7 -->
+            <article class="bg-white rounded-2xl border border-orange-200 shadow-sm overflow-hidden flex flex-col">
+              <div class="p-4" style="background:#EDEAD7">
+                <div class="rounded-xl overflow-hidden border" style="border-color:#E0D9C7;background:#FAF8F1">
+                  <div class="h-4 flex items-center px-2 gap-1.5 border-b" style="border-color:#EDEAD7"><span class="w-1.5 h-1.5 rounded-full" style="background:#6B7F3A"></span><span class="h-1 w-8 rounded" style="background:#B9B29E"></span><span class="ml-auto h-1.5 w-5 rounded" style="background:#6B7F3A"></span></div>
+                  <div class="p-3"><div class="h-1.5 w-14 rounded mb-1.5" style="background:#E3E7CF"></div><div class="h-2.5 w-4/5 rounded mb-1" style="background:#2A2A1F"></div><div class="h-2.5 w-1/2 rounded mb-2" style="background:#6B7F3A"></div><div class="h-1 w-2/3 rounded mb-1" style="background:#C2BCA8"></div><div class="flex gap-1.5 mt-2.5"><span class="h-3.5 w-12 rounded" style="background:#6B7F3A"></span><span class="h-3.5 w-12 rounded border" style="border-color:#C2BCA8"></span></div></div>
+                </div>
+              </div>
+              <div class="p-4 flex flex-col flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold text-white" style="background:#6B7F3A">Color7</span>
+                  <span class="px-1.5 py-0.5 rounded bg-orange-100 text-orange-800 text-[10px] font-bold">웜톤</span>
+                </div>
+                <h4 class="mt-2 text-base font-extrabold text-slate-900">웜 베이지 &amp; 세이지 그린</h4>
+                <p class="mt-1 text-xs text-slate-500 leading-relaxed">친근한 로컬·병원·자연 톤</p>
+                <div class="mt-3 flex gap-1.5">
+                  <span class="w-5 h-5 rounded-md" style="background:#6B7F3A" title="#6B7F3A"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#4A5A27" title="#4A5A27"></span>
+                  <span class="w-5 h-5 rounded-md border border-orange-200" style="background:#FAF8F1" title="#FAF8F1"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#8FA35B" title="#8FA35B"></span>
+                </div>
+                <p class="mt-2 text-[11px] text-slate-500 mono">#6B7F3A · #4A5A27 · #FAF8F1</p>
+                <a href="color7.html" class="mt-auto pt-4 block w-full text-center px-4 py-2.5 text-white font-bold rounded-xl text-sm transition hover:opacity-90" style="background:#6B7F3A">화면 보기 →</a>
+              </div>
+            </article>
+
+            <!-- Color8 -->
+            <article class="bg-white rounded-2xl border border-orange-200 shadow-sm overflow-hidden flex flex-col">
+              <div class="p-4" style="background:#FFF4EE">
+                <div class="rounded-xl overflow-hidden border" style="border-color:#F3DCD3;background:#FFFCF8">
+                  <div class="h-4 flex items-center px-2 gap-1.5 border-b" style="border-color:#FFF4EE"><span class="w-1.5 h-1.5 rounded-full" style="background:#E0604A"></span><span class="h-1 w-8 rounded" style="background:#D9C0B6"></span><span class="ml-auto h-1.5 w-5 rounded" style="background:#E0604A"></span></div>
+                  <div class="p-3"><div class="h-1.5 w-14 rounded mb-1.5" style="background:#FFDCD1"></div><div class="h-2.5 w-4/5 rounded mb-1" style="background:#2E1D18"></div><div class="h-2.5 w-1/2 rounded mb-2" style="background:#E0604A"></div><div class="h-1 w-2/3 rounded mb-1" style="background:#D9C0B6"></div><div class="flex gap-1.5 mt-2.5"><span class="h-3.5 w-12 rounded" style="background:#E0604A"></span><span class="h-3.5 w-12 rounded border" style="border-color:#D9C0B6"></span></div></div>
+                </div>
+              </div>
+              <div class="p-4 flex flex-col flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold text-white" style="background:#E0604A">Color8</span>
+                  <span class="px-1.5 py-0.5 rounded bg-orange-100 text-orange-800 text-[10px] font-bold">웜톤</span>
+                </div>
+                <h4 class="mt-2 text-base font-extrabold text-slate-900">코랄 피치 &amp; 소프트 아이보리</h4>
+                <p class="mt-1 text-xs text-slate-500 leading-relaxed">부드러운 서비스·교육 톤</p>
+                <div class="mt-3 flex gap-1.5">
+                  <span class="w-5 h-5 rounded-md" style="background:#E0604A" title="#E0604A"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#B8452F" title="#B8452F"></span>
+                  <span class="w-5 h-5 rounded-md border border-orange-200" style="background:#FFF1ED" title="#FFF1ED"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#F28C74" title="#F28C74"></span>
+                </div>
+                <p class="mt-2 text-[11px] text-slate-500 mono">#E0604A · #B8452F · #FFF1ED</p>
+                <a href="color8.html" class="mt-auto pt-4 block w-full text-center px-4 py-2.5 text-white font-bold rounded-xl text-sm transition hover:opacity-90" style="background:#E0604A">화면 보기 →</a>
+              </div>
+            </article>
+
+            <!-- Color9 -->
+            <article class="bg-white rounded-2xl border border-orange-200 shadow-sm overflow-hidden flex flex-col">
+              <div class="p-4" style="background:#F2ECE8">
+                <div class="rounded-xl overflow-hidden border" style="border-color:#E3D9D2;background:#FAF7F5">
+                  <div class="h-4 flex items-center px-2 gap-1.5 border-b" style="border-color:#F2ECE8"><span class="w-1.5 h-1.5 rounded-full" style="background:#7F1D3A"></span><span class="h-1 w-8 rounded" style="background:#C4B6BA"></span><span class="ml-auto h-1.5 w-5 rounded" style="background:#7F1D3A"></span></div>
+                  <div class="p-3"><div class="h-1.5 w-14 rounded mb-1.5" style="background:#F4DDE3"></div><div class="h-2.5 w-4/5 rounded mb-1" style="background:#2A1A1E"></div><div class="h-2.5 w-1/2 rounded mb-2" style="background:#7F1D3A"></div><div class="h-1 w-2/3 rounded mb-1" style="background:#C9BCC0"></div><div class="flex gap-1.5 mt-2.5"><span class="h-3.5 w-12 rounded" style="background:#7F1D3A"></span><span class="h-3.5 w-12 rounded border" style="border-color:#C9BCC0"></span></div></div>
+                </div>
+              </div>
+              <div class="p-4 flex flex-col flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold text-white" style="background:#7F1D3A">Color9</span>
+                  <span class="px-1.5 py-0.5 rounded bg-orange-100 text-orange-800 text-[10px] font-bold">웜톤</span>
+                </div>
+                <h4 class="mt-2 text-base font-extrabold text-slate-900">버건디 와인 &amp; 웜 그레이</h4>
+                <p class="mt-1 text-xs text-slate-500 leading-relaxed">중후한 전문직·법률·컨설팅 톤</p>
+                <div class="mt-3 flex gap-1.5">
+                  <span class="w-5 h-5 rounded-md" style="background:#7F1D3A" title="#7F1D3A"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#4C0F22" title="#4C0F22"></span>
+                  <span class="w-5 h-5 rounded-md border border-orange-200" style="background:#FBEEF1" title="#FBEEF1"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#B48A2F" title="#B48A2F"></span>
+                </div>
+                <p class="mt-2 text-[11px] text-slate-500 mono">#7F1D3A · #4C0F22 · #B48A2F</p>
+                <a href="color9.html" class="mt-auto pt-4 block w-full text-center px-4 py-2.5 text-white font-bold rounded-xl text-sm transition hover:opacity-90" style="background:#7F1D3A">화면 보기 →</a>
+              </div>
+            </article>
+
+            <!-- Color10 -->
+            <article class="bg-white rounded-2xl border border-orange-200 shadow-sm overflow-hidden flex flex-col">
+              <div class="p-4" style="background:#FFF3E8">
+                <div class="rounded-xl overflow-hidden border" style="border-color:#F6DDC5;background:#FFFCF9">
+                  <div class="h-4 flex items-center px-2 gap-1.5 border-b" style="border-color:#FFF3E8"><span class="w-1.5 h-1.5 rounded-full" style="background:#EA580C"></span><span class="h-1 w-8 rounded" style="background:#DBC4AE"></span><span class="ml-auto h-1.5 w-5 rounded" style="background:#EA580C"></span></div>
+                  <div class="p-3"><div class="h-1.5 w-14 rounded mb-1.5" style="background:#FFE2C6"></div><div class="h-2.5 w-4/5 rounded mb-1" style="background:#2B1A0F"></div><div class="h-2.5 w-1/2 rounded mb-2" style="background:#EA580C"></div><div class="h-1 w-2/3 rounded mb-1" style="background:#DBC4AE"></div><div class="flex gap-1.5 mt-2.5"><span class="h-3.5 w-12 rounded" style="background:#EA580C"></span><span class="h-3.5 w-12 rounded border" style="border-color:#DBC4AE"></span></div></div>
+                </div>
+              </div>
+              <div class="p-4 flex flex-col flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold text-white" style="background:#EA580C">Color10</span>
+                  <span class="px-1.5 py-0.5 rounded bg-orange-100 text-orange-800 text-[10px] font-bold">웜톤</span>
+                </div>
+                <h4 class="mt-2 text-base font-extrabold text-slate-900">선셋 오렌지 &amp; 웜 화이트</h4>
+                <p class="mt-1 text-xs text-slate-500 leading-relaxed">활기찬 커머스·스타트업 톤</p>
+                <div class="mt-3 flex gap-1.5">
+                  <span class="w-5 h-5 rounded-md" style="background:#EA580C" title="#EA580C"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#9A3412" title="#9A3412"></span>
+                  <span class="w-5 h-5 rounded-md border border-orange-200" style="background:#FFF7ED" title="#FFF7ED"></span>
+                  <span class="w-5 h-5 rounded-md" style="background:#FB923C" title="#FB923C"></span>
+                </div>
+                <p class="mt-2 text-[11px] text-slate-500 mono">#EA580C · #9A3412 · #FFF7ED</p>
+                <a href="color10.html" class="mt-auto pt-4 block w-full text-center px-4 py-2.5 text-white font-bold rounded-xl text-sm transition hover:opacity-90" style="background:#EA580C">화면 보기 →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 레이아웃 타입 10종 ============ -->
+    <section id="types" class="px-4 py-12 sm:py-16 bg-white border-y border-slate-200">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-6">
+          <span class="mono text-blue-600 font-bold text-xs tracking-wider">02</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">레이아웃 타입 <span class="text-blue-600">Type1 ~ Type10</span></h2>
+          <p class="mt-2 text-sm text-slate-600 max-w-3xl leading-relaxed">기본 팔레트(트러스트 블루)는 동일하게 두고, <b>페이지 골격 자체가 뚜렷하게 다른</b> 10가지 구조입니다. 업종·전달할 메시지에 맞는 골격을 고르시면 됩니다.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <!-- Type1 -->
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col sm:flex-row">
+            <div class="sm:w-44 shrink-0 p-4 bg-slate-50 border-b sm:border-b-0 sm:border-r border-slate-200">
+              <div class="h-32 rounded-lg bg-white border border-slate-200 p-2.5 flex flex-col">
+                <div class="h-2 w-10 rounded bg-slate-200 mb-2"></div>
+                <div class="h-2.5 w-3/4 rounded bg-slate-800 mx-auto mb-1.5"></div>
+                <div class="h-2.5 w-1/2 rounded bg-blue-600 mx-auto mb-2.5"></div>
+                <div class="h-1.5 w-2/3 rounded bg-slate-200 mx-auto mb-3"></div>
+                <div class="grid grid-cols-3 gap-1.5 flex-1"><span class="rounded bg-slate-100 border border-slate-200"></span><span class="rounded bg-slate-100 border border-slate-200"></span><span class="rounded bg-slate-100 border border-slate-200"></span></div>
+              </div>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[11px] font-extrabold">Type1</span><span class="text-[11px] font-bold text-slate-400">기본형</span></div>
+              <h3 class="mt-1.5 text-base font-extrabold text-slate-900">중앙 집중 히어로 + 3열 카드형</h3>
+              <p class="mt-1 text-xs text-slate-500 leading-relaxed">모두에이전트 기본형. 중앙 정렬 카피 아래 3열 카드와 4개 지표가 놓이는 가장 안정적인 B2B 구조.</p>
+              <a href="type1.html" class="mt-auto pt-3 text-sm font-bold text-blue-700 hover:underline">레이아웃 보기 →</a>
+            </div>
+          </article>
+
+          <!-- Type2 -->
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col sm:flex-row">
+            <div class="sm:w-44 shrink-0 p-4 bg-slate-50 border-b sm:border-b-0 sm:border-r border-slate-200">
+              <div class="h-32 rounded-lg bg-white border border-slate-200 p-2.5 flex gap-2">
+                <div class="flex-1 flex flex-col justify-center"><div class="h-2 w-8 rounded bg-blue-100 mb-1.5"></div><div class="h-2.5 w-full rounded bg-slate-800 mb-1"></div><div class="h-2.5 w-2/3 rounded bg-blue-600 mb-2"></div><div class="h-1.5 w-3/4 rounded bg-slate-200 mb-2"></div><div class="h-3 w-12 rounded bg-blue-600"></div></div>
+                <div class="flex-1 rounded-md bg-blue-50 border border-blue-100 p-1.5"><div class="h-2 w-8 rounded bg-blue-200 mb-1"></div><div class="h-3 w-10 rounded bg-blue-600 mb-1"></div><div class="flex items-end gap-1 h-8"><span class="flex-1 bg-blue-400 rounded-t" style="height:40%"></span><span class="flex-1 bg-blue-500 rounded-t" style="height:70%"></span><span class="flex-1 bg-blue-300 rounded-t" style="height:55%"></span><span class="flex-1 bg-blue-600 rounded-t" style="height:90%"></span></div></div>
+              </div>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[11px] font-extrabold">Type2</span><span class="text-[11px] font-bold text-slate-400">분할형</span></div>
+              <h3 class="mt-1.5 text-base font-extrabold text-slate-900">좌우 분할 히어로</h3>
+              <p class="mt-1 text-xs text-slate-500 leading-relaxed">좌측 카피 / 우측 제품·대시보드 이미지. 기능은 2×2 그리드, 문의는 색 패널과 나란히 배치.</p>
+              <a href="type2.html" class="mt-auto pt-3 text-sm font-bold text-blue-700 hover:underline">레이아웃 보기 →</a>
+            </div>
+          </article>
+
+          <!-- Type3 -->
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col sm:flex-row">
+            <div class="sm:w-44 shrink-0 p-4 bg-slate-50 border-b sm:border-b-0 sm:border-r border-slate-200">
+              <div class="h-32 rounded-lg bg-slate-950 p-2.5 flex flex-col justify-between">
+                <div class="h-2 w-8 rounded bg-slate-700"></div>
+                <div><div class="h-2.5 w-4/5 rounded bg-white mb-1"></div><div class="h-2.5 w-1/2 rounded bg-sky-400 mb-2"></div><div class="h-3 w-12 rounded bg-sky-400"></div></div>
+                <div class="grid grid-cols-4 gap-1"><span class="h-1.5 rounded bg-slate-700"></span><span class="h-1.5 rounded bg-slate-700"></span><span class="h-1.5 rounded bg-slate-700"></span><span class="h-1.5 rounded bg-slate-700"></span></div>
+              </div>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[11px] font-extrabold">Type3</span><span class="text-[11px] font-bold text-slate-400">다크 히어로</span></div>
+              <h3 class="mt-1.5 text-base font-extrabold text-slate-900">풀스크린 다크 히어로 + 지그재그 스펙</h3>
+              <p class="mt-1 text-xs text-slate-500 leading-relaxed">첫 화면 전체를 채우는 다크 히어로 뒤로 좌우가 교차하는 스펙 소개와 사양 표가 이어지는 구조.</p>
+              <a href="type3.html" class="mt-auto pt-3 text-sm font-bold text-blue-700 hover:underline">레이아웃 보기 →</a>
+            </div>
+          </article>
+
+          <!-- Type4 -->
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col sm:flex-row">
+            <div class="sm:w-44 shrink-0 p-4 bg-slate-50 border-b sm:border-b-0 sm:border-r border-slate-200">
+              <div class="h-32 rounded-lg bg-white border border-slate-200 p-2 grid grid-cols-4 grid-rows-4 gap-1">
+                <div class="col-span-3 row-span-2 rounded bg-blue-50 border border-blue-100"></div>
+                <div class="col-span-1 row-span-1 rounded bg-blue-600"></div>
+                <div class="col-span-1 row-span-1 rounded bg-slate-200"></div>
+                <div class="col-span-2 row-span-1 rounded bg-slate-100 border border-slate-200"></div>
+                <div class="col-span-1 row-span-1 rounded bg-slate-100 border border-slate-200"></div>
+                <div class="col-span-1 row-span-1 rounded bg-slate-100 border border-slate-200"></div>
+                <div class="col-span-4 row-span-1 rounded bg-slate-100 border border-slate-200"></div>
+              </div>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[11px] font-extrabold">Type4</span><span class="text-[11px] font-bold text-slate-400">모자이크</span></div>
+              <h3 class="mt-1.5 text-base font-extrabold text-slate-900">벤토 그리드 대시보드형</h3>
+              <p class="mt-1 text-xs text-slate-500 leading-relaxed">크기가 다른 카드들이 모자이크처럼 채워지는 구조. 지표·기능·후기를 한 화면에 밀도 있게 보여줍니다.</p>
+              <a href="type4.html" class="mt-auto pt-3 text-sm font-bold text-blue-700 hover:underline">레이아웃 보기 →</a>
+            </div>
+          </article>
+
+          <!-- Type5 -->
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col sm:flex-row">
+            <div class="sm:w-44 shrink-0 p-4 bg-slate-50 border-b sm:border-b-0 sm:border-r border-slate-200">
+              <div class="h-32 rounded-lg bg-white border border-slate-200 flex overflow-hidden">
+                <div class="w-1/3 bg-slate-100 border-r border-slate-200 p-1.5"><div class="h-2 w-6 rounded bg-blue-600 mb-2"></div><div class="h-1 w-full rounded bg-slate-300 mb-1"></div><div class="h-1 w-4/5 rounded bg-slate-300 mb-1"></div><div class="h-1 w-full rounded bg-slate-300 mb-1"></div><div class="h-1 w-2/3 rounded bg-slate-300"></div></div>
+                <div class="flex-1 p-2"><div class="h-2 w-2/3 rounded bg-slate-800 mb-1.5"></div><div class="h-1 w-full rounded bg-slate-200 mb-1"></div><div class="h-1 w-full rounded bg-slate-200 mb-1"></div><div class="h-1 w-3/4 rounded bg-slate-200 mb-2"></div><div class="border border-slate-200 rounded h-8"></div></div>
+              </div>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[11px] font-extrabold">Type5</span><span class="text-[11px] font-bold text-slate-400">사이드바</span></div>
+              <h3 class="mt-1.5 text-base font-extrabold text-slate-900">좌측 고정 사이드바 + 문서/카탈로그형</h3>
+              <p class="mt-1 text-xs text-slate-500 leading-relaxed">좌측 메뉴가 화면에 고정되고, 본문은 목차가 있는 문서·카탈로그(표 중심)로 읽히는 구조.</p>
+              <a href="type5.html" class="mt-auto pt-3 text-sm font-bold text-blue-700 hover:underline">레이아웃 보기 →</a>
+            </div>
+          </article>
+
+          <!-- Type6 -->
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col sm:flex-row">
+            <div class="sm:w-44 shrink-0 p-4 bg-slate-50 border-b sm:border-b-0 sm:border-r border-slate-200">
+              <div class="h-32 rounded-lg bg-white border border-slate-200 p-2.5">
+                <div class="h-1 w-full bg-slate-200 mb-1.5"></div>
+                <div class="h-3 w-3/4 rounded bg-slate-800 mb-2"></div>
+                <div class="flex gap-2">
+                  <div class="flex-[2]"><div class="h-1.5 w-full rounded bg-slate-200 mb-1"></div><div class="h-1.5 w-11/12 rounded bg-slate-200 mb-1"></div><div class="h-1.5 w-full rounded bg-slate-200 mb-1"></div><div class="h-1.5 w-2/3 rounded bg-blue-300"></div></div>
+                  <div class="flex-1 bg-slate-100 rounded p-1"><div class="h-1.5 w-full rounded bg-slate-300 mb-1"></div><div class="h-1.5 w-3/4 rounded bg-slate-300"></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[11px] font-extrabold">Type6</span><span class="text-[11px] font-bold text-slate-400">에디토리얼</span></div>
+              <h3 class="mt-1.5 text-base font-extrabold text-slate-900">매거진·에디토리얼 2단 비대칭형</h3>
+              <p class="mt-1 text-xs text-slate-500 leading-relaxed">저널 마스트헤드와 본문 8컬럼 + 사이드바 4컬럼의 비대칭 신문·잡지형 레이아웃.</p>
+              <a href="type6.html" class="mt-auto pt-3 text-sm font-bold text-blue-700 hover:underline">레이아웃 보기 →</a>
+            </div>
+          </article>
+
+          <!-- Type7 -->
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col sm:flex-row">
+            <div class="sm:w-44 shrink-0 p-4 bg-slate-50 border-b sm:border-b-0 sm:border-r border-slate-200">
+              <div class="h-32 rounded-lg bg-white border border-slate-200 p-2.5 flex flex-col justify-between">
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-blue-600 shrink-0"></span><div class="flex-1"><div class="h-1.5 w-1/2 rounded bg-slate-800 mb-1"></div><div class="h-1 w-full rounded bg-slate-200"></div></div></div>
+                <div class="flex items-center gap-2 pl-3 border-l border-slate-200 ml-1.5"><span class="w-3 h-3 rounded-full bg-blue-600 shrink-0 -ml-[19px]"></span><div class="flex-1"><div class="h-1.5 w-2/3 rounded bg-slate-800 mb-1"></div><div class="h-1 w-full rounded bg-slate-200"></div></div></div>
+                <div class="flex items-center gap-2 pl-3 border-l border-slate-200 ml-1.5"><span class="w-3 h-3 rounded-full bg-blue-600 shrink-0 -ml-[19px]"></span><div class="flex-1"><div class="h-1.5 w-1/2 rounded bg-slate-800 mb-1"></div><div class="h-1 w-3/4 rounded bg-slate-200"></div></div></div>
+                <div class="flex items-center gap-2 pl-3 border-l border-slate-200 ml-1.5"><span class="w-3 h-3 rounded-full bg-slate-300 shrink-0 -ml-[19px]"></span><div class="flex-1"><div class="h-1.5 w-1/2 rounded bg-slate-300"></div></div></div>
+              </div>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[11px] font-extrabold">Type7</span><span class="text-[11px] font-bold text-slate-400">타임라인</span></div>
+              <h3 class="mt-1.5 text-base font-extrabold text-slate-900">단계별 세로 타임라인형</h3>
+              <p class="mt-1 text-xs text-slate-500 leading-relaxed">도입·시공·상담 절차를 세로 타임라인과 산출물 칩으로 차근차근 보여주는 절차 중심 구조.</p>
+              <a href="type7.html" class="mt-auto pt-3 text-sm font-bold text-blue-700 hover:underline">레이아웃 보기 →</a>
+            </div>
+          </article>
+
+          <!-- Type8 -->
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col sm:flex-row">
+            <div class="sm:w-44 shrink-0 p-4 bg-slate-50 border-b sm:border-b-0 sm:border-r border-slate-200">
+              <div class="h-32 rounded-lg bg-white border border-slate-200 p-2.5 flex flex-col">
+                <div class="grid grid-cols-2 gap-1.5 mb-2"><div class="rounded bg-blue-50 border border-blue-100 p-1.5"><div class="h-3 w-10 rounded bg-blue-600"></div></div><div class="rounded bg-blue-50 border border-blue-100 p-1.5"><div class="h-3 w-10 rounded bg-blue-600"></div></div><div class="rounded bg-blue-50 border border-blue-100 p-1.5"><div class="h-3 w-8 rounded bg-blue-600"></div></div><div class="rounded bg-blue-50 border border-blue-100 p-1.5"><div class="h-3 w-8 rounded bg-blue-600"></div></div></div>
+                <div class="grid grid-cols-4 gap-1 flex-1"><span class="rounded bg-slate-100 border border-slate-200"></span><span class="rounded bg-slate-100 border border-slate-200"></span><span class="rounded bg-slate-100 border border-slate-200"></span><span class="rounded bg-slate-100 border border-slate-200"></span><span class="rounded bg-slate-100 border border-slate-200"></span><span class="rounded bg-slate-100 border border-slate-200"></span><span class="rounded bg-slate-100 border border-slate-200"></span><span class="rounded bg-slate-100 border border-slate-200"></span></div>
+              </div>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[11px] font-extrabold">Type8</span><span class="text-[11px] font-bold text-slate-400">수치 강조</span></div>
+              <h3 class="mt-1.5 text-base font-extrabold text-slate-900">KPI 대형 강조 + 고객사 로고월형</h3>
+              <p class="mt-1 text-xs text-slate-500 leading-relaxed">큰 숫자 4개와 고객사 로고월로 신뢰를 먼저 보여주고, 후기와 지표로 받쳐 주는 구조.</p>
+              <a href="type8.html" class="mt-auto pt-3 text-sm font-bold text-blue-700 hover:underline">레이아웃 보기 →</a>
+            </div>
+          </article>
+
+          <!-- Type9 -->
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col sm:flex-row">
+            <div class="sm:w-44 shrink-0 p-4 bg-slate-50 border-b sm:border-b-0 sm:border-r border-slate-200">
+              <div class="h-32 rounded-lg bg-white border border-slate-200 p-2.5">
+                <div class="h-2 w-1/2 rounded bg-slate-800 mx-auto mb-2"></div>
+                <div class="grid grid-cols-3 gap-1.5 h-20">
+                  <div class="rounded border border-slate-200 bg-slate-50"></div>
+                  <div class="rounded bg-blue-600"></div>
+                  <div class="rounded border border-slate-200 bg-slate-50"></div>
+                </div>
+              </div>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[11px] font-extrabold">Type9</span><span class="text-[11px] font-bold text-slate-400">가격표</span></div>
+              <h3 class="mt-1.5 text-base font-extrabold text-slate-900">가격표·비교표 중심 SaaS·견적형</h3>
+              <p class="mt-1 text-xs text-slate-500 leading-relaxed">3단 요금제 카드와 기능 비교표가 중심. 요금제 버튼을 누르면 견적 폼에 자동 선택됩니다.</p>
+              <a href="type9.html" class="mt-auto pt-3 text-sm font-bold text-blue-700 hover:underline">레이아웃 보기 →</a>
+            </div>
+          </article>
+
+          <!-- Type10 -->
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col sm:flex-row">
+            <div class="sm:w-44 shrink-0 p-4 bg-slate-50 border-b sm:border-b-0 sm:border-r border-slate-200">
+              <div class="h-32 rounded-lg bg-white border border-slate-200 flex overflow-hidden">
+                <div class="w-2/5 bg-blue-600 p-2 flex flex-col justify-between"><div class="w-4 h-4 rounded bg-white/20"></div><div><div class="h-1.5 w-8 rounded bg-white/80 mb-1"></div><div class="h-1.5 w-10 rounded bg-white/40"></div></div></div>
+                <div class="flex-1 p-2 space-y-1.5"><div class="h-2 w-2/3 rounded bg-slate-800"></div><div class="h-1.5 w-full rounded bg-slate-200"></div><div class="h-1.5 w-full rounded bg-slate-200"></div><div class="h-1.5 w-3/4 rounded bg-slate-200"></div><div class="h-3 w-12 rounded bg-blue-600 mt-2"></div></div>
+              </div>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[11px] font-extrabold">Type10</span><span class="text-[11px] font-bold text-slate-400">초간결</span></div>
+              <h3 class="mt-1.5 text-base font-extrabold text-slate-900">원페이지 초간결 명함·즉시 문의형</h3>
+              <p class="mt-1 text-xs text-slate-500 leading-relaxed">명함 같은 소개 카드 옆에 문의 폼을 바로 배치한, 한 화면에 들어오는 최소 구성.</p>
+              <a href="type10.html" class="mt-auto pt-3 text-sm font-bold text-blue-700 hover:underline">레이아웃 보기 →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 공통 안내 -->
+    <section id="notice" class="px-4 py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto">
+        <div class="bg-slate-900 text-slate-200 rounded-2xl p-5 sm:p-6">
+          <div class="flex items-end justify-between gap-3 mb-4">
+            <div>
+              <span class="mono text-blue-400 font-bold text-xs tracking-wider">03</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">공통 안내 · 비교 방법</h2>
+            </div>
+            <a href="#colors" class="text-xs font-bold text-blue-300 hover:text-white">색상 데모로 ↑</a>
+          </div>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-[13px] leading-relaxed text-slate-300">
+            <li>· 20종 모두 <b class="text-white">noindex, nofollow</b> — 내부 검토·고객 시연용이라 검색에 노출되지 않습니다.</li>
+            <li>· 샘플 기업 <b class="text-white">한결테크놀로지</b>와 모든 수치는 가상 예시입니다.</li>
+            <li>· 색상 데모: <b class="text-white">같은 구조(한결테크놀로지)</b>에 팔레트만 바꿔 색의 차이를 먼저 봅니다. (쿨톤 4 + 웜톤 6)</li>
+            <li>· 레이아웃 타입: <b class="text-white">같은 팔레트(블루)</b>로 골격 차이를 먼저 봅니다.</li>
+            <li>· 모든 페이지의 문의 폼은 <b class="text-white">화면 시연용</b>이며, 실제 전송 없이 접수 성공 화면까지 동작합니다.</li>
+            <li>· 각 데모 상단 바에서 <b class="text-white">Color1~10 · Type1~10</b>으로 바로 이동할 수 있습니다.</li>
+            <li>· 실제 제작 시 상호·로고·사진·실적·연락처를 고객사 정보로 교체합니다.</li>
+            <li>· 폼은 실제 고객사 페이지에서 Web3Forms·이메일·알림톡으로 연결됩니다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-8 px-4 bg-slate-950 text-slate-500 text-xs border-t border-slate-800">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-300">모두에이전트 (ModooAgent)</span>
+        <span>|</span>
+        <span>내부 고객용 Demo 쇼룸 · 검색 비노출</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="../" class="hover:underline text-slate-400">홈으로 돌아가기</a>
+        <span>·</span>
+        <span>© 2026 ModooAgent. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 내부 고객용 색상 데모 3 — 검색엔진·AI 색인 금지 -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Color3 에메랄드 시안 | 한결테크놀로지 (색상 데모)</title>
+  <meta name="description" content="모두에이전트 고객용 색상 데모 Color3 — 에메랄드 시안 팔레트를 실제 웹사이트 전체(헤더·히어로·카드·버튼·푸터)에 적용한 가상 기업 랜딩 샘플.">
+
+  <link rel="icon" href="../favicon.ico" sizes="32x32 48x48">
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    :root {
+      --primary: #0D9488;
+      --primary-dark: #115E59;
+      --primary-soft: #ECFEFB;
+      --accent: #22D3EE;
+      --bg: #FFFFFF;
+      --surface2: #F2FBFA;
+      --card: #FFFFFF;
+      --border: #CDEDEA;
+      --text: #0B2423;
+      --muted: #3F5F5C;
+      --muted2: #7FA3A0;
+      --footer-bg: #042F2E;
+      --footer-text: #A7D9D4;
+      --header-bg: rgba(255,255,255,.92);
+      --hero-from: #D9F7F3;
+      --hero-to: #FFFFFF;
+      --on-primary: #FFFFFF;
+      --chip-bg: #CCFBF1;
+      --chip-text: #115E59;
+      --highlight: #0D9488;
+      --input-bg: #FFFFFF;
+    }
+    body { font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; background: var(--bg); color: var(--text); }
+    html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 76px; }
+    .site-header { background: var(--header-bg); backdrop-filter: blur(10px); border-color: var(--border); }
+    .logo-mark { background: var(--primary); color: var(--on-primary); }
+    .btn-primary { background: var(--primary); color: var(--on-primary); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+    .hero { background: linear-gradient(180deg, var(--hero-from) 0%, var(--hero-to) 72%); border-color: var(--border); }
+    .chip { background: var(--chip-bg); color: var(--chip-text); }
+    .section-soft { background: var(--surface2); }
+    .card { background: var(--card); border: 1px solid var(--border); }
+    .muted { color: var(--muted); }
+    .muted2 { color: var(--muted2); }
+    .hl { color: var(--highlight); }
+    .site-footer { background: var(--footer-bg); color: var(--footer-text); }
+    .field { background: var(--input-bg); border: 1px solid var(--border); color: var(--text); }
+    .field::placeholder { color: var(--muted2); }
+    .field:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    details > summary { list-style: none; cursor: pointer; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .chev { transform: rotate(180deg); }
+    .chev { transition: transform .15s ease; }
+    .bar { background: var(--primary); opacity: .85; }
+    .bar-alt { background: var(--border); }
+  </style>
+</head>
+<body>
+
+  <!-- 데모 공통 이동 바 -->
+<div class="bg-slate-950 text-slate-400 text-[11px] border-b border-slate-800">
+  <div class="max-w-7xl mx-auto px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto whitespace-nowrap">
+    <a href="index.html" class="shrink-0 px-2.5 py-1 rounded-md bg-white text-slate-900 font-extrabold">← 쇼룸 목록</a>
+    <span class="shrink-0 ml-2 font-extrabold text-slate-500">Color</span>
+    <a href="color1.html" class="shrink-0 px-2 py-0.5 rounded text-slate-300 hover:bg-slate-700 hover:text-white">Color1</a><a href="color2.html" class="shrink-0 px-2 py-0.5 rounded text-slate-300 hover:bg-slate-700 hover:text-white">Color2</a><a href="color3.html" class="shrink-0 px-2 py-0.5 rounded bg-sky-400 text-slate-950 font-extrabold">Color3</a><a href="color4.html" class="shrink-0 px-2 py-0.5 rounded text-slate-300 hover:bg-slate-700 hover:text-white">Color4</a><a href="color5.html" class="shrink-0 px-2 py-0.5 rounded text-slate-300 hover:bg-slate-700 hover:text-white">Color5</a><a href="color6.html" class="shrink-0 px-2 py-0.5 rounded text-slate-300 hover:bg-slate-700 hover:text-white">Color6</a><a href="color7.html" class="shrink-0 px-2 py-0.5 rounded text-slate-300 hover:bg-slate-700 hover:text-white">Color7</a><a href="color8.html" class="shrink-0 px-2 py-0.5 rounded text-slate-300 hover:bg-slate-700 hover:text-white">Color8</a><a href="color9.html" class="shrink-0 px-2 py-0.5 rounded text-slate-300 hover:bg-slate-700 hover:text-white">Color9</a><a href="color10.html" class="shrink-0 px-2 py-0.5 rounded text-slate-300 hover:bg-slate-700 hover:text-white">Color10</a>
+    <span class="shrink-0 ml-2 font-extrabold text-slate-500">Type</span>
+    <a href="type1.html" class="shrink-0 px-2 py-0.5 rounded text-slate-300 hover:bg-slate-700 hover:text-white">Type1</a><a href="type2.html" class="shrink-0 px-2 py-0.5 rounded text-slate-300 hover:bg-slate-700 hover:text-white">Type2</a><a href="type3.html" class="shrink-0 px-2 py-0.5 rounded text-slate-300 hover:bg-slate-700 hover:text-white">Type3</a><a href="type4.html" class="shrink-0 px-2 py-0.5 rounded text-slate-300 hover:bg-slate-700 hover:text-white">Type4</a><a href="type5.html" class="shrink-0 px-2 py-0.5 rounded text-slate-300 hover:bg-slate-700 hover:text-white">Type5</a><a href="type6.html" class="shrink-0 px-2 py-0.5 rounded text-slate-300 hover:bg-slate-700 hover:text-white">Type6</a><a href="type7.html" class="shrink-0 px-2 py-0.5 rounded text-slate-300 hover:bg-slate-700 hover:text-white">Type7</a><a href="type8.html" class="shrink-0 px-2 py-0.5 rounded text-slate-300 hover:bg-slate-700 hover:text-white">Type8</a><a href="type9.html" class="shrink-0 px-2 py-0.5 rounded text-slate-300 hover:bg-slate-700 hover:text-white">Type9</a><a href="type10.html" class="shrink-0 px-2 py-0.5 rounded text-slate-300 hover:bg-slate-700 hover:text-white">Type10</a>
+  </div>
+</div>
+
+
+  <!-- 색상 팔레트 정보 스트립 -->
+  <div class="border-b text-xs" style="background:var(--primary-soft); border-color:var(--border); color:var(--text)">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center gap-x-4 gap-y-2">
+      <span class="px-2.5 py-1 rounded-lg font-extrabold" style="background:var(--primary); color:var(--on-primary)">Color3 · 에메랄드 시안</span>
+      <span class="px-2 py-0.5 rounded-md font-bold" style="background:var(--chip-bg); color:var(--chip-text)">쿨톤</span>
+      <span class="inline-flex items-center gap-1.5"><i class="w-3.5 h-3.5 rounded-sm inline-block" style="background:var(--primary)"></i>Primary <b class="font-mono">#0D9488</b></span>
+      <span class="inline-flex items-center gap-1.5"><i class="w-3.5 h-3.5 rounded-sm inline-block" style="background:var(--primary-dark)"></i>Dark <b class="font-mono">#115E59</b></span>
+      <span class="inline-flex items-center gap-1.5"><i class="w-3.5 h-3.5 rounded-sm inline-block border" style="background:var(--primary-soft); border-color:var(--border)"></i>Soft <b class="font-mono">#ECFEFB</b></span>
+      <span class="inline-flex items-center gap-1.5"><i class="w-3.5 h-3.5 rounded-sm inline-block" style="background:var(--accent)"></i>Accent <b class="font-mono">#22D3EE</b></span>
+      <span class="opacity-70">청결·스마트·테크놀로지 — 이 팔레트를 헤더·히어로·카드·버튼·푸터 전체에 적용한 예시입니다.</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header sticky top-0 z-40 border-b">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2 min-w-0">
+        <span class="logo-mark w-9 h-9 rounded-lg flex items-center justify-center font-black text-base shrink-0">H</span>
+        <span class="font-extrabold text-base sm:text-lg tracking-tight truncate">한결테크놀로지 <span class="hidden sm:inline text-xs font-bold hl">HANGYEOL TECH</span></span>
+      </a>
+      <nav class="hidden md:flex gap-6 text-sm font-semibold muted">
+        <a href="#features" class="hover:opacity-70 transition">특징</a>
+        <a href="#solutions" class="hover:opacity-70 transition">솔루션</a>
+        <a href="#cases" class="hover:opacity-70 transition">적용 사례</a>
+        <a href="#faq" class="hover:opacity-70 transition">FAQ</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="mBtn" type="button" class="md:hidden px-2.5 py-2 rounded-lg card" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mMenu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <a href="#contact" class="btn-primary px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold rounded-lg shadow-sm transition whitespace-nowrap">도입 문의</a>
+      </div>
+    </div>
+    <div id="mMenu" class="hidden md:hidden border-t px-4 py-3" style="border-color:var(--border)">
+      <nav class="flex flex-col text-sm font-semibold">
+        <a href="#features" class="py-2 border-b" style="border-color:var(--border)">특징</a>
+        <a href="#solutions" class="py-2 border-b" style="border-color:var(--border)">솔루션</a>
+        <a href="#cases" class="py-2 border-b" style="border-color:var(--border)">적용 사례</a>
+        <a href="#faq" class="py-2 border-b" style="border-color:var(--border)">FAQ</a>
+        <a href="#contact" class="py-2 font-bold hl">도입 문의 →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero px-4 py-12 md:py-20 border-b">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+        <div>
+          <div class="chip inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-5">
+            <span class="w-2 h-2 rounded-full" style="background:var(--primary)"></span>
+            스마트팩토리 · AI 자동화 솔루션
+          </div>
+          <h1 class="text-3xl md:text-5xl font-black tracking-tight leading-[1.35]" style="word-break:keep-all">
+            공장의 데이터를,<br><span class="hl">매일 쓰는 인사이트로</span>
+          </h1>
+          <p class="mt-5 text-base md:text-lg muted leading-[1.9]" style="word-break:keep-all">
+            설비·품질·생산 데이터를 한곳에 모아 실시간으로 보여주고, 이상 징후는 AI가 먼저 알려드립니다.
+            기존 설비를 교체하지 않아도 <strong style="color:var(--text)">4주 안에 현장에 붙입니다.</strong>
+          </p>
+          <div class="mt-7 flex flex-col sm:flex-row gap-3">
+            <a href="#contact" class="btn-primary px-6 py-3.5 font-bold rounded-xl shadow-md transition text-center">도입 상담 신청</a>
+            <a href="#solutions" class="btn-ghost px-6 py-3.5 font-bold rounded-xl transition text-center">솔루션 보기</a>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-x-5 gap-y-1.5 text-xs muted">
+            <span>✓ 기존 PLC·MES 연동</span>
+            <span>✓ 4주 파일럿</span>
+            <span>✓ 월 구독 · 계약 자유</span>
+          </div>
+        </div>
+
+        <!-- 대시보드 목업 -->
+        <div class="card rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <p class="text-xs font-bold muted tracking-wide">실시간 공장 현황 · 3번 라인</p>
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold" style="background:var(--chip-bg); color:var(--chip-text)">LIVE</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5 mb-4">
+            <div class="rounded-xl p-3" style="background:var(--surface2)">
+              <p class="text-[10px] muted2 font-bold">가동률</p>
+              <p class="mt-1 text-xl font-black hl">98.2%</p>
+            </div>
+            <div class="rounded-xl p-3" style="background:var(--surface2)">
+              <p class="text-[10px] muted2 font-bold">시간당 생산</p>
+              <p class="mt-1 text-xl font-black">412<span class="text-xs font-bold muted">ea</span></p>
+            </div>
+            <div class="rounded-xl p-3" style="background:var(--surface2)">
+              <p class="text-[10px] muted2 font-bold">이상 알림</p>
+              <p class="mt-1 text-xl font-black hl">2<span class="text-xs font-bold muted">건</span></p>
+            </div>
+          </div>
+          <div class="rounded-xl p-4" style="background:var(--surface2)">
+            <div class="flex items-center justify-between mb-3">
+              <p class="text-[11px] font-bold muted">시간대별 생산량</p>
+              <p class="text-[10px] muted2">08시 ~ 16시</p>
+            </div>
+            <div class="h-24 flex items-end gap-2">
+              <div class="bar w-full rounded-t-md" style="height:45%"></div>
+              <div class="bar w-full rounded-t-md" style="height:62%"></div>
+              <div class="bar-alt w-full rounded-t-md" style="height:55%"></div>
+              <div class="bar w-full rounded-t-md" style="height:78%"></div>
+              <div class="bar w-full rounded-t-md" style="height:70%"></div>
+              <div class="bar-alt w-full rounded-t-md" style="height:60%"></div>
+              <div class="bar w-full rounded-t-md" style="height:88%"></div>
+              <div class="bar w-full rounded-t-md" style="height:82%"></div>
+            </div>
+          </div>
+          <div class="mt-4 rounded-xl px-4 py-3 text-xs flex items-center gap-2" style="background:var(--primary-soft)">
+            <span class="w-2 h-2 rounded-full shrink-0" style="background:var(--primary)"></span>
+            <span><strong>AI 예측</strong> · 3번 라인 진동 패턴 이상 — 14시 전 점검 권장</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI -->
+    <section class="px-4 py-8 border-b" style="border-color:var(--border)">
+      <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+        <div class="p-3">
+          <p class="text-2xl md:text-3xl font-black hl">98.2%</p>
+          <p class="mt-1 text-xs sm:text-sm font-semibold muted">평균 설비 가동률 (예시)</p>
+        </div>
+        <div class="p-3">
+          <p class="text-2xl md:text-3xl font-black hl">31%</p>
+          <p class="mt-1 text-xs sm:text-sm font-semibold muted">불량률 감소 (예시)</p>
+        </div>
+        <div class="p-3">
+          <p class="text-2xl md:text-3xl font-black hl">42개</p>
+          <p class="mt-1 text-xs sm:text-sm font-semibold muted">도입 공장 (예시)</p>
+        </div>
+        <div class="p-3">
+          <p class="text-2xl md:text-3xl font-black hl">4주</p>
+          <p class="mt-1 text-xs sm:text-sm font-semibold muted">파일럿 구축 기간</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 특징 -->
+    <section id="features" class="px-4 py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold hl tracking-wider">FEATURES</span>
+          <h2 class="mt-1 text-2xl md:text-3xl font-extrabold tracking-tight">현장에서 매일 쓰는 3가지</h2>
+          <p class="mt-3 text-sm sm:text-base muted">복잡한 기능보다, 매일 보게 되는 것부터 만듭니다.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5">
+          <article class="card rounded-2xl p-5">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style="background:var(--primary-soft)">📡</div>
+            <h3 class="mt-3 text-lg font-extrabold">실시간 설비 모니터링</h3>
+            <p class="mt-2 text-sm muted leading-relaxed">PLC·센서 데이터를 5초 단위로 수집해 라인별 가동·정지·알람을 한 화면에 보여줍니다.</p>
+          </article>
+          <article class="card rounded-2xl p-5">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style="background:var(--primary-soft)">🧠</div>
+            <h3 class="mt-3 text-lg font-extrabold">AI 품질·고장 예측</h3>
+            <p class="mt-2 text-sm muted leading-relaxed">공정 데이터와 검사 결과를 학습해 불량·고장 발생 전에 경고하고 원인 후보를 제시합니다.</p>
+          </article>
+          <article class="card rounded-2xl p-5">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style="background:var(--primary-soft)">📝</div>
+            <h3 class="mt-3 text-lg font-extrabold">보고서 자동 생성</h3>
+            <p class="mt-2 text-sm muted leading-relaxed">일일·주간 생산 보고서를 자동으로 만들어 담당자 이메일과 메신저로 보내드립니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 솔루션 -->
+    <section id="solutions" class="section-soft px-4 py-16 sm:py-20 border-y" style="border-color:var(--border)">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-10">
+          <span class="text-xs font-bold hl tracking-wider">SOLUTIONS</span>
+          <h2 class="mt-1 text-2xl md:text-3xl font-extrabold tracking-tight">데이터 수집부터 자동 보고까지 한 번에</h2>
+          <p class="mt-3 text-sm sm:text-base muted">설비 교체 없이 기존 자산 위에 얹는 방식입니다.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5">
+          <article class="card rounded-2xl p-5">
+            <p class="text-xs font-black hl">01</p>
+            <h3 class="mt-1.5 text-base font-extrabold">설비 데이터 수집·모니터링</h3>
+            <p class="mt-2 text-sm muted leading-relaxed">기존 PLC·센서·MES와 표준 프로토콜(OPC-UA, Modbus, MQTT)로 연결합니다. 설비 교체 없이 2주 안에 데이터 수집을 시작합니다.</p>
+          </article>
+          <article class="card rounded-2xl p-5">
+            <p class="text-xs font-black hl">02</p>
+            <h3 class="mt-1.5 text-base font-extrabold">AI 품질·설비 예측</h3>
+            <p class="mt-2 text-sm muted leading-relaxed">진동·온도·전류 패턴으로 고장과 불량을 조기에 감지하고, 원인 후보와 점검 우선순위를 알려드립니다.</p>
+          </article>
+          <article class="card rounded-2xl p-5">
+            <p class="text-xs font-black hl">03</p>
+            <h3 class="mt-1.5 text-base font-extrabold">생산 계획·보고 자동화</h3>
+            <p class="mt-2 text-sm muted leading-relaxed">수주·재고·설비 능력을 반영한 생산 일정 초안과 일일 생산 보고서를 자동으로 생성합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 적용 사례 -->
+    <section id="cases" class="px-4 py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-8">
+          <span class="text-xs font-bold hl tracking-wider">CASES</span>
+          <h2 class="mt-1 text-2xl md:text-3xl font-extrabold tracking-tight">도입 사례 (가상 예시)</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-5">
+          <article class="card rounded-2xl p-5 sm:p-6">
+            <p class="text-xs font-bold muted">부산 A정밀 · 3개 라인 모니터링</p>
+            <p class="mt-2 text-lg font-extrabold leading-snug" style="word-break:keep-all">"불량률 31% 감소, 월 보고 업무 12시간 절감"</p>
+            <p class="mt-2 text-sm muted leading-relaxed">처음엔 라인 1개로 4주 파일럿을 시작해, 3개월 뒤 3개 라인으로 확장했습니다.</p>
+          </article>
+          <article class="card rounded-2xl p-5 sm:p-6">
+            <p class="text-xs font-bold muted">경남 B스틸 · 고장 예측</p>
+            <p class="mt-2 text-lg font-extrabold leading-snug" style="word-break:keep-all">"비계획 정지 18% 감소"</p>
+            <p class="mt-2 text-sm muted leading-relaxed">진동·온도 데이터를 분석해 점검 주기를 바꾸고, 연간 유지보수 비용을 줄였습니다.</p>
+          </article>
+        </div>
+        <div class="mt-5 rounded-2xl p-5 sm:p-6" style="background:var(--primary-soft)">
+          <p class="text-sm sm:text-base font-semibold leading-relaxed" style="word-break:keep-all">"현장에서 매일 쓰는 대시보드가 됐습니다. 보고서 만들던 시간이 사라졌어요." — A정밀 생산팀장 (예시)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 진행 절차 -->
+    <section class="px-4 py-14 section-soft border-y" style="border-color:var(--border)">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-xl md:text-2xl font-extrabold tracking-tight text-center mb-8">4주 파일럿 진행 절차</h2>
+        <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <li class="card rounded-2xl p-5"><span class="text-xs font-black hl">STEP 01</span><h3 class="mt-1 text-base font-bold">무료 현장 진단</h3><p class="mt-1.5 text-sm muted leading-relaxed">설비·데이터 현황을 보고 수집 범위를 정합니다.</p></li>
+          <li class="card rounded-2xl p-5"><span class="text-xs font-black hl">STEP 02</span><h3 class="mt-1 text-base font-bold">파일럿 설계</h3><p class="mt-1.5 text-sm muted leading-relaxed">라인 1개와 볼 지표를 정해 목표를 맞춥니다.</p></li>
+          <li class="card rounded-2xl p-5"><span class="text-xs font-black hl">STEP 03</span><h3 class="mt-1 text-base font-bold">설치·연동 (2주)</h3><p class="mt-1.5 text-sm muted leading-relaxed">게이트웨이 설치와 대시보드 구성을 진행합니다.</p></li>
+          <li class="card rounded-2xl p-5"><span class="text-xs font-black hl">STEP 04</span><h3 class="mt-1 text-base font-bold">운영·교육 (2주)</h3><p class="mt-1.5 text-sm muted leading-relaxed">현장 교육 후 효과를 확인하고 확장을 협의합니다.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="px-4 py-16 sm:py-20">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-8">
+          <span class="text-xs font-bold hl tracking-wider">FAQ</span>
+          <h2 class="mt-1 text-2xl md:text-3xl font-extrabold tracking-tight">자주 묻는 질문</h2>
+        </div>
+        <div class="space-y-3">
+          <details class="card rounded-xl px-5">
+            <summary class="flex items-center justify-between gap-4 py-4 text-left">
+              <span class="text-sm sm:text-base font-bold">기존 설비를 교체해야 하나요?</span>
+              <svg class="chev shrink-0 hl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <p class="pb-4 text-sm muted leading-[1.8]">아니요. 기존 PLC·센서·MES에서 데이터를 읽어 연결합니다. 표준 프로토콜(OPC-UA, Modbus, MQTT)을 지원하지 않는 설비도 게이트웨이로 연결할 수 있습니다.</p>
+          </details>
+          <details class="card rounded-xl px-5">
+            <summary class="flex items-center justify-between gap-4 py-4 text-left">
+              <span class="text-sm sm:text-base font-bold">구축 기간은 얼마나 걸리나요?</span>
+              <svg class="chev shrink-0 hl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <p class="pb-4 text-sm muted leading-[1.8]">현장 진단 후 4주 안에 파일럿 라인을 열어드립니다. 설비 수와 연동 범위에 따라 전체 확장 일정은 협의로 정합니다.</p>
+          </details>
+          <details class="card rounded-xl px-5">
+            <summary class="flex items-center justify-between gap-4 py-4 text-left">
+              <span class="text-sm sm:text-base font-bold">요금은 어떻게 되나요?</span>
+              <svg class="chev shrink-0 hl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <p class="pb-4 text-sm muted leading-[1.8]">라인 수와 수집 데이터 기준으로 상담 후 견적을 드립니다. 파일럿은 별도 비용 없이 진행합니다(예시).</p>
+          </details>
+          <details class="card rounded-xl px-5">
+            <summary class="flex items-center justify-between gap-4 py-4 text-left">
+              <span class="text-sm sm:text-base font-bold">데이터 보안은 괜찮나요?</span>
+              <svg class="chev shrink-0 hl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <p class="pb-4 text-sm muted leading-[1.8]">수집 데이터는 전송 구간과 저장 시 암호화하고, 사내 서버 설치형도 선택할 수 있습니다.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA 밴드 -->
+    <section class="px-4 py-12" style="background:var(--primary)">
+      <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left" style="color:var(--on-primary)">
+        <div>
+          <h2 class="text-xl md:text-2xl font-extrabold tracking-tight" style="word-break:keep-all">우리 공장도 4주 파일럿으로 먼저 확인해 보세요.</h2>
+          <p class="mt-1.5 text-sm opacity-85">상담은 무료이며, 담당자가 영업일 기준 1일 안에 연락드립니다.</p>
+        </div>
+        <a href="#contact" class="shrink-0 px-6 py-3.5 rounded-xl font-bold shadow-sm transition" style="background:var(--on-primary); color:var(--primary)">무료 진단 신청</a>
+      </div>
+    </section>
+
+    <!-- 문의 -->
+    <section id="contact" class="px-4 py-16 sm:py-20" style="background:var(--surface2)">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-5 gap-10">
+        <div class="lg:col-span-2">
+          <span class="text-xs font-bold hl tracking-wider">CONTACT</span>
+          <h2 class="mt-1 text-2xl md:text-3xl font-extrabold tracking-tight" style="word-break:keep-all">도입 상담을 신청해 주세요.</h2>
+          <p class="mt-4 text-sm muted leading-[1.85]">아래 양식으로 문의하시면 담당자가 현장 상황을 확인한 뒤 진단 일정을 안내드립니다.</p>
+          <dl class="mt-6 space-y-3 text-sm">
+            <div class="flex gap-3"><dt class="w-16 muted2 shrink-0">이메일</dt><dd class="break-all">contact@hangyeol-tech.example</dd></div>
+            <div class="flex gap-3"><dt class="w-16 muted2 shrink-0">전화</dt><dd>051-000-0000 <span class="text-xs muted2">(예시)</span></dd></div>
+            <div class="flex gap-3"><dt class="w-16 muted2 shrink-0">주소</dt><dd>부산광역시 강서구 녹산산단 000로 00 <span class="text-xs muted2">(가상 주소)</span></dd></div>
+            <div class="flex gap-3"><dt class="w-16 muted2 shrink-0">시간</dt><dd>평일 09:00 ~ 18:00</dd></div>
+          </dl>
+        </div>
+        <div class="lg:col-span-3">
+          <form id="leadForm" class="card rounded-2xl p-5 sm:p-6 space-y-4" novalidate>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="fCompany" class="block text-xs font-bold muted mb-1.5">회사명 <span class="text-rose-500">*</span></label>
+                <input id="fCompany" name="company" type="text" required autocomplete="organization" class="field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="예: OO정밀㈜">
+              </div>
+              <div>
+                <label for="fName" class="block text-xs font-bold muted mb-1.5">담당자 성함 <span class="text-rose-500">*</span></label>
+                <input id="fName" name="name" type="text" required autocomplete="name" class="field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="홍길동">
+              </div>
+              <div>
+                <label for="fTel" class="block text-xs font-bold muted mb-1.5">연락처 <span class="text-rose-500">*</span></label>
+                <input id="fTel" name="tel" type="tel" required autocomplete="tel" class="field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="010-0000-0000">
+              </div>
+              <div>
+                <label for="fEmail" class="block text-xs font-bold muted mb-1.5">이메일 <span class="text-rose-500">*</span></label>
+                <input id="fEmail" name="email" type="email" required autocomplete="email" class="field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="name@company.co.kr">
+              </div>
+              <div>
+                <label for="fInterest" class="block text-xs font-bold muted mb-1.5">관심 분야 <span class="text-rose-500">*</span></label>
+                <select id="fInterest" name="interest" required class="field w-full px-3 py-2.5 rounded-lg text-sm">
+                  <option value="" disabled selected>선택해 주세요</option>
+                  <option>설비 데이터 모니터링</option>
+                  <option>AI 품질·고장 예측</option>
+                  <option>생산 보고 자동화</option>
+                  <option>기타 · 아직 정하지 못함</option>
+                </select>
+              </div>
+              <div>
+                <label for="fScale" class="block text-xs font-bold muted mb-1.5">공장 규모 / 라인 수</label>
+                <input id="fScale" name="scale" type="text" class="field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="예: 라인 3개, 설비 20대">
+              </div>
+            </div>
+            <div>
+              <label for="fMsg" class="block text-xs font-bold muted mb-1.5">문의 내용 <span class="text-rose-500">*</span></label>
+              <textarea id="fMsg" name="message" rows="4" required class="field w-full px-3 py-2.5 rounded-lg text-sm" placeholder="현재 운영 중인 설비와 해결하고 싶은 문제를 적어 주세요."></textarea>
+            </div>
+            <label class="flex items-start gap-2 text-xs muted leading-relaxed">
+              <input id="fAgree" name="agree" type="checkbox" required class="mt-0.5 w-4 h-4">
+              <span>문의 응대를 위한 개인정보(회사명·성함·연락처·이메일) 수집·이용에 동의합니다. <span class="text-rose-500">*</span></span>
+            </label>
+            <p id="leadError" class="hidden text-xs rounded-lg px-3 py-2" style="background:#fee2e2; color:#b91c1c" role="alert"></p>
+            <button type="submit" class="btn-primary w-full px-5 py-3.5 font-bold rounded-xl transition">도입 상담 신청</button>
+            <p class="text-[11px] muted2 leading-relaxed">이 페이지는 모두에이전트 고객용 색상 데모(Color3)입니다. 실제 고객사 페이지에서는 입력 내용이 담당자 이메일·알림톡으로 전달됩니다.</p>
+          </form>
+
+          <div id="leadDone" class="hidden card rounded-2xl p-6 sm:p-8 text-center">
+            <div class="mx-auto w-12 h-12 rounded-full flex items-center justify-center text-2xl font-black" style="background:var(--primary-soft); color:var(--primary)">✓</div>
+            <h3 class="mt-4 text-xl font-extrabold">상담 신청이 접수되었습니다 <span class="text-xs font-bold hl align-middle">(데모 시연)</span></h3>
+            <p class="mt-2 text-sm muted leading-relaxed">입력하신 내용을 확인했습니다. 실제 서비스에서는 담당자가 영업일 기준 1일 안에 연락드립니다.</p>
+            <div id="leadSummary" class="mt-4 text-left rounded-xl p-4 text-sm space-y-1" style="background:var(--surface2)"></div>
+            <p class="mt-4 text-xs muted2">※ 이 데모에서는 입력하신 내용이 실제로 전송되지 않았습니다.</p>
+            <button id="leadReset" type="button" class="mt-4 px-4 py-2.5 rounded-xl text-sm font-bold btn-ghost transition">다시 작성하기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer py-8 px-4 text-xs border-t" style="border-color:var(--border)">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+        <span class="font-bold">한결테크놀로지</span>
+        <span class="opacity-40">|</span>
+        <span>부산광역시 강서구 녹산산단 000로 00 (가상 주소)</span>
+        <span class="opacity-40">|</span>
+        <span>051-000-0000 (예시)</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="px-2 py-0.5 rounded bg-black/20">가상 기업 샘플</span>
+        <a href="index.html" class="hover:underline">쇼룸</a>
+        <span class="opacity-40">·</span>
+        <a href="../" class="hover:underline">모두에이전트 홈</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 모바일 메뉴
+    (function () {
+      var btn = document.getElementById('mBtn');
+      var menu = document.getElementById('mMenu');
+      if (!btn || !menu) return;
+      btn.addEventListener('click', function () {
+        var open = menu.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      menu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          menu.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+
+    // 문의 폼 (데모 — 실제 전송 없는 시연)
+    (function () {
+      var form = document.getElementById('leadForm');
+      var done = document.getElementById('leadDone');
+      var summary = document.getElementById('leadSummary');
+      var err = document.getElementById('leadError');
+      if (!form || !done) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        err.classList.add('hidden');
+        if (!form.checkValidity()) {
+          var missing = [];
+          if (!document.getElementById('fCompany').value.trim()) missing.push('회사명');
+          if (!document.getElementById('fName').value.trim()) missing.push('담당자 성함');
+          if (!document.getElementById('fTel').value.trim()) missing.push('연락처');
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('fEmail').value.trim())) missing.push('이메일');
+          if (!document.getElementById('fInterest').value) missing.push('관심 분야');
+          if (!document.getElementById('fMsg').value.trim()) missing.push('문의 내용');
+          if (!document.getElementById('fAgree').checked) missing.push('개인정보 동의');
+          err.textContent = '확인해 주세요: ' + (missing.length ? missing.join(', ') : '입력 형식을 확인해 주세요');
+          err.classList.remove('hidden');
+          var firstInvalid = form.querySelector(':invalid');
+          if (firstInvalid && firstInvalid.focus) firstInvalid.focus();
+          return;
+        }
+        var esc = function (s) { var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; };
+        summary.innerHTML =
+          '<p><span class="opacity-60">회사명</span> · ' + esc(document.getElementById('fCompany').value.trim()) + '</p>' +
+          '<p><span class="opacity-60">담당자</span> · ' + esc(document.getElementById('fName').value.trim()) + '</p>' +
+          '<p><span class="opacity-60">관심 분야</span> · ' + esc(document.getElementById('fInterest').value) + '</p>' +
+          '<p><span class="opacity-60">연락처</span> · ' + esc(document.getElementById('fTel').value.trim()) + '</p>';
+        form.classList.add('hidden');
+        done.classList.remove('hidden');
+        done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      document.getElementById('leadReset').addEventListener('click', function () {
+        form.reset();
+        form.classList.remove('hidden');
+        done.classList.add('hidden');
+        var target = document.getElementById('contact');
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    })();
+</script>
+</body>
+</html>
