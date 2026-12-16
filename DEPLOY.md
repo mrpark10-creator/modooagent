@@ -236,3 +236,33 @@ git add -A && git commit -m "..."     # 1) 수정
   9. Pricing 섹션·`#pricing` 앵커 제거, 내비 `도입 패키지` 삭제(`무료 진단`으로 정리), JSON-LD Offer URL → `/#contact`, `agent/`의 `../#pricing` → 자체 `#pricing`
 - 유지 확인: Web3Forms Access Key, GA4 `G-T64XXDX7RH`, 파비콘 4종, 스테이징 전용 noindex·카운터 `modooagent-dev` 변환
 - 남은 판단거리: 요금 숫자가 FAQ 답변·JSON-LD Offer·결과물/스토리 카드 배지(`50만 원`, `월 25만 원`)에 남아 있음 — 별도 요금 페이지로 완전 이관 시 함께 정리 필요
+
+## 운영 반영 기록 — 메인 페이지 정리 9항목·M 파비콘·SEO 메타 (2026-12-17 02:11 KST)
+
+| 항목 | 값 |
+| --- | --- |
+| 운영 커밋 | `49b6f6e` (merge `50b8a26` + `a314a9a`) — `release: 메인 페이지 정리 9항목·M 파비콘·SEO 메타 운영 반영 (스테이징 847b687 승인분, dev a314a9a)` |
+| 직전 운영(롤백 지점) | `50b8a26` — 태그 **`rollback-20261217-0211`** (`git reset --hard rollback-20261217-0211 && git push --force origin main`) |
+| 스테이징 검수 | `847b687` (dev `94f3840` 기준 미리보기 빌드) → 9항목 `70a5782`·`05ffa9b`·`a314a9a` 스테이징 반영 후 대표님 승인 |
+| 반영 내용 | 메인 페이지 정리 9항목 + 방법론 카드 본문 14px 통일 + 브랜드 M 파비콘 4종 + 페이지별 title·description·OG 문구 |
+| 검증 | `modooagent.co.kr` `/` `/pdm/` `/agent/` HTTP 200 · CNAME(`modooagent.co.kr`)·robots(index,follow)·GA4 `G-T64XXDX7RH`·Web3Forms Access Key 유지 · 라이브 화면 캡처 `downloads/modooagent-live-2026-12-17/` |
+| 비고 | 이 릴리스 시점까지 `dev`에만 있던 편집 모드·진단 스냅샷 문구 정리는 운영 미반영 |
+
+## 스테이징 전용 「✏️ 편집 모드」 (2026-12-17, dev·스테이징만 — 운영 `main` 미반영)
+
+- 목적: 대표님이 스테이징 화면을 보면서 문구·글자 크기·섹션을 직접 고치고 변경 내역만 제티에게 전달(방안 A)
+- 구성: `edit-mode.js`(저장소 루트) + 세 페이지(`index.html`·`pdm/index.html`·`agent/index.html`) 하단의 로더 스크립트
+- **스테이징 전용 안전장치**
+  - 로더와 `edit-mode.js` 모두 운영 도메인(`modooagent.co.kr`, `*.modooagent.co.kr`)에서는 **항상 차단**한다(`?edit=1`을 붙여도 동작하지 않음).
+  - 그 외 호스트는 `location.pathname`이 `/modooagent-dev`로 시작(스테이징 미리보기)하거나 `?edit=1`이 있을 때만 동작한다.
+  - 따라서 `dev`를 `main`에 머지해도 운영 사이트에는 편집 버튼·UI·스크립트가 전혀 나타나지 않는다.
+- 기능
+  - 우측 하단 `✏️ 편집 모드` 플로팅 버튼 → 켜면 `편집 중 · 완료`
+  - 편집 대상: `h1,h2,h3,h4,h5,h6,p,span,a,button,li,label,strong,em,b,small,td,th,dt,dd,summary,blockquote,figcaption,legend` (편집 툴바 `#me-root` 제외) — 클릭 시 `contentEditable="true"`, 점선 하이라이트, `data-orig`에 원문 저장
+  - 요소 위 미니 바: `A+` / `A-`(2px 단위 폰트 크기) · `숨김`(`h1`·`h2`는 해당 `<section>` 숨김) · `복원`
+  - 하단 고정 바: `N건 수정됨`(클릭 → 항목별 복원 목록) · `📋 수정본 복사 (채팅 붙여넣기용)` · `📧 제티(이메일)로 바로 보내기` · `↺ 전체 초기화`
+  - 복사 텍스트 형식: 머리말(페이지·시간·수정 건수) + `[1] 원래 문구 -> 바뀐 문구 (폰트 크기 16px -> 18px / 숨김)` 줄 목록
+  - 이메일: Web3Forms Access Key `8f9ac249-16a1-43be-97fe-2d4f3d8b9505` · 제목 `[모두에이전트 스테이징 수정요청]` · 수신은 Web3Forms 계정 이메일(`mrpark10@gmail.com`) 고정 — 실패 시 수정본을 클립보드에 자동 복사
+- 진단 위젯 폴백 스냅샷(`AEO_SNAPSHOT_MODOO`)의 옛 `title`/`description`을 현재 운영 문구로 갱신
+  - title: `모두에이전트 | 중소기업 AI 도입·업무 자동화 지원`
+  - meta description: `AX 전략 수립부터 AI 검색 노출, 24시간 고객 문의 자동 응대까지. 기존 시스템 교체 없이 우리 회사 전용 AI 에이전트를 붙여 드립니다.`

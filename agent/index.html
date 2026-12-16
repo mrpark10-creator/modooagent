@@ -975,5 +975,21 @@
       });
     })();
   </script>
+
+  <!-- Script: 스테이징 전용 「✏️ 편집 모드」 로더 — 운영 도메인(modooagent.co.kr)에서는 절대 로드하지 않음 (2026-12-17, dev 전용) -->
+  <script>
+    (function () {
+      var host = location.hostname.toLowerCase();
+      var isProd = host === 'modooagent.co.kr' || (host.length > 17 && host.slice(-17) === '.modooagent.co.kr');
+      var stagingPath = location.pathname.indexOf('/modooagent-dev') === 0;
+      var editFlag = /(?:^|[?&])edit=1(?:&|$)/.test(location.search);
+      if (isProd || !(stagingPath || editFlag)) return;
+      var inSub = /\/(pdm|agent)\/(index\.html)?$/.test(location.pathname);
+      var s = document.createElement('script');
+      s.src = (inSub ? '../' : '') + 'edit-mode.js?v=20261217';
+      s.async = true;
+      document.body.appendChild(s);
+    })();
+  </script>
 </body>
 </html>

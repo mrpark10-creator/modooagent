@@ -1132,7 +1132,7 @@
             "name": "OpenGraph & Meta Description",
             "passed": true,
             "weight": 9,
-            "detail": "og:title·og:description·meta description 모두 있습니다. 설명: \"전 국민 모두의 AI 시대, 기업 맞춤형 AI 에이전트 구축 및 검색에서 추천으로 이어지는 에이전트 최적화(AEO) 컨설팅을 …\"",
+            "detail": "og:title·og:description·meta description 모두 있습니다. 설명: \"AX 전략 수립부터 AI 검색 노출, 24시간 고객 문의 자동 응대까지. 기존 시스템 교체 없이 우리 회사 전용 AI 에이전트…\"",
             "fixHint": "og:title·og:description·meta description 세 가지를 모두 채우세요. 80~120자 안에 \"무엇을·어디서·왜 우리인지\"를 숫자와 함께 적으면 AI 요약문에 그대로 인용됩니다."
           },
           {
@@ -1141,7 +1141,7 @@
             "name": "Canonical & Title",
             "passed": true,
             "weight": 8,
-            "detail": "title \"모두에이전트 (ModooAgent) - 대한민국 AI 에이전트 & AEO 최적화 파트너\" · canonical https://modooagent.co.kr/",
+            "detail": "title \"모두에이전트 | 중소기업 AI 도입·업무 자동화 지원\" · canonical https://modooagent.co.kr/",
             "fixHint": "<title>을 \"회사명 | 핵심 서비스 | 지역\" 형태로 30~60자에 맞추고, <link rel=\"canonical\" href=\"대표주소\"> 를 넣어 중복 주소를 하나로 모으세요."
           },
           {
@@ -1169,8 +1169,8 @@
           "httpStatus": 200,
           "httpsUpgraded": false,
           "finalUrl": "https://modooagent.co.kr/",
-          "title": "모두에이전트 (ModooAgent) - 대한민국 AI 에이전트 & AEO 최적화 파트너",
-          "metaDescription": "전 국민 모두의 AI 시대, 기업 맞춤형 AI 에이전트 구축 및 검색에서 추천으로 이어지는 에이전트 최적화(AEO) 컨설팅을 제공합니다.",
+          "title": "모두에이전트 | 중소기업 AI 도입·업무 자동화 지원",
+          "metaDescription": "AX 전략 수립부터 AI 검색 노출, 24시간 고객 문의 자동 응대까지. 기존 시스템 교체 없이 우리 회사 전용 AI 에이전트를 붙여 드립니다.",
           "canonical": "https://modooagent.co.kr/",
           "jsonLdTypes": [
             "ProfessionalService",
@@ -1744,6 +1744,22 @@
           requestAuditFor(pendingUrl || normalizeInput(input.value) || '(주소 미입력)');
         }
       });
+    })();
+  </script>
+
+  <!-- Script: 스테이징 전용 「✏️ 편집 모드」 로더 — 운영 도메인(modooagent.co.kr)에서는 절대 로드하지 않음 (2026-12-17, dev 전용) -->
+  <script>
+    (function () {
+      var host = location.hostname.toLowerCase();
+      var isProd = host === 'modooagent.co.kr' || (host.length > 17 && host.slice(-17) === '.modooagent.co.kr');
+      var stagingPath = location.pathname.indexOf('/modooagent-dev') === 0;
+      var editFlag = /(?:^|[?&])edit=1(?:&|$)/.test(location.search);
+      if (isProd || !(stagingPath || editFlag)) return;
+      var inSub = /\/(pdm|agent)\/(index\.html)?$/.test(location.pathname);
+      var s = document.createElement('script');
+      s.src = (inSub ? '../' : '') + 'edit-mode.js?v=20261217';
+      s.async = true;
+      document.body.appendChild(s);
     })();
   </script>
 
