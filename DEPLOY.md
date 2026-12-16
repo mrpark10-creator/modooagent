@@ -44,6 +44,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://mrpark10-creator.github.io/modo
 
 - 다른 브랜치를 미리보기로 올리려면 `./scripts/push-staging.sh <branch>`.
 - 스테이징 저장소는 **항상 dev를 덮어쓰는 미러**입니다(force push). 이력은 dev 이력 + 스테이징 빌드 커밋 1개로 유지됩니다.
+- **버전 표시 규칙**: 앞으로 `dev` / `main` 배포 시 푸터의 버전 및 최종 업데이트 시각(`index.html`·`pdm/index.html`·`agent/index.html`의 `#siteVersion`)을 반드시 함께 갱신한다. (`Ver YYYY.MM.DD-vN · 최종 업데이트 YYYY-MM-DD HH:MM KST` — 스테이징 경로에서는 JS가 `Staging` 배지를 자동 표시, 운영에서는 버전·시각만 표시)
 
 ### 운영 반영·롤백 (4단계 — 승인 후에만)
 

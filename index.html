@@ -884,6 +884,23 @@
         <span>© 2026 ModooAgent. All rights reserved.</span>
       </div>
     </div>
+    <!-- 버전·최종 업데이트 시각 — 배포(dev·main) 시 함께 갱신한다 (DEPLOY.md 운영 규칙) -->
+    <div class="max-w-6xl mx-auto mt-4 text-center">
+      <p id="siteVersion" class="inline-flex items-center flex-wrap justify-center gap-1.5 text-[11px] text-slate-500 tracking-wide">
+        <span>Ver 2026.12.17-v4 · 최종 업데이트 2026-12-17 03:11 KST</span>
+      </p>
+    </div>
+    <script>
+      (function () {
+        if (location.pathname.indexOf('/modooagent-dev') !== 0) return;
+        var el = document.getElementById('siteVersion');
+        if (!el) return;
+        var b = document.createElement('span');
+        b.textContent = 'Staging';
+        b.className = 'px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30 text-[10px] font-semibold leading-none';
+        el.appendChild(b);
+      })();
+    </script>
   </footer>
 
   <!-- Script: 문의 폼 전송 (Web3Forms 키 없으면 메일 앱으로 자동 연결) -->
