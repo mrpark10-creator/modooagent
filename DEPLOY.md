@@ -346,3 +346,30 @@ git add -A && git commit -m "..."     # 1) 수정
   - 부제목↔본문 48px, 본문↔CTA 56px(1366 기준). `scrollWidth = clientWidth` (1366 프레임 1351, 390 프레임 375).
 - 배포: dev `e4da942` → `bafecd3` → `97a17bc` → 스테이징 빌드 `aa7512a`(`dev@97a17bc` 기준 캡처) · `/` `/pdm/` `/agent/` **200** · 캡처 `downloads/modooagent-staging-2026-12-17-v3/`
 - 운영 확인: `https://modooagent.co.kr/` **200** · 이전 클래스(`max-w-2xl`·`leading-snug`·`leading-relaxed`) 유지 → **운영 `main` 미반영** — 스테이징 확인 후 4단계 승인 대기.
+
+## 신규 — WYSIWYG 디자인 기준 페이지 `/design-guide/` + 좌측 하단 진입 버튼 (2026-12-17 03:00 KST, dev·스테이징만)
+
+- 지시: 대표님 2026-12-17 02:56 "이것을 What you see, What you get 개념을 가져갈 수 있도록 모두에이전트 홈페이지 구석에 버튼을 하나 만들어서 클릭하면 들어가 볼수 있도록 해줘 (당분간은 버튼 운영)"
+- 대상 표준: `standards/웹디자인_색상_폰트_표준템플릿.md` (v1.0, 2026-12-17 제정)
+- 신규 페이지 `design-guide/index.html` — Tailwind CDN + Pretendard, `noindex, nofollow`, GA4·카운터 미탑재(내부 페이지)
+  | 절 | 내용 | 실제 렌더 |
+  | --- | --- | --- |
+  | 01 색상 | C1 `#2563EB` · C2 `#1E3A8A` · C3 `#10B981` · C4-1 `#0F172A` · C4-2 `#475569` · C4-3 `#94A3B8` · C5-1 `#FFFFFF` · C5-2 `#F8FAFC` · C5-3 `#E2E8F0` | 실제 HEX 배경 스와치 + 역할·사용 위치, 카드 클릭 시 HEX 클립보드 복사(토스트 `C3 #10B981 복사됨` 확인) |
+  | 02 폰트 | F1 48/40/36 · F2 30/24 · F3 20/18 · F4 18/16 · F5 15/14 · F6 13/12 (px) | 실제 px로 렌더, 실제 문구(검색의 시대는 끝났습니다 등), 좁은 화면은 카드 안 가로 스크롤로 축소 없이 실제 크기 유지, 크기표 클릭 시 `font-size:48px` 복사 |
+  | 03 줄간격 | L1 1.35 · L2 1.6 · L3 1.85 | 같은 문단·같은 16px로 3분할, 렌더 높이 자동 측정 **108px / 128px / 148px**(1920 기준) |
+  | 04 여백 | S1 16 · S2 32 · S3 64 · 섹션 96 (px) | 회색 띠 높이가 곧 여백 |
+  | 05 적용 예시 | C1·F1·F4·L3·S2 조합 | 첫 화면 히어로 재현(브라우저 크롬 목업 포함) |
+  | 06 원칙 | 뷰포트 맞춤·가독성 우선·한 줄 원칙 | — |
+- 진입 버튼: `index.html`·`pdm/index.html`·`agent/index.html` 좌측 하단 고정 pill 「🎨 디자인 기준」
+  - `position:fixed; left:16px; bottom:16px; z-index:40` · 반투명 화이트(`rgba(255,255,255,.82)`) + blur + C5-3 테두리 · hover 시 C1 배경/흰 글자
+  - **우측 하단 스테이징 「✏️ 편집 모드」 버튼(z-index 2147483002)과 겹치지 않게 좌측** 배치. 편집 모드를 켜면 하단 전체 툴바(`.me-bottom`)가 이 버튼을 덮음(의도 — 편집 중 방해 방지)
+  - 링크: 루트 `design-guide/` · 서브페이지 `../design-guide/` (운영·스테이징 양쪽 동일 동작)
+  - 운영에도 표시(지시 "당분간은 버튼 운영"). 제거는 각 파일의 `[임시] 🎨 디자인 기준…` 주석 블록 삭제로 끝 — 다른 코드와 섞이지 않게 분리
+- 검증(스테이징)
+  - HTTP: `/` `/design-guide/` `/pdm/` `/agent/` 모두 **200**
+  - HTML 태그 균형 검사 0건(html.parser) · `Pretendard` 로드 `document.fonts.check` true · 페이지 가로 넘침 없음(1920: `scrollWidth = clientWidth = 1905`)
+  - 버튼 클릭 → `/design-guide/` 이동 확인 · 색상 카드 클립보드 복사 토스트 확인
+  - 모바일 390px(iframe 실측): 헤더 축약·카드 1열·F1 카드 가로 스크롤 스크롤바 노출, 페이지 가로 넘침 0
+  - 캡처: `downloads/modooagent-design-guide-2026-12-17/` (01~09)
+- 배포: dev `d126235` → 스테이징 빌드 `a5d585a`
+- 운영 `main` **미반영** — 4단계 승인 대기. 승인 시 `https://modooagent.co.kr/design-guide/` 로도 열린다.
