@@ -80,6 +80,28 @@ curl -s -o /dev/null -w '%{http_code}\n' https://modooagent.co.kr/
   - 가장 취약한 축은 빨간 점·빨간 라벨로 강조하고, 순위 요약 아래 한 줄 진단(상위 10% 기준선과의 격차)을 함께 보여줍니다.
 - Worker 배포에는 Cloudflare 무료 계정 로그인(또는 API 토큰)이 필요합니다. 배포 후 `ALLOWED_ORIGINS`(운영·스테이징)는 그대로 두어도 됩니다.
 
+## 파비콘·페이지 메타(SEO) — 2026-12-16 반영
+
+| 항목 | 값 |
+| --- | --- |
+| 원본 | `downloads/modooagent-m-link-outline.png` (브랜드 M, 블루·그린 아웃라인) |
+| 가공 | PIL로 흰 배경 여백을 내용 경계로 잘라 정사각 캔버스에 6.5% 여백으로 중앙 정렬 후 LANCZOS 축소(1024 마스터 → 각 규격) |
+| 생성 파일 | `favicon.png`(192×192) · `favicon-48x48.png`(48×48) · `favicon.ico`(32×32+48×48 멀티) · `apple-touch-icon.png`(180×180) — 모두 저장소 루트 |
+| 링크 경로 | `index.html`은 `favicon.png`(상대) · `pdm/index.html`·`agent/index.html`은 `../favicon.png` — 기존 CSS/이미지·링크의 상대경로 규칙과 동일 |
+| `<head>` 위치 | `canonical` 바로 아래 `<!-- Favicon -->` 블록(ico → 48 png → 192 png → apple-touch-icon) |
+| Google 검색 파비콘 | 48의 배수(48·192) 규격 제공 · 192 정사각 · `favicon.ico` 32/48 겸용 |
+
+페이지별 제목·설명(2026-12-16 갱신 — `title`·`og:title` 동일, `description`·`og:description` 동일):
+
+| 페이지 | title / og:title | description / og:description |
+| --- | --- | --- |
+| `/` | 모두에이전트 \| 중소기업 AI 도입·업무 자동화 지원 | AX 전략 수립부터 AI 검색 노출, 24시간 고객 문의 자동 응대까지. 기존 시스템 교체 없이 우리 회사 전용 AI 에이전트를 붙여 드립니다. |
+| `/pdm/` | 모두PDM \| 기존 시스템 교체 없는 제조 도면·문서 AI 비서 | 중소 제조업의 도면·부품·변경이력을 1주일 만에 AI로 정리합니다. 기존 프로그램 교체 없이 바로 쓰는 AI 도면 비서. |
+| `/agent/` | 부서별 AI 비서 \| 영업·총무·CS 업무 자동화 - 모두에이전트 | 반복되는 견적서·보고서·고객 문의를 부서별 AI 비서가 대신 처리합니다. 우리 회사 업무에 딱 맞춘 AI 자동화 도입. |
+
+- `twitter:title`·`twitter:description`(pdm·agent)도 같은 문구로 맞췄습니다.
+- 파비콘을 바꾸려면 원본 PNG만 교체하고 위 4개 파일을 같은 비율로 다시 생성하면 됩니다(링크 태그 수정 불필요).
+
 ## 현재 상태
 
 | 항목 | 값 |
@@ -90,6 +112,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://modooagent.co.kr/
 | Pages 소스 | main 브랜치 / (root) |
 | HTTPS | 강제 적용 (Enforce HTTPS) |
 | 첫 커밋 | f596433 |
+| 파비콘 | `favicon.ico`·`favicon.png`·`favicon-48x48.png`·`apple-touch-icon.png` (2026-12-16) |
 | 라이브 검증 | HTTP 200, Pages 빌드 status=built (2026-12-14 21:29 KST) |
 
 ## 문의 폼 동작 방식
