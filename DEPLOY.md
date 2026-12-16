@@ -266,3 +266,19 @@ git add -A && git commit -m "..."     # 1) 수정
 - 진단 위젯 폴백 스냅샷(`AEO_SNAPSHOT_MODOO`)의 옛 `title`/`description`을 현재 운영 문구로 갱신
   - title: `모두에이전트 | 중소기업 AI 도입·업무 자동화 지원`
   - meta description: `AX 전략 수립부터 AI 검색 노출, 24시간 고객 문의 자동 응대까지. 기존 시스템 교체 없이 우리 회사 전용 AI 에이전트를 붙여 드립니다.`
+
+### 스테이징 배포·검증 기록 (2026-12-17 02:25~02:35 KST)
+
+| 항목 | 결과 |
+| --- | --- |
+| 소스 커밋(dev) | `8a3d981`(편집 모드·스냅샷·릴리스 기록) · `237d57d`(CSS 명시도 수정) · `0db0cd2`(캐시 버스터) — `origin/dev` 푸시 완료 |
+| 스테이징 빌드 | `7cc38f1` (`dev@0db0cd2`) → `staging/main` · Pages built · `/` `/pdm/` `/agent/` **200** · `/edit-mode.js` **200** |
+| 편집 모드 버튼 | 스테이징 `/`·`/pdm/` 우측 하단 `✏️ 편집 모드` 표시 · 클릭 시 `편집 중 · 완료` 전환 + 하단 바(`0건 수정됨`, 복사·이메일 비활성) 표시 |
+| 문구 수정 | h2 클릭 → `contentEditable="true"`·`data-orig`(원문)·점선 하이라이트·미니 바(`A+` `A-` `숨김` `복원`) 표시 · 직접 수정 후 `1건 수정됨` |
+| 폰트 크기 | 같은 h2 `A+` 30px→32px · 다른 p `A+` 16px→18px → `2건 수정됨` |
+| 복사 | `📋 수정본 복사` → 토스트 `복사됐습니다! 제티 채팅창에 붙여넣기 하세요` · 포맷 `[1] 원래 문구 -> 바뀐 문구 (폰트 크기 30px -> 32px)` / `[2] 원래 문구 (폰트 크기 16px -> 18px)` |
+| 숨김·복원·초기화 | p `숨김` → `수정됨` 목록의 `복원`으로 원상복구 · `↺ 전체 초기화` confirm 확인 후 원문 복원(0건) 확인 |
+| 이메일 전송 | `📧 제티(이메일)로 바로 보내기` → 토스트 `제티에게 전송했습니다! (mrpark10@gmail.com)` · Gmail 수신 확인(02:30:02, 제목 `[모두에이전트 스테이징 수정요청]`, message id `1a27fe76a8c5bfe1`, 본문에 수정 내역·페이지 URL·변경 건수 그대로 도착) |
+| 운영 미노출 | `https://modooagent.co.kr/?edit=1` → `#me-root`·`edit-mode.js`·`__modooEditMode` 없음 · `isAllowedLocation()` 검증: prod root/edit=1/www=false, 스테이징 경로=true, 타 호스트 `?edit=1`=true, 그 외=false |
+| 진단 스냅샷 | `modooagent.co.kr 테스트해보기` 결과 → Canonical & Title `title "모두에이전트 \| 중소기업 AI 도입·업무 자동화 지원"`, OpenGraph & Meta Description 새 설명 반영 확인 |
+| 스크린샷 | `downloads/modooagent-editmode-2026-12-17/` (5장) |
