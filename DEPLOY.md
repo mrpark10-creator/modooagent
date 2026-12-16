@@ -282,3 +282,21 @@ git add -A && git commit -m "..."     # 1) 수정
 | 운영 미노출 | `https://modooagent.co.kr/?edit=1` → `#me-root`·`edit-mode.js`·`__modooEditMode` 없음 · `isAllowedLocation()` 검증: prod root/edit=1/www=false, 스테이징 경로=true, 타 호스트 `?edit=1`=true, 그 외=false |
 | 진단 스냅샷 | `modooagent.co.kr 테스트해보기` 결과 → Canonical & Title `title "모두에이전트 \| 중소기업 AI 도입·업무 자동화 지원"`, OpenGraph & Meta Description 새 설명 반영 확인 |
 | 스크린샷 | `downloads/modooagent-editmode-2026-12-17/` (5장) |
+
+## 스테이징 변경 — 첫 화면 히어로 여백·3대 솔루션 1번 카드 제목 (2026-12-17 02:46 KST, dev·스테이징만)
+
+- 지시: 대표님 2026-12-17 02:40 "두번째 이미지 내용만 1페이지에 나왔으면 좋겠어 / `B2B 기업 AEO 최적화` -> `AI Agent에 노출` 변경"
+- 수정(`index.html`)
+  1. 히어로 `<section>`에 `.hero-viewport` 클래스 — `min-height: calc(100vh - 4rem)`, `@supports`로 `100svh` 우선, flex 수직 중앙 정렬, 고정 `py-16 md:py-24` → `py-12 md:py-16`. 가로 화면 높이 480px 이하에서는 `min-height:auto`(스크롤 허용).
+     - 기존에는 히어로가 내용 높이만큼만 차지해 720~768px 높이 노트북에서 `모두에이전트 3대 핵심 솔루션` 제목이 첫 화면 하단에 걸쳐 보였다.
+  2. 3대 핵심 솔루션 1번 카드 `<h3>` `B2B 기업 AEO 최적화` → `AI Agent에 노출`
+- 검증(브라우저 실측, 스테이징)
+  | 뷰포트 | 히어로 | 다음 섹션 h2 top | 첫 화면 노출 |
+  | --- | --- | --- | --- |
+  | 1366×768 | 65~769 | 833 | ✕ |
+  | 1280×720 | 65~721 | 785 | ✕ |
+  | 1920×1080 | 65~1081 | 1145 | ✕ |
+  | 390×844 | 65~845 | 909 | ✕ (가로 넘침 0) |
+- 배포: dev `15403c1` → 스테이징 빌드 `9b28904` · `/` `/pdm/` `/agent/` **200** · 캡처 `downloads/modooagent-staging-2026-12-17-v2/`
+- 남은 판단: 1920×1080에서는 히어로가 화면을 채우며 위아래 여백이 각 ~330px(폰트 크기 유지 상태). 필요 시 큰 화면 전용 폰트 업스케일 옵션.
+- **운영 `main` 미반영** — 대표님 스테이징 확인 후 4단계 승인 대기.
