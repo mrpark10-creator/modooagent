@@ -374,3 +374,15 @@ git add -A && git commit -m "..."     # 1) 수정
   - 캡처: `downloads/modooagent-design-guide-2026-12-17/` (01~09)
 - 배포: dev `d126235` → 스테이징 빌드 `a5d585a`
 - 운영 `main` **미반영** — 4단계 승인 대기. 승인 시 `https://modooagent.co.kr/design-guide/` 로도 열린다.
+
+## 푸터 버전·최종 업데이트 시각 표시 + H1 문구 '선택하는' (2026-12-17 03:15 KST, dev·스테이징만)
+
+- 지시: 스테이징·운영 테스트 시 현재 페이지의 버전·최종 업데이트 시각을 바로 확인할 수 있도록 3개 페이지 푸터에 표시 + DEPLOY.md 운영 규칙 1줄. 추가 지시로 첫 화면 H1 `골라주는` → `선택하는` 변경.
+- 변경:
+  - `index.html` · `pdm/index.html` · `agent/index.html` 푸터 하단 중앙 `#siteVersion` — `Ver 2026.12.17-v4 · 최종 업데이트 2026-12-17 03:13 KST` (`text-[11px] text-slate-500`)
+  - 경로가 `/modooagent-dev` 로 시작할 때만 JS가 앰버 `Staging` 배지 자동 부착 — 운영(`modooagent.co.kr`)에서는 버전·시각만 표시
+  - `index.html` 히어로 H1: `이제 AI 에이전트가 선택하는 회사가 승리합니다.` · `design-guide/index.html` 적용 예시 동일 변경 (메타·OG·JSON-LD에 해당 문구 없음 확인)
+  - `DEPLOY.md` 스테이징 배포 절에 "앞으로 `dev` / `main` 배포 시 푸터 버전·최종 업데이트 시각을 함께 갱신" 규칙 1줄 추가
+- 검증(스테이징): `/` `/pdm/` `/agent/` `/design-guide/` **HTTP 200** · 세 페이지 푸터 `Ver 2026.12.17-v4 · 최종 업데이트 2026-12-17 03:13 KST` + `Staging` 배지 · `/` H1 `선택하는` 노출 · HTML 태그 균형 0건 · 캡처 `downloads/modooagent-footer-version-2026-12-17/01-staging-footer-version.png`
+- 배포: dev `70bfb8f` → `8211fc2` → 스테이징 빌드 `0fe870a` (`dev@8211fc2`)
+- 운영 `main` **미반영** — 4단계 승인 대기.
