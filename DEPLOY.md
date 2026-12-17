@@ -92,12 +92,12 @@ curl -s -o /dev/null -w '%{http_code}\n' https://modooagent.co.kr/
 | `<head>` 위치 | `canonical` 바로 아래 `<!-- Favicon -->` 블록(ico → 48 png → 192 png → apple-touch-icon) |
 | Google 검색 파비콘 | 48의 배수(48·192) 규격 제공 · 192 정사각 · `favicon.ico` 32/48 겸용 |
 
-페이지별 제목·설명(2026-12-16 갱신 — `title`·`og:title` 동일, `description`·`og:description` 동일):
+페이지별 제목·설명(2026-12-17 갱신 — `title`·`og:title` 동일, `description`·`og:description` 동일):
 
 | 페이지 | title / og:title | description / og:description |
 | --- | --- | --- |
 | `/` | 모두에이전트 \| 중소기업 AI 도입·업무 자동화 지원 | AX 전략 수립부터 AI 검색 노출, 24시간 고객 문의 자동 응대까지. 기존 시스템 교체 없이 우리 회사 전용 AI 에이전트를 붙여 드립니다. |
-| `/pdm/` | 모두PDM \| 기존 시스템 교체 없는 제조 도면·문서 AI 비서 | 중소 제조업의 도면·부품·변경이력을 1주일 만에 AI로 정리합니다. 기존 프로그램 교체 없이 바로 쓰는 AI 도면 비서. |
+| `/pdm/` | 중소기업 PDM·도면관리 프로그램 \| FlowPDM 1주일 구축 | 중소기업 PDM·도면관리 프로그램 FlowPDM. 도면 버전관리와 BOM 관리, 설계변경(ECN) 전자결재, AI 도면 검색을 5영업일 만에 구축합니다. 기존 PDM은 교체 없이 AI 애드온으로. |
 | `/agent/` | 부서별 AI 비서 \| 영업·총무·CS 업무 자동화 - 모두에이전트 | 반복되는 견적서·보고서·고객 문의를 부서별 AI 비서가 대신 처리합니다. 우리 회사 업무에 딱 맞춘 AI 자동화 도입. |
 
 - `twitter:title`·`twitter:description`(pdm·agent)도 같은 문구로 맞췄습니다.
@@ -429,3 +429,55 @@ git add -A && git commit -m "..."     # 1) 수정
   | 캡처 | `downloads/modooagent-demos-2026-12-17/` (9장 — 허브·쿨/웜 카드·Type 카드·10종 시트·상세·모바일) |
 
 - **운영 `main` 미반영** — 스테이징 확인 후 4단계 승인 대기. `/`·`/pdm/`·`/agent/` 페이지는 무변경.
+
+## /pdm/ 검색 키워드(SEO) 반영 + 제품명 모두PDM → FlowPDM 통일 (2026-12-17 15:22 KST, dev·스테이징만)
+
+- 지시: 대표님 2026-12-17 통화 — "회사=모두에이전트, 제품=FlowPDM으로 정리해 보자" 승인 + "키워드 반영도 네가 해줄 수 있냐"
+- 소스 커밋(dev): `e076811`(키워드·개명) → `0bb5f89`(H1 줄 끝 대시 제거) · 스테이징 빌드 `ce4a4da` (`staging/main`)
+- **이름 규칙**: 회사 = 모두에이전트(ModooAgent) / 제품 = **FlowPDM(플로우PDM)**. 기존 `모두PDM`·`ModooPDM` 표기는 전부 FlowPDM으로 교체(이 문서의 과거 기록은 이력이라 그대로 둠).
+
+### 바꾼 것 — `/pdm/index.html`
+
+| 항목 | 이전 | 이후 |
+| --- | --- | --- |
+| `<title>` | 모두PDM \| 기존 시스템 교체 없는 제조 도면·문서 AI 비서 | 중소기업 PDM·도면관리 프로그램 \| FlowPDM 1주일 구축 (35자) |
+| description | 중소 제조업의 도면·부품·변경이력을 1주일 만에 AI로 정리합니다… | 중소기업 PDM·도면관리 프로그램 FlowPDM. 도면 버전관리와 BOM 관리, 설계변경(ECN) 전자결재, AI 도면 검색을 5영업일 만에 구축합니다. 기존 PDM은 교체 없이 AI 애드온으로. (109자) |
+| keywords | 경량PDM, AI PDM, 중소제조사 도면관리… (12개) | PDM·PDM 솔루션·중소기업 PDM·도면관리 프로그램·도면관리 시스템·설계도면 관리·도면 버전관리·도면 이력관리·도면 찾기·BOM 관리 프로그램·BOM 엑셀·설계변경 관리·SolidWorks PDM 대안·클라우드 PDM·SaaS PDM·AI PDM 등 (24개) |
+| H1 | 구버전 도면 사고 · 설계변경 누락 0건 / 중소 기업용 경량 PDM + AI | 중소 제조사를 위한 도면관리 프로그램, / 구버전 도면 사고 · 설계변경 누락 0건 / 도면·BOM·설계변경 관리에 AI를 더한 경량 PDM |
+| h2 (문제) | 이런 일, 한 달에 한 번은 있으시죠 | 도면·BOM이 엑셀·카톡·NAS로 흩어지면, 이런 일 한 달에 한 번은 있으시죠 |
+| h2 (투트랙) | 우리 회사 상황에 맞는 두 가지 길 | 중소 제조사 도면관리, 우리 회사 상황에 맞는 두 가지 길 |
+| h2 (요금) | 팀 정액. 인원이 늘어도 현장은 무료입니다 | 중소기업 PDM 도입 비용 — 팀 정액, 인원이 늘어도 현장은 무료입니다 |
+| h2 (FAQ) | 도입 전에 가장 많이 물으시는 것 | 도면관리 프로그램 도입 전에 가장 많이 물으시는 것 |
+
+- **FAQ 5 → 7건**: ① PDM이란 무엇인가요? PLM과는 무엇이 다른가요? ② 중소기업 PDM 도입 비용은 얼마인가요? (신규, 답변은 페이지의 S/M/L 25·49·79만 원, 이관비 면제, 진단 30만 원 크레딧, 애드온 별도 견적만 사용) ③~⑦ 기존 유지(보안 / CAD 파일 / 구축 기간·이관 / 데이터 반출 / 기존 PDM). 기존 5번 문항은 `SolidWorks PDM 같은 기존 PDM을 쓰고 있는데, 갈아엎어야 하나요?`로 바꾸고 "SolidWorks PDM을 포함해 어떤 PDM이든 버전·DB 구조를 먼저 확인한 뒤 범위를 정한다"는 문장만 사실 범위에서 보탬(경쟁 제품 기능·가격 비교는 페이지 근거가 없어 넣지 않음).
+- **FAQPage JSON-LD 7건을 화면 FAQ와 문구 단위로 일치** — 기존에 3건(보안·구축기간·데이터 반출)은 구조화 답변이 화면 문장과 달랐고, 이번에 화면 문장 기준으로 통일.
+- **SoftwareApplication**: `name` "FlowPDM (플로우PDM)" · `alternateName` ["플로우PDM","FlowPDM","중소기업 도면관리 프로그램","경량 AI-PDM"].
+- 제품명 표기 11곳 교체: 헤더 로고(`FlowPDM 플로우PDM`) · 문의 폼 `subject`/`from_name` · mailto 제목·본문.
+
+### 바꾼 것 — 그 밖의 파일
+
+| 파일 | 교체 |
+| --- | --- |
+| `index.html` | nav `모두PDM`→`FlowPDM`, 모바일 버튼, 결과물 2단계 카드 링크 `FlowPDM →` (3곳) |
+| `agent/index.html` | nav·부서 카드 본문·FAQ 답변·요금 카드 h3·관심 부서 옵션·푸터·JSON-LD description·keywords (11곳) |
+| `llms.txt` | 섹션 제목 `## FlowPDM · 플로우PDM`, 제품명 `FlowPDM (플로우PDM)`, ② AI 제조 에이전트 문구 (3곳) |
+| `design-guide/index.html` | 상단 이동 바 링크 라벨 1곳 |
+| 3개 페이지 푸터 `#siteVersion` | `Ver 2026.12.17-v5 · 최종 업데이트 2026-12-17 15:22 KST` |
+
+- 유지: 회사명 `모두에이전트(ModooAgent)`, Web3Forms Access Key, GA4 `G-T64XXDX7RH`, 카운터 키, 편집 모드·디자인 기준 버튼.
+
+### 검증 (2026-12-17 15:22~15:27 KST)
+
+| 항목 | 결과 |
+| --- | --- |
+| JSON-LD 파싱 | `index.html`·`pdm/index.html`·`agent/index.html` 3개 모두 성공 (pdm은 SoftwareApplication + FAQPage 2개 객체) |
+| HTML 태그 균형 | 4개 페이지 `html.parser` 검사 오류 0건 · 미닫힘 0건 |
+| FAQ 화면 ↔ JSON-LD | 질문 7/7, 답변 7/7 문구 일치(태그 제거 후 동일 문자열) |
+| `모두PDM` 잔존 | `index.html`·`pdm/`·`agent/`·`llms.txt`·`design-guide/` **0건** (스테이징 실서빙 HTML 기준) |
+| HTTP | 스테이징 `/` `/pdm/` `/agent/` **200** · `noindex,nofollow`·카운터 `modooagent-dev` 변환 유지 |
+| 화면 | `/pdm/` title·H1·FAQ 7건 노출, 헤더 `FlowPDM 플로우PDM`, `/` nav `FlowPDM`, `/agent/` 요금 카드 `FlowPDM` |
+| 모바일 390px(iframe 실측) | `/pdm/` `scrollWidth = clientWidth = 375` (가로 넘침 0) · H1 30px·150px 높이 |
+| 캡처 | `downloads/modooagent-pdm-seo-2026-12-17/` (01 hero · 02 FAQ · 03 홈 nav · 04 agent 요금) |
+| 운영 | `modooagent.co.kr` **미반영** — 4단계 승인 대기 |
+
+- 남은 판단: ① 운영 반영 여부(대표님 스테이징 승인) ② `FlowPDM` 상표 출원 여부(2026-12-17 조회 이어가는 중) ③ 네이버 블로그·질문형 글은 이 페이지 문구를 기준으로 작성하면 중복 없이 이어짐.
